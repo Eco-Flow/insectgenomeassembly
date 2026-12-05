@@ -96,6 +96,10 @@ With `--ploidy 2` (the default), a sample with Hi-C reads is assembled twice by 
 
 A haploid individual, such as a male hymenopteran, or an inbred line has no haplotypes to separate: give `--ploidy 1`, and the sample is assembled from the HiFi reads alone with hifiasm `-l0`. Hi-C phasing of a sample with no heterozygosity fails in hifiasm 0.25.0, so `--ploidy 1` is needed for such samples.
 
+### Memory for small genomes
+
+hifiasm starts by allocating a bloom filter of 16 GB. For a genome under 200 Mb, give `--hifiasm_bloom_bits 0` to disable it, as hifiasm recommends; the assembly then needs far less memory.
+
 ### Telomere motif
 
 `--telomere_motif` is the telomere repeat unit on the G-rich strand. The default, `TTAGG`, is the ancestral insect repeat, but many Hymenoptera have lost it: the social wasps of the prototype kits have `TTGCGTCAGGG` (_Belonogaster_, _Polistes_, _Vespa_) or `TTGCGTCTGGG` (_Vespula_). Check the motif before a run: hifiasm keeps telomere-capped contig ends only for the motif it is given, and the telomere counts of the contig QC, and the curation later on, use it too.

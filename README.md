@@ -17,18 +17,18 @@
 **Eco-Flow/insectgenomeassembly** is a bioinformatics pipeline that assembles chromosome-level genomes from PacBio HiFi and Hi-C reads, built for insect genomes. Contigs are scaffolded with Hi-C and the scaffolds are curated by explicit rules rather than by eye: a telomere-capped contig end is a chromosome end, every join needs Hi-C support, and every cut, join and refused join is logged with its evidence. The rules come from reassembling five social wasp genomes; the original scripts are on the [`prototype`](https://github.com/Eco-Flow/insectgenomeassembly/tree/prototype) branch.
 
 > [!NOTE]
-> The pipeline is under development and is being built in stages (see the [roadmap](https://github.com/Eco-Flow/insectgenomeassembly/issues/2)). Reads, k-mers and contigs are in place; the later stages are listed below as planned.
+> The pipeline is under development and is being built in stages (see the [roadmap](https://github.com/Eco-Flow/insectgenomeassembly/issues/2)). Reads, k-mers, contigs and Hi-C scaffolding are in place; the later stages are listed below as planned.
 
 1. Merge the sequencing runs of each sample ([`cat`](https://www.gnu.org/software/coreutils/))
 2. Read QC: HiFi reads ([`NanoPlot`](https://github.com/wdecoster/NanoPlot)), Hi-C reads ([`FastQC`](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/))
 3. k-mer profile of the HiFi reads ([`meryl`](https://github.com/marbl/meryl)), genome size and heterozygosity ([`GenomeScope2`](https://github.com/tbenavi1/genomescope2.0)), and a genome size that keeps high-copy satellite
 4. Contig assembly ([`hifiasm`](https://github.com/chhylp123/hifiasm)): phased with Hi-C for a diploid sample (hap1, hap2), and from the HiFi reads alone
 5. QC of every contig set ([`seqkit`](https://bioinf.shenwei.me/seqkit/), [`BUSCO`](https://busco.ezlab.org/), [`Merqury`](https://github.com/marbl/merqury), telomere-capped ends, optionally a satellite's share against the reads), and the set to scaffold chosen by rule
-6. Present QC ([`MultiQC`](http://multiqc.info/))
+6. Hi-C mapping ([`bwa-mem2`](https://github.com/bwa-mem2/bwa-mem2), [`pairtools`](https://github.com/open2c/pairtools)), scaffolding ([`YaHS`](https://github.com/c-zhou/yahs)) and contact maps for Juicebox ([`Juicer Tools`](https://github.com/aidenlab/juicer))
+7. Present QC ([`MultiQC`](http://multiqc.info/))
 
 Planned:
 
-7. Hi-C mapping ([`bwa-mem2`](https://github.com/bwa-mem2/bwa-mem2), [`pairtools`](https://github.com/open2c/pairtools)) and scaffolding ([`YaHS`](https://github.com/c-zhou/yahs))
 8. Rule-based curation: telomere and satellite tracks, Hi-C junction tests, grouping and layout
 9. Finalising: mitochondrial contigs removed, chromosomes named by size, sequence missing from one haplotype rescued from the other, final QC, and optionally an existing annotation carried over ([`Liftoff`](https://github.com/agshumate/Liftoff))
 

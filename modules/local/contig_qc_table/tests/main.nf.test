@@ -18,7 +18,7 @@ nextflow_process {
                 """
                 input[0] = channel.of([
                     [ id:'test', contig_set:'hap1' ],
-                    file(params.pipelines_testdata_base_path + 'A_thaliana_Col-0_2mb/Col-CEN_v1.2.Chr1_5MB-7MB.fasta.gz', checkIfExists: true)
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reference/vger_2chr_iyVesGerm1.1.fa.gz', checkIfExists: true)
                 ])
                 """
             }
@@ -29,9 +29,9 @@ nextflow_process {
                 """
                 input[0] = channel.of([
                     [ id:'test', contig_set:'hap1' ],
-                    file(params.pipelines_testdata_base_path + 'A_thaliana_Col-0_2mb/Col-CEN_v1.2.Chr1_5MB-7MB.fasta.gz', checkIfExists: true)
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reference/vger_2chr_iyVesGerm1.1.fa.gz', checkIfExists: true)
                 ])
-                input[1] = 'TTTAGGG'
+                input[1] = 'TTGCGTCTGGG'
                 """
             }
         }

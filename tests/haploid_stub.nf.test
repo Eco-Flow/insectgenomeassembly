@@ -1,26 +1,27 @@
 nextflow_pipeline {
 
-    name "Test pipeline: diploid sample, stub"
+    name "Test pipeline: haploid sample, stub"
     script "../main.nf"
     tag "pipeline"
 
-    test("-profile test --ploidy 2 -stub") {
+    test("-profile test --ploidy 1 -stub") {
 
         options "-stub"
 
         when {
             params {
                 outdir = "$outputDir"
-                ploidy = 2
+                ploidy = 1
             }
         }
 
         then {
-            // The phased path: hap1, hap2 and the Hi-C primary from the Hi-C run, the primary from the HiFi-only run
+            // The haploid path: the HiFi-only primary alone, no Hi-C phasing
             def stable_path = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}', 'multiqc/multiqc_plots', 'multiqc/multiqc_plots/**'])
             assertAll(
                 { assert workflow.success },
-                { assert [ 'hap1', 'hap2', 'hic_primary', 'primary' ].every { set -> stable_path.contains("contigs/athaliana_2mb/athaliana_2mb.${set}.fasta.gz".toString()) } },
+                { assert stable_path.contains('contigs/vger_2chr/vger_2chr.primary.fasta.gz') },
+                { assert !stable_path.any { path -> path.contains('hap1') } },
                 { assert snapshot(
                     removeNextflowVersion("$outputDir/pipeline_info/insectgenomeassembly_software_mqc_versions.yml"),
                     stable_path

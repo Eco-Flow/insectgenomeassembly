@@ -13,6 +13,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [Reads](#reads) - Read QC of the HiFi (NanoPlot) and Hi-C (FastQC) reads
 - [k-mers](#k-mers) - k-mer spectrum, GenomeScope2 model and genome size estimates from the HiFi reads
 - [Contigs](#contigs) - Contig sets from hifiasm, their QC, and the set chosen for scaffolding
+- [Scaffolds](#scaffolds) - Hi-C mapping statistics, YaHS scaffolds and contact maps for Juicebox
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -73,6 +74,28 @@ The two genome size estimates differ on purpose. GenomeScope2 fits a model to th
 </details>
 
 The copy-number spectra are the best check of the phasing: in the `haps` spectra most k-mers should appear once in each haplotype, and a large population present twice in one haplotype at single-copy read depth means duplicates were kept.
+
+### Scaffolds
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `scaffolds/<sample>/hic/`
+  - `<sample>.dedup.pairs.stat`: pairtools statistics of the Hi-C pairs after deduplication, also in the MultiQC report. `cis_10kb+`, the share of long-range contacts within a contig, should be a healthy share of all pairs; very low values point to the library or the mapping rather than the assembly.
+- `scaffolds/<sample>/yahs/`
+  - `<sample>.yahs_scaffolds_final.fa`, `.agp`: YaHS scaffolds of the chosen contig set, without contig error correction (`--no-contig-ec`).
+  - `<sample>.yahs_scaffolds.seqkit.tsv`: size and contiguity of the scaffolds.
+  - `<sample>.yahs.log`: YaHS's log.
+- `scaffolds/<sample>/yahs_contig_ec/`
+  - `<sample>.yahs_contig_ec_scaffolds_final.agp`, `.log`: YaHS with contig error correction on and pairs of MAPQ 40 or more. Its contig breaks are the candidate cuts that the curation tests against the contact curve; the scaffolds themselves are not used.
+- `scaffolds/<sample>/maps/`
+  - `<sample>.yahs_scaffolds.hic`: contact map of the YaHS scaffolds, for Juicebox.
+  - `<sample>.out_JBAT.hic`, `.assembly`: the map and layout for Juicebox Assembly Tools (open the `.hic`, then import the `.assembly` as the map assembly).
+  - `<sample>.out_JBAT.liftover.agp`, `.chrom.sizes`: the files that relate the Juicebox map back to the contigs.
+
+</details>
+
+The Hi-C reads are mapped as in Dovetail's recipe: bwa-mem2 with `-5SP -T0`, then pairtools (pairs of MAPQ 40 or more, the 5'-most unique alignment of each read, deduplicated). It needs no restriction sites, so it suits Omni-C, Arima and other libraries alike. YaHS is not allowed to break the HiFi contigs: its breaks follow dips in Hi-C coverage that satellite arrays cause on their own, so breaks are left to the curation, which tests each against the contact curve.
 
 ### MultiQC
 
