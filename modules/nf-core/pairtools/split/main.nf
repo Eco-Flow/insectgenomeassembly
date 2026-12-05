@@ -38,5 +38,8 @@ process PAIRTOOLS_SPLIT {
     """
     export MPLCONFIGDIR=tmp
     echo "" | gzip > ${prefix}.split.pairs.gz
+    if [[ "${task.ext.args ?: ''}" == *"--output-sam"* ]]; then
+        touch ${prefix}.bam
+    fi
     """
 }

@@ -39,6 +39,12 @@
                 "HIFIASM_PRIMARY": {
                     "hifiasm": "0.25.0-r726"
                 },
+                "JUICERTOOLS_PRE_JBAT": {
+                    "juicer_tools": "2.20.00"
+                },
+                "JUICERTOOLS_PRE_SCAFFOLDS": {
+                    "juicer_tools": "2.20.00"
+                },
                 "MERQURY_MERQURY": {
                     "merqury": 1.3
                 },
@@ -66,11 +72,32 @@
                 "SAMTOOLS_FAIDX_CONTIGS": {
                     "samtools": 1.25
                 },
+                "SAMTOOLS_FAIDX_SCAFFOLDS": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_SORT_BY_NAME": {
+                    "samtools": 1.25
+                },
                 "SEQKIT_STATS": {
+                    "seqkit": "2.13.0"
+                },
+                "SEQKIT_STATS_SCAFFOLDS": {
                     "seqkit": "2.13.0"
                 },
                 "Workflow": {
                     "Eco-Flow/insectgenomeassembly": "v1.0.0dev"
+                },
+                "YAHS": {
+                    "yahs": "1.2.2"
+                },
+                "YAHS_CONTIG_EC": {
+                    "yahs": "1.2.2"
+                },
+                "YAHS_JUICERPRE_JBAT": {
+                    "yahs": "1.2.2"
+                },
+                "YAHS_JUICERPRE_SCAFFOLDS": {
+                    "yahs": "1.2.2"
                 }
             },
             [
@@ -143,10 +170,24 @@
                 "scaffolds",
                 "scaffolds/vger_2chr",
                 "scaffolds/vger_2chr/hic",
-                "scaffolds/vger_2chr/hic/vger_2chr.dedup.pairs.stat"
+                "scaffolds/vger_2chr/hic/vger_2chr.dedup.pairs.stat",
+                "scaffolds/vger_2chr/maps",
+                "scaffolds/vger_2chr/maps/vger_2chr.out_JBAT.assembly",
+                "scaffolds/vger_2chr/maps/vger_2chr.out_JBAT.chrom.sizes",
+                "scaffolds/vger_2chr/maps/vger_2chr.out_JBAT.hic",
+                "scaffolds/vger_2chr/maps/vger_2chr.out_JBAT.liftover.agp",
+                "scaffolds/vger_2chr/maps/vger_2chr.yahs_scaffolds.hic",
+                "scaffolds/vger_2chr/yahs",
+                "scaffolds/vger_2chr/yahs/vger_2chr.yahs.log",
+                "scaffolds/vger_2chr/yahs/vger_2chr.yahs_scaffolds.seqkit.tsv",
+                "scaffolds/vger_2chr/yahs/vger_2chr.yahs_scaffolds_final.agp",
+                "scaffolds/vger_2chr/yahs/vger_2chr.yahs_scaffolds_final.fa",
+                "scaffolds/vger_2chr/yahs_contig_ec",
+                "scaffolds/vger_2chr/yahs_contig_ec/vger_2chr.yahs_contig_ec.log",
+                "scaffolds/vger_2chr/yahs_contig_ec/vger_2chr.yahs_contig_ec_scaffolds_final.agp"
             ]
         ],
-        "timestamp": "2026-12-05T12:47:02.337695",
+        "timestamp": "2026-12-05T18:54:12.850666",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
