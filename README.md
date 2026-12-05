@@ -47,7 +47,7 @@ species_a,pacbio_hifi,species_a_hifi_run2.fastq.gz,
 species_a,hic,species_a_hic_R1.fastq.gz,species_a_hic_R2.fastq.gz
 ```
 
-Each row is one PacBio HiFi file or one Hi-C read pair. A sample sequenced in several runs has one row per run, and the runs are merged. Every sample needs HiFi reads.
+Each row is one PacBio HiFi file, or one pair of Hi-C files (read 1 and read 2 on the same row). Sequencing providers often send several files of each type, one for each SMRT Cell or sequencing lane: list each on its own row with the same sample name, and the pipeline joins them. Every sample needs HiFi reads. The [usage documentation](docs/usage.md#samplesheet-input) explains the samplesheet with a worked example.
 
 Now, you can run the pipeline using:
 

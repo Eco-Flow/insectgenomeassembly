@@ -8,34 +8,85 @@ The pipeline assembles one genome per sample from PacBio HiFi reads, with Hi-C r
 
 ## Samplesheet input
 
-You will need to create a samplesheet that lists the reads of each sample. Use the `--input` parameter to give its location. It has to be a comma-separated file with 4 columns and a header row, as in the example below.
+The samplesheet is a small table that tells the pipeline where your read files are and which genome they belong to. It is a plain-text, comma-separated (`.csv`) file, which you can write in a text editor or save from a spreadsheet program. Give its location with `--input`:
 
 ```bash
---input '[path to samplesheet file]'
+--input samplesheet.csv
 ```
+
+### Why there can be several files of each read type
+
+Sequencing data rarely arrive as one file per read type:
+
+- **PacBio HiFi reads.** Each SMRT Cell run on the sequencer produces its own file of reads, and a genome is often sequenced on more than one SMRT Cell to get enough reads. So you may receive several HiFi files for one insect.
+- **Hi-C reads.** Hi-C reads are paired: each DNA fragment is read from both ends, and the two reads are written to two files that belong together, read 1 (`_R1` or `_1` in the file name) and read 2 (`_R2` or `_2`). One Hi-C library is also often sequenced on several lanes or runs, and each lane gives its own pair of files.
+
+The samplesheet has **one row for each HiFi file** and **one row for each pair of Hi-C files**. You do not need to join the files yourself: before anything else, the pipeline joins all the HiFi files of a sample into one, and all its Hi-C pairs into one pair. The result is the same as if all the reads had come in one file of each type.
+
+### An example
+
+Suppose the sequencing provider sent these files for one wasp:
+
+```text
+hifi/
+  m64094_210226_093118.hifi_reads.fastq.gz    SMRT Cell 1
+  m64094_210303_142010.hifi_reads.fastq.gz    SMRT Cell 2
+hic/
+  vger_hic_L001_R1.fastq.gz                   lane 1, read 1
+  vger_hic_L001_R2.fastq.gz                   lane 1, read 2
+  vger_hic_L002_R1.fastq.gz                   lane 2, read 1
+  vger_hic_L002_R2.fastq.gz                   lane 2, read 2
+```
+
+The samplesheet for them is:
 
 ```csv title="samplesheet.csv"
 sample,datatype,fastq_1,fastq_2
-vgermanica,pacbio_hifi,ERR6635596.fastq.gz,
-vgermanica,hic,ERR6054562_1.fastq.gz,ERR6054562_2.fastq.gz
-vgermanica,hic,ERR6054563_1.fastq.gz,ERR6054563_2.fastq.gz
-vgermanica,hic,ERR6054564_1.fastq.gz,ERR6054564_2.fastq.gz
+vgermanica,pacbio_hifi,/data/vger/hifi/m64094_210226_093118.hifi_reads.fastq.gz,
+vgermanica,pacbio_hifi,/data/vger/hifi/m64094_210303_142010.hifi_reads.fastq.gz,
+vgermanica,hic,/data/vger/hic/vger_hic_L001_R1.fastq.gz,/data/vger/hic/vger_hic_L001_R2.fastq.gz
+vgermanica,hic,/data/vger/hic/vger_hic_L002_R1.fastq.gz,/data/vger/hic/vger_hic_L002_R2.fastq.gz
 ```
 
-| Column     | Description                                                                                                                     |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `sample`   | Sample name, without spaces. Rows with the same name are the reads of one sample.                                               |
-| `datatype` | `pacbio_hifi` for a PacBio HiFi (CCS) read file, or `hic` for a Hi-C read pair (Arima, Omni-C or similar).                      |
-| `fastq_1`  | Full path to the HiFi reads, or to read 1 of the Hi-C pair. Gzipped, with the extension `.fastq.gz` or `.fq.gz`.                |
-| `fastq_2`  | Hi-C only: full path to read 2 of the pair. Gzipped, with the extension `.fastq.gz` or `.fq.gz`. Leave it empty for HiFi reads. |
+- The first line is the header and is always the same.
+- There are two HiFi rows, one for each file. A HiFi file has no partner, so the `fastq_2` column is left empty: the row ends with a comma.
+- There are two Hi-C rows, one for each lane. Read 1 and read 2 of a lane go on the **same row**, read 1 in `fastq_1` and read 2 in `fastq_2`.
+- All four rows have the same `sample` name, so they are the reads of one genome.
 
-Each sample needs at least one `pacbio_hifi` row. Hi-C rows are optional for the steps in place so far, but scaffolding will need them.
+The pipeline then assembles `vgermanica` from one HiFi file (both SMRT Cells) and one Hi-C pair (both lanes).
 
-### Multiple runs of the same sample
+An [example samplesheet](../assets/samplesheet.csv) is provided with the pipeline.
 
-A sample sequenced in several runs has one row per run, with the same `sample` name. The pipeline concatenates the runs of each sample and datatype before anything else: in the example above, the three Hi-C runs become one read pair. A file listed twice is an error, because its reads would be counted twice.
+### The columns
 
-An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
+| Column     | What to put in it                                                                                                                                                 |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sample`   | A name you choose for the genome, without spaces, for example the species name. It names the output files. Rows with the same name are the reads of one genome.   |
+| `datatype` | `pacbio_hifi` for a PacBio HiFi read file, or `hic` for a pair of Hi-C read files (Arima, Omni-C or similar).                                                     |
+| `fastq_1`  | The HiFi read file, or read 1 of the Hi-C pair: a full path, or a web address (`https://...`). The file must be gzipped FASTQ, ending in `.fastq.gz` or `.fq.gz`. |
+| `fastq_2`  | Hi-C only: read 2 of the pair, in the same form. Leave it empty for HiFi reads.                                                                                   |
+
+### What the pipeline checks
+
+The pipeline checks the samplesheet before it starts, and stops with a message naming the problem if:
+
+- a sample has no `pacbio_hifi` row (every genome needs HiFi reads; Hi-C rows are optional for the steps in place so far, but scaffolding will need them);
+- a `hic` row has no `fastq_2`, or a `pacbio_hifi` row has one;
+- the same file is listed twice, which would count its reads twice;
+- a sample name has a space in it, or a file name does not end in `.fastq.gz` or `.fq.gz`.
+
+All the reads of one sample should come from one individual: the k-mer steps, and the separation of the two haplotypes, assume they do.
+
+### Several genomes in one run
+
+Rows with different `sample` names are assembled separately, so one samplesheet can hold several genomes. For example, adding rows with the sample name `vcrabro` would assemble a second genome from those reads, in its own output folders.
+
+### Common questions
+
+- **My HiFi reads came as a BAM file** (for example `hifi_reads.bam`). Convert it to gzipped FASTQ first, for example with `samtools fastq hifi_reads.bam | gzip > hifi_reads.fastq.gz`, and list the FASTQ file.
+- **My files end in `.fastq`, not `.fastq.gz`.** Compress them with `gzip reads.fastq`, which writes `reads.fastq.gz`.
+- **I downloaded the reads from ENA or SRA.** Each run accession (a number starting `ERR`, `SRR` or `DRR`) is one row. A Hi-C run downloads as two files ending `_1.fastq.gz` and `_2.fastq.gz`, which are read 1 and read 2 of one row.
+- **How do I know which Hi-C files make a pair?** The two files of a pair have the same name apart from `R1`/`R2` (or `_1`/`_2`), and contain the same number of reads.
 
 ## Running the pipeline
 
