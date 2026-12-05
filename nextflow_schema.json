@@ -175,6 +175,30 @@
                 }
             }
         },
+        "finalising_options": {
+            "title": "Finalising options",
+            "type": "object",
+            "fa_icon": "fas fa-flag-checkered",
+            "description": "The final assembly: mitochondrial scaffolds, chromosome names and the rescue from the other haplotype.",
+            "properties": {
+                "mito_fasta": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.(fa|fasta|fna)(\\.gz)?$",
+                    "description": "Mitogenome FASTA. Scaffolds with over half their length aligned to it are removed from the final assembly.",
+                    "help_text": "The mitogenome of the species, or of a close relative. hifiasm assembles it as several concatenated copies, which would otherwise stay in the assembly as unplaced pieces.",
+                    "fa_icon": "fas fa-file"
+                },
+                "min_chrom_length": {
+                    "type": "integer",
+                    "default": 1000000,
+                    "minimum": 1,
+                    "description": "Shortest chromosome, for scaffolds that the curated layout gives no role.",
+                    "fa_icon": "fas fa-ruler-horizontal"
+                }
+            }
+        },
         "institutional_config_options": {
             "title": "Institutional config options",
             "type": "object",
@@ -344,6 +368,9 @@
         },
         {
             "$ref": "#/$defs/curation_options"
+        },
+        {
+            "$ref": "#/$defs/finalising_options"
         },
         {
             "$ref": "#/$defs/institutional_config_options"

@@ -15,6 +15,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [Contigs](#contigs) - Contig sets from hifiasm, their QC, and the set chosen for scaffolding
 - [Scaffolds](#scaffolds) - Hi-C mapping statistics, YaHS scaffolds and contact maps for Juicebox
 - [Curation](#curation) - The rule-based layout of the scaffolds, its evidence and log, and a contact map of it for review
+- [Final assembly](#final-assembly) - The final assembly with its AGP, names, contact map and QC
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -137,6 +138,30 @@ The layout is built by rule from the Hi-C contacts; nobody places pieces by eye.
 - satellite-only pieces stay unplaced unless Hi-C places them, and a piece whose group is clear but whose position is not goes in as unlocalized.
 
 To review the layout, open `curation/<sample>/maps/<sample>.curated_JBAT.hic` in Juicebox with the `curated_JBAT.*.bed` tracks: each chromosome should be one square, no chromosome should have a strong block of contact with another, and the unlocalized pieces should light up against their own chromosome.
+
+### Final assembly
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `final/<sample>/`
+  - `<sample>.fa.gz`: the final assembly. Chromosomes are `chr01`, `chr02`, ... largest first; `chrNN_unloc_N` are pieces that Hi-C puts in a chromosome but cannot place or orient in it; `unplaced_NNN` are the rest.
+  - `<sample>.agp`: how the assembly is built from the contigs (and, after a rescue, from stretches of the other haplotype, named `h2tg...` or `h1tg...`).
+  - `<sample>.names.tsv`: each final name with the layout line it came from and its length.
+  - `<sample>.hic`: contact map of the final assembly, for Juicebox. Stretches taken from the other haplotype show as gaps, as their Hi-C reads were mapped to the scaffolded haplotype.
+- `final/<sample>/naming/`
+  - `mito_scaffolds.txt`: scaffolds removed as mitochondrial (with `--mito_fasta`).
+  - `<sample>.named.names.tsv`: names before the rescue.
+- `final/<sample>/rescue/`: when hap1 or hap2 was scaffolded.
+  - `rescue.candidates.tsv`, `rescue.log.tsv`: every stretch of the other haplotype that the scaffolded one lacks, with its anchors, read k-mer count, satellite share, the decision and where it went.
+- `final/<sample>/qc/`
+  - `<sample>.final.summary.tsv`, `.chromosomes.tsv`: size, scaffold and contig N50, gaps, chromosomes and their sizes, the share of the assembly in chromosomes, telomere-capped ends and T2T chromosomes, internal telomere arrays, where the satellite sits, and on which sequences the complete BUSCO genes lie; then one row per chromosome.
+  - `<sample>.final.telomeres.txt`, `.bed`, `<sample>.final.seqkit.tsv`, `busco/`, `merqury/`: the contig QC, on the final assembly.
+  - `<sample>.final.ideogram.png` (and `.pdf`): one bar per chromosome, with telomere caps, internal arrays, satellite and gaps; sequence from the other haplotype in green.
+
+</details>
+
+**Rescue from the other haplotype.** hifiasm's phasing can leave a block out of one haplotype although both chromosome copies carry it. A stretch of the other haplotype of 10 kb or more between two unique anchors (or an anchor and the contig end), at least half of it unaligned to the assembly, is taken in when the median read count of its 21-mers lies at the homozygous peak (0.75-1.5 times it: on both chromosome copies), less than half of it is satellite (with `--satellite_fasta`), and it is not a copy of a stretch already taken. It fills a gap between collinear anchors in one chromosome, or becomes a new unlocalized or unplaced piece.
 
 ### MultiQC
 

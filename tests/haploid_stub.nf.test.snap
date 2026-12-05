@@ -2,10 +2,16 @@
     "-profile test --ploidy 1 -stub": {
         "content": [
             {
+                "ASSEMBLY_COMPARE": {
+                    "python": "3.12.2"
+                },
                 "AUTO_CURATE": {
                     "python": "3.12.2"
                 },
                 "BUSCO_BUSCO": {
+                    "busco": "6.1.0"
+                },
+                "BUSCO_BUSCO_FINAL": {
                     "busco": "6.1.0"
                 },
                 "BWAMEM2_INDEX": {
@@ -27,6 +33,9 @@
                 "CONTIG_TELOMERES_CURATION": {
                     "python": "3.12.2"
                 },
+                "CONTIG_TELOMERES_FINAL": {
+                    "python": "3.12.2"
+                },
                 "CURATED_TRACKS": {
                     "python": "3.12.2"
                 },
@@ -35,6 +44,15 @@
                 },
                 "FASTQC": {
                     "fastqc": "0.13.0"
+                },
+                "FINAL_ASSEMBLY": {
+                    "python": "3.12.2"
+                },
+                "FINAL_MAP_AGP": {
+                    "python": "3.12.2"
+                },
+                "FINAL_NAMES": {
+                    "python": "3.12.2"
                 },
                 "GENOMESCOPE2": {
                     "genomescope2": 2.0
@@ -57,6 +75,9 @@
                 "JUICERTOOLS_PRE_CURATED": {
                     "juicer_tools": "2.20.00"
                 },
+                "JUICERTOOLS_PRE_FINAL": {
+                    "juicer_tools": "2.20.00"
+                },
                 "JUICERTOOLS_PRE_JBAT": {
                     "juicer_tools": "2.20.00"
                 },
@@ -66,11 +87,17 @@
                 "MERQURY_MERQURY": {
                     "merqury": 1.3
                 },
+                "MERQURY_MERQURY_FINAL": {
+                    "merqury": 1.3
+                },
                 "MERYL_COUNT": {
                     "meryl": "1.4.1"
                 },
                 "MERYL_HISTOGRAM": {
                     "meryl": "1.4.1"
+                },
+                "MINIMAP2_ALIGN_MITO": {
+                    "minimap2": "2.30-r1287"
                 },
                 "MINIMAP2_ALIGN_UNPLACED": {
                     "minimap2": "2.30-r1287"
@@ -96,6 +123,9 @@
                 "SAMTOOLS_FAIDX_CONTIGS": {
                     "samtools": 1.25
                 },
+                "SAMTOOLS_FAIDX_FINAL": {
+                    "samtools": 1.25
+                },
                 "SAMTOOLS_FAIDX_SCAFFOLDS": {
                     "samtools": 1.25
                 },
@@ -108,8 +138,14 @@
                 "SEQKIT_STATS": {
                     "seqkit": "2.13.0"
                 },
+                "SEQKIT_STATS_FINAL": {
+                    "seqkit": "2.13.0"
+                },
                 "SEQKIT_STATS_SCAFFOLDS": {
                     "seqkit": "2.13.0"
+                },
+                "TELOMERE_IDEOGRAM": {
+                    "python": "3.12.13"
                 },
                 "TELOMERE_PAIRS": {
                     "python": "3.12.2"
@@ -129,7 +165,13 @@
                 "YAHS_CONTIG_EC": {
                     "yahs": "1.2.2"
                 },
+                "YAHS_JUICERPOST": {
+                    "yahs": "1.2.2"
+                },
                 "YAHS_JUICERPRE_CURATED": {
+                    "yahs": "1.2.2"
+                },
+                "YAHS_JUICERPRE_FINAL": {
                     "yahs": "1.2.2"
                 },
                 "YAHS_JUICERPRE_JBAT": {
@@ -212,6 +254,40 @@
                 "curation/vger_2chr/tracks/vger_2chr.contigs.telomeres.bed",
                 "curation/vger_2chr/tracks/vger_2chr.contigs.telomeres.txt",
                 "curation/vger_2chr/tracks/vger_2chr.contigs.trf_periods.tsv",
+                "final",
+                "final/vger_2chr",
+                "final/vger_2chr/naming",
+                "final/vger_2chr/naming/mito_scaffolds.txt",
+                "final/vger_2chr/naming/vger_2chr.named.names.tsv",
+                "final/vger_2chr/qc",
+                "final/vger_2chr/qc/busco",
+                "final/vger_2chr/qc/busco/vger_2chr.final-busco.batch_summary.txt",
+                "final/vger_2chr/qc/merqury",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.completeness.stats",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.dist_only.hist",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.hist.ploidy",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.qv",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.spectra-asm.fl.png",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.spectra-asm.hist",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.spectra-asm.ln.png",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.spectra-asm.st.png",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.spectra-cn.fl.png",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.spectra-cn.hist",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.spectra-cn.ln.png",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.spectra-cn.st.png",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.vger_2chr.final.merqury.qv",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury_only.bed",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury_only.wig",
+                "final/vger_2chr/qc/vger_2chr.final.chromosomes.tsv",
+                "final/vger_2chr/qc/vger_2chr.final.ideogram.png",
+                "final/vger_2chr/qc/vger_2chr.final.seqkit.tsv",
+                "final/vger_2chr/qc/vger_2chr.final.summary.tsv",
+                "final/vger_2chr/qc/vger_2chr.final.telomeres.bed",
+                "final/vger_2chr/qc/vger_2chr.final.telomeres.txt",
+                "final/vger_2chr/vger_2chr.agp",
+                "final/vger_2chr/vger_2chr.fa.gz",
+                "final/vger_2chr/vger_2chr.hic",
+                "final/vger_2chr/vger_2chr.names.tsv",
                 "kmers",
                 "kmers/vger_2chr",
                 "kmers/vger_2chr/genomescope2",
@@ -266,7 +342,7 @@
                 "scaffolds/vger_2chr/yahs_contig_ec/vger_2chr.yahs_contig_ec_scaffolds_final.agp"
             ]
         ],
-        "timestamp": "2026-12-05T18:58:32.26427",
+        "timestamp": "2026-12-05T19:37:55.519873",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
