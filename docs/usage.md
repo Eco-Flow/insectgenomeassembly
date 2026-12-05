@@ -70,10 +70,12 @@ An [example samplesheet](../assets/samplesheet.csv) is provided with the pipelin
 
 The pipeline checks the samplesheet before it starts, and stops with a message naming the problem if:
 
-- a sample has no `pacbio_hifi` row (every genome needs HiFi reads; Hi-C rows are optional for the steps in place so far, but scaffolding will need them);
+- a sample has no `pacbio_hifi` row (every genome needs HiFi reads);
 - a `hic` row has no `fastq_2`, or a `pacbio_hifi` row has one;
 - the same file is listed twice, which would count its reads twice;
 - a sample name has a space in it, or a file name does not end in `.fastq.gz` or `.fq.gz`.
+
+A sample without `hic` rows is not an error, but it is only assembled into contigs and checked: scaffolding needs Hi-C reads, so the pipeline warns about it at the start and skips the sample from scaffolding on.
 
 All the reads of one sample should come from one individual: the k-mer steps, and the separation of the two haplotypes, assume they do.
 
@@ -95,6 +97,10 @@ Rows with different `sample` names are assembled separately, so one samplesheet 
 With `--ploidy 2` (the default), a sample with Hi-C reads is assembled twice by hifiasm: phased with the Hi-C reads, giving two haploid assemblies (`hap1`, `hap2`) and a Hi-C primary (`hic_primary`), and from the HiFi reads alone (`primary`, reusing the error-corrected reads of the first run). Phasing keeps the two copies of a heterozygous region apart, so neither haplotype carries both copies of, for example, a satellite array.
 
 A haploid individual, such as a male hymenopteran, or an inbred line has no haplotypes to separate: give `--ploidy 1`, and the sample is assembled from the HiFi reads alone with hifiasm `-l0`. Hi-C phasing of a sample with no heterozygosity fails in hifiasm 0.25.0, so `--ploidy 1` is needed for such samples.
+
+### Memory for small genomes
+
+hifiasm starts by allocating a bloom filter of 16 GB. For a genome under 200 Mb, give `--hifiasm_bloom_bits 0` to disable it, as hifiasm recommends; the assembly then needs far less memory.
 
 ### Telomere motif
 

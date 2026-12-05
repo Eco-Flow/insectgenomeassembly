@@ -161,13 +161,22 @@ workflow PIPELINE_COMPLETION {
 // Per-row checks (datatype, file names, Hi-C pairs) are made by assets/schema_input.json.
 //
 def validateInputSamplesheet(rows) {
-    // Every sample needs PacBio HiFi reads to assemble from; Hi-C reads are optional
+    // Every sample needs PacBio HiFi reads to assemble from
     def samples_without_hifi = rows
         .groupBy { row -> row[0].id }
         .findAll { _id, sample_rows -> !sample_rows.any { row -> row[0].datatype == 'pacbio_hifi' } }
         .keySet()
     if (samples_without_hifi) {
         error("Please check input samplesheet -> Each sample needs at least one 'pacbio_hifi' row. No HiFi reads for: ${samples_without_hifi.join(', ')}")
+    }
+
+    // Without Hi-C reads a sample is assembled into contigs and checked, but not scaffolded
+    def samples_without_hic = rows
+        .groupBy { row -> row[0].id }
+        .findAll { _id, sample_rows -> !sample_rows.any { row -> row[0].datatype == 'hic' } }
+        .keySet()
+    if (samples_without_hic) {
+        log.warn("No Hi-C reads for: ${samples_without_hic.join(', ')}. These samples are assembled into contigs and checked, but not scaffolded.")
     }
 
     // A read file listed twice would be counted twice
@@ -194,6 +203,11 @@ def toolCitationText() {
             "SeqKit (Shen et al. 2024),",
             params.skip_busco ? "" : "BUSCO (Manni et al. 2021),",
             params.skip_merqury ? "" : "Merqury (Rhie et al. 2020),",
+            "bwa-mem2 (Vasimuddin et al. 2019),",
+            "pairtools (Open2C et al. 2024),",
+            "SAMtools (Danecek et al. 2021),",
+            "YaHS (Zhou et al. 2023),",
+            "Juicer Tools (Durand et al. 2016)",
             "and MultiQC (Ewels et al. 2016)",
             "."
         ].join(' ').trim()
@@ -211,6 +225,11 @@ def toolBibliographyText() {
             "<li>Cheng, H., Jarvis, E. D., Fedrigo, O., Koepfli, K. P., Urban, L., Gemmell, N. J., & Li, H. (2022). Haplotype-resolved assembly of diploid genomes without parental data. Nature Biotechnology, 40(9), 1332-1335. doi: 10.1038/s41587-022-01261-x</li>",
             "<li>Shen, W., Sipos, B., & Zhao, L. (2024). SeqKit2: A Swiss army knife for sequence and alignment processing. iMeta, 3(3), e191. doi: 10.1002/imt2.191</li>",
             params.skip_busco ? "" : "<li>Manni, M., Berkeley, M. R., Seppey, M., Simão, F. A., & Zdobnov, E. M. (2021). BUSCO update: novel and streamlined workflows along with broader and deeper phylogenetic coverage for scoring of eukaryotic, prokaryotic, and viral genomes. Molecular Biology and Evolution, 38(10), 4647-4654. doi: 10.1093/molbev/msab199</li>",
+            "<li>Vasimuddin, M., Misra, S., Li, H., & Aluru, S. (2019). Efficient architecture-aware acceleration of BWA-MEM for multicore systems. 2019 IEEE International Parallel and Distributed Processing Symposium (IPDPS), 314-324. doi: 10.1109/IPDPS.2019.00041</li>",
+            "<li>Open2C, Abdennur, N., Fudenberg, G., Flyamer, I. M., Galitsyna, A. A., Goloborodko, A., Imakaev, M., & Venev, S. V. (2024). Pairtools: from sequencing data to chromosome contacts. PLoS Computational Biology, 20(5), e1012164. doi: 10.1371/journal.pcbi.1012164</li>",
+            "<li>Danecek, P., Bonfield, J. K., Liddle, J., Marshall, J., Ohan, V., Pollard, M. O., Whitwham, A., Keane, T., McCarthy, S. A., Davies, R. M., & Li, H. (2021). Twelve years of SAMtools and BCFtools. GigaScience, 10(2), giab008. doi: 10.1093/gigascience/giab008</li>",
+            "<li>Zhou, C., McCarthy, S. A., & Durbin, R. (2023). YaHS: yet another Hi-C scaffolding tool. Bioinformatics, 39(1), btac808. doi: 10.1093/bioinformatics/btac808</li>",
+            "<li>Durand, N. C., Shamim, M. S., Machol, I., Rao, S. S., Huntley, M. H., Lander, E. S., & Aiden, E. L. (2016). Juicer provides a one-click system for analyzing loop-resolution Hi-C experiments. Cell Systems, 3(1), 95-98. doi: 10.1016/j.cels.2016.07.002</li>",
             "<li>Ewels, P., Magnusson, M., Lundin, S., & Käller, M. (2016). MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics , 32(19), 3047–3048. doi: /10.1093/bioinformatics/btw354</li>"
         ].join(' ').trim()
 

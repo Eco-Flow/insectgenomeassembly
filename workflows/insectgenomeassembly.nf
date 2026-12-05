@@ -7,6 +7,7 @@ include { PREPARE_READS          } from '../subworkflows/local/prepare_reads'
 include { KMER_PROFILE           } from '../subworkflows/local/kmer_profile'
 include { CONTIG_ASSEMBLY        } from '../subworkflows/local/contig_assembly'
 include { CONTIG_QC              } from '../subworkflows/local/contig_qc'
+include { HIC_SCAFFOLDING        } from '../subworkflows/local/hic_scaffolding'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
@@ -76,6 +77,15 @@ workflow INSECTGENOMEASSEMBLY {
         params.contig_set,
     )
     ch_multiqc_files = ch_multiqc_files.mix(CONTIG_QC.out.multiqc_files)
+
+    //
+    // SUBWORKFLOW: Hi-C mapping and scaffolding of the chosen contig set, with contact maps
+    //
+    HIC_SCAFFOLDING(
+        CONTIG_QC.out.chosen_contigs,
+        PREPARE_READS.out.hic,
+    )
+    ch_multiqc_files = ch_multiqc_files.mix(HIC_SCAFFOLDING.out.multiqc_files)
 
     //
     // Collate and save software versions

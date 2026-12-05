@@ -17,7 +17,7 @@ nextflow_process {
                 """
                 input[0] = channel.of([
                     [ id:'test', single_end:true ],
-                    file(params.pipelines_testdata_base_path + 'A_thaliana_Col-0_2mb/HiFi-Col-0_test_data.fastq.gz', checkIfExists: true)
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reads/vger_2chr_hifi_run1.fastq.gz', checkIfExists: true)
                 ])
                 input[1] = 21
                 """
@@ -34,7 +34,7 @@ nextflow_process {
         }
     }
 
-    test("A. thaliana HiFi - meryl histogram") {
+    test("V. germanica HiFi - meryl histogram") {
 
         when {
             process {
@@ -54,7 +54,7 @@ nextflow_process {
 
     }
 
-    test("A. thaliana HiFi - meryl histogram - stub") {
+    test("V. germanica HiFi - meryl histogram - stub") {
 
         options "-stub"
 

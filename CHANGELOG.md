@@ -13,23 +13,30 @@ Initial release of Eco-Flow/insectgenomeassembly, created with the [nf-core](htt
 
 - [#3](https://github.com/Eco-Flow/insectgenomeassembly/pull/3) - Stage 2a, contigs: hifiasm phased with Hi-C (hap1, hap2, Hi-C primary) for diploid samples and from the HiFi reads alone (`--ploidy 1`: haploid or inbred, `-l0`), telomere motif passed to `--telo-m`; QC of every contig set with seqkit, BUSCO, Merqury (hap1 and hap2 as a pair), telomere-capped ends (`contig_telomeres.py`) and optionally a satellite's share against the reads (`satellite_kmer_fraction.py`); one table per sample and the set to scaffold chosen by rule (`contig_qc_table.py`, from the prototype's `qc_table.py`).
 
+- [#4](https://github.com/Eco-Flow/insectgenomeassembly/pull/4) - Stage 3, Hi-C scaffolding: Hi-C reads mapped to the chosen contig set (bwa-mem2 `-5SP -T0`, pairtools parse, sort, dedup and split); YaHS without contig error correction (the scaffolds) and with it at MAPQ 40 (the candidate cuts for curation); contact maps of the scaffolds and for Juicebox Assembly Tools (YaHS `juicer pre` as a local module, Juicer Tools `pre`). The test profile now uses reads simulated from two chromosomes and the mitogenome of _Vespula germanica_ (diploid, telomere-capped, three contigs per chromosome; Eco-Flow/test-datasets, branch `insectgenomeassembly`), and the stub test covers the haploid path. `--hifiasm_bloom_bits` (hifiasm `-f`; 0 for genomes under 200 Mb) avoids hifiasm's 16-GB bloom filter on small genomes.
+
 ### `Fixed`
 
 ### `Dependencies`
 
 | Dependency     | Old version | New version |
 | -------------- | ----------- | ----------- |
+| `busco`        |             | 6.1.0       |
+| `bwa-mem2`     |             | 2.3         |
 | `coreutils`    |             | 9.5         |
 | `fastqc`       |             | 0.13.0      |
-| `busco`        |             | 6.1.0       |
 | `genomescope2` |             | 2.1.0       |
 | `gfatools`     |             | 0.5         |
 | `hifiasm`      |             | 0.25.0      |
+| `juicertools`  |             | 2.20.00     |
 | `merqury`      |             | 1.3         |
 | `meryl`        |             | 1.4.1       |
 | `multiqc`      |             | 1.35        |
 | `nanoplot`     |             | 1.48.0      |
+| `pairtools`    |             | 1.1.3       |
 | `python`       |             | 3.12.2      |
+| `samtools`     |             | 1.25        |
 | `seqkit`       |             | 2.13.0      |
+| `yahs`         |             | 1.2.2       |
 
 ### `Deprecated`

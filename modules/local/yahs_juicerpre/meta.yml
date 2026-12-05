@@ -1,0 +1,86 @@
+name: "yahs_juicerpre"
+description: Converts YaHS's Hi-C contacts into the input of juicer_tools pre, for a contact map of the scaffolds or for Juicebox Assembly Tools
+keywords:
+  - hi-c
+  - scaffolding
+  - juicebox
+tools:
+  - "yahs":
+      description: "YaHS (yet another Hi-C scaffolding tool); its juicer pre subcommand writes contact links for juicer_tools pre"
+      homepage: "https://github.com/c-zhou/yahs"
+      documentation: "https://github.com/c-zhou/yahs#generate-hic-contact-maps"
+      licence: ["MIT"]
+input:
+  - - meta:
+        type: map
+        description: Groovy map containing sample information, e.g. `[ id:'sample1' ]`
+    - bin:
+        type: file
+        description: YaHS contact file
+        pattern: "*.bin"
+    - agp:
+        type: file
+        description: YaHS scaffold AGP
+        pattern: "*.agp"
+    - fai:
+        type: file
+        description: Index of the contigs YaHS scaffolded
+        pattern: "*.fai"
+  - jbat:
+      type: boolean
+      description: Write Juicebox Assembly Tools files (links in assembly coordinates, .assembly, chromosome sizes) instead of sorted links in scaffold coordinates
+output:
+  links:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - ${prefix}.txt:
+          type: file
+          description: Contact links for juicer_tools pre
+          pattern: "*.txt"
+  chrom_sizes:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - ${prefix}.chrom.sizes:
+          type: file
+          description: Sizes for juicer_tools pre of the Juicebox Assembly Tools map
+          pattern: "*.chrom.sizes"
+  assembly:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - ${prefix}.assembly:
+          type: file
+          description: Scaffold layout for Juicebox Assembly Tools
+          pattern: "*.assembly"
+  liftover_agp:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - ${prefix}.liftover.agp:
+          type: file
+          description: AGP from assembly coordinates back to the contigs
+          pattern: "*.liftover.agp"
+  log:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - ${prefix}.log:
+          type: file
+          description: juicer pre log
+          pattern: "*.log"
+  versions_yahs:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - yahs:
+          type: string
+          description: The name of the tool
+      - yahs --version 2>&1:
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

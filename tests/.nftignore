@@ -19,4 +19,8 @@ contigs/*/qc/busco/*.json
 contigs/*/qc/busco/short_summary.*.txt
 contigs/*/qc/busco/*-busco.batch_summary.txt
 contigs/*/qc/merqury/*/*.png
+scaffolds/*/hic/*.pairs.stat
+scaffolds/*/yahs/*.log
+scaffolds/*/yahs_contig_ec/*.log
+scaffolds/*/maps/*.hic
 pipeline_info/*.{html,json,txt,yml}
