@@ -14,6 +14,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 - [k-mers](#k-mers) - k-mer spectrum, GenomeScope2 model and genome size estimates from the HiFi reads
 - [Contigs](#contigs) - Contig sets from hifiasm, their QC, and the set chosen for scaffolding
 - [Scaffolds](#scaffolds) - Hi-C mapping statistics, YaHS scaffolds and contact maps for Juicebox
+- [Curation](#curation) - The rule-based layout of the scaffolds, its evidence and log, and a contact map of it for review
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -96,6 +97,46 @@ The copy-number spectra are the best check of the phasing: in the `haps` spectra
 </details>
 
 The Hi-C reads are mapped as in Dovetail's recipe: bwa-mem2 with `-5SP -T0`, then pairtools (pairs of MAPQ 40 or more, the 5'-most unique alignment of each read, deduplicated). It needs no restriction sites, so it suits Omni-C, Arima and other libraries alike. YaHS is not allowed to break the HiFi contigs: its breaks follow dips in Hi-C coverage that satellite arrays cause on their own, so breaks are left to the curation, which tests each against the contact curve.
+
+### Curation
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `curation/<sample>/layout/`
+  - `curated.agp`, `curated.assembly`: the layout, in contig coordinates and in Juicebox format.
+  - `curated.layout.tsv`: one row per chromosome line, unlocalized piece or unplaced line.
+  - `curated.log.tsv`: every cut, join and refused join, with its evidence and the rule that decided it; the curation log for the Methods.
+  - `pass1.*`, `chain_links.*`, `arm_pairs.*`: the first pass, the chain-rule tests and joins, and the arm-pair test.
+  - `unplaced_copies.tsv`: whether each unplaced piece's non-satellite sequence is already in the chromosomes.
+  - `curation_groups.bed`, `JBAT.*.bed`: the Hi-C groups used, and Juicebox tracks in the layout's coordinates.
+- `curation/<sample>/hic_evidence/`
+  - `junctions_yahs.*`: YaHS's contig breaks and joins tested against the contact curve; `cuts.tsv` lists the cuts made, with `telomere_tails.cuts.tsv`.
+  - `grouping.*`: Hi-C groups (`grouping.groups.bed`), merges, end links and contig assignments.
+  - `junctions.*`: every mutual-best end link and YaHS join, tested.
+  - `hic_evidence.log`: the controls and summaries of the three tests.
+- `curation/<sample>/telomere_pairs/`
+  - `telomere_pairs.tsv`: each Hi-C-linked pair of telomere-capped ends in its four orientations.
+  - `pair_heatmaps.png`, `pair_heatmaps.corners.tsv`: contact maps of those pairs, with reference panels.
+- `curation/<sample>/tracks/`
+  - `<sample>.contigs.telomeres.bed`, `.txt`: telomere arrays on the contigs.
+  - `<sample>.contigs.trf_periods.tsv`, `.satellite_choice.txt`, `.satellite.bed`: tandem-repeat periods, the satellites chosen from them, and their arrays.
+- `curation/<sample>/maps/`
+  - `<sample>.curated_JBAT.hic`, `.assembly`: the map of the curated layout for Juicebox Assembly Tools.
+  - `curated_JBAT.*.bed`, `curated.scaffolds.bed`: tracks for that map.
+
+</details>
+
+The layout is built by rule from the Hi-C contacts; nobody places pieces by eye. The rules are those of the prototype kits (see the [`prototype`](https://github.com/Eco-Flow/insectgenomeassembly/tree/prototype) branch README):
+
+- a telomere-capped contig end (an array of 2 kb or more) is a chromosome end and is never joined;
+- a YaHS break is cut only where contact across it is at the between-chromosome background within 1 Mb and also low at 1-3 Mb;
+- joins need Hi-C support: `linked`, or `far only` (an unassembled stretch such as satellite at the junction);
+- two one-telomere chains of a Hi-C group are the two arms of one chromosome;
+- the free ends of a group's chains are joined where each is the other's best partner and the junction test passes (the chain rule);
+- satellite-only pieces stay unplaced unless Hi-C places them, and a piece whose group is clear but whose position is not goes in as unlocalized.
+
+To review the layout, open `curation/<sample>/maps/<sample>.curated_JBAT.hic` in Juicebox with the `curated_JBAT.*.bed` tracks: each chromosome should be one square, no chromosome should have a strong block of contact with another, and the unlocalized pieces should light up against their own chromosome.
 
 ### MultiQC
 

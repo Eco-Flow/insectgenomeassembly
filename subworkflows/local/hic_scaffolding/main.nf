@@ -130,5 +130,6 @@ workflow HIC_SCAFFOLDING {
     yahs_bin         = YAHS.out.binary                     // channel: [ val(meta), path(bin) ]
     contig_ec_agp    = YAHS_CONTIG_EC.out.scaffolds_agp    // channel: [ val(meta), path(agp) ]
     jbat_assembly    = YAHS_JUICERPRE_JBAT.out.assembly    // channel: [ val(meta), path(assembly) ]
+    jbat_liftover    = YAHS_JUICERPRE_JBAT.out.liftover_agp // channel: [ val(meta), path(agp) ]
     multiqc_files    = ch_multiqc_files                    // channel: [ path(file) ]
 }

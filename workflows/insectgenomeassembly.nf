@@ -8,6 +8,7 @@ include { KMER_PROFILE           } from '../subworkflows/local/kmer_profile'
 include { CONTIG_ASSEMBLY        } from '../subworkflows/local/contig_assembly'
 include { CONTIG_QC              } from '../subworkflows/local/contig_qc'
 include { HIC_SCAFFOLDING        } from '../subworkflows/local/hic_scaffolding'
+include { CURATION               } from '../subworkflows/local/curation'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
@@ -86,6 +87,23 @@ workflow INSECTGENOMEASSEMBLY {
         PREPARE_READS.out.hic,
     )
     ch_multiqc_files = ch_multiqc_files.mix(HIC_SCAFFOLDING.out.multiqc_files)
+
+    //
+    // SUBWORKFLOW: Rule-based curation of the scaffolds, with a contact map of the layout for review
+    //
+    CURATION(
+        HIC_SCAFFOLDING.out.contigs,
+        HIC_SCAFFOLDING.out.contigs_fai,
+        HIC_SCAFFOLDING.out.contigs_sizes,
+        HIC_SCAFFOLDING.out.pairs,
+        HIC_SCAFFOLDING.out.scaffolds_agp,
+        HIC_SCAFFOLDING.out.contig_ec_agp,
+        HIC_SCAFFOLDING.out.yahs_bin,
+        HIC_SCAFFOLDING.out.jbat_assembly,
+        HIC_SCAFFOLDING.out.jbat_liftover,
+        params.telomere_motif,
+        params.satellite_ranges,
+    )
 
     //
     // Collate and save software versions
