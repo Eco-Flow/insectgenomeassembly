@@ -70,10 +70,12 @@ An [example samplesheet](../assets/samplesheet.csv) is provided with the pipelin
 
 The pipeline checks the samplesheet before it starts, and stops with a message naming the problem if:
 
-- a sample has no `pacbio_hifi` row (every genome needs HiFi reads; Hi-C rows are optional for the steps in place so far, but scaffolding will need them);
+- a sample has no `pacbio_hifi` row (every genome needs HiFi reads);
 - a `hic` row has no `fastq_2`, or a `pacbio_hifi` row has one;
 - the same file is listed twice, which would count its reads twice;
 - a sample name has a space in it, or a file name does not end in `.fastq.gz` or `.fq.gz`.
+
+A sample without `hic` rows is not an error, but it is only assembled into contigs and checked: scaffolding needs Hi-C reads, so the pipeline warns about it at the start and skips the sample from scaffolding on.
 
 All the reads of one sample should come from one individual: the k-mer steps, and the separation of the two haplotypes, assume they do.
 

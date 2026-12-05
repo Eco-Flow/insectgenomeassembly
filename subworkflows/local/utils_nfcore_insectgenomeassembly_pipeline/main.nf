@@ -161,13 +161,22 @@ workflow PIPELINE_COMPLETION {
 // Per-row checks (datatype, file names, Hi-C pairs) are made by assets/schema_input.json.
 //
 def validateInputSamplesheet(rows) {
-    // Every sample needs PacBio HiFi reads to assemble from; Hi-C reads are optional
+    // Every sample needs PacBio HiFi reads to assemble from
     def samples_without_hifi = rows
         .groupBy { row -> row[0].id }
         .findAll { _id, sample_rows -> !sample_rows.any { row -> row[0].datatype == 'pacbio_hifi' } }
         .keySet()
     if (samples_without_hifi) {
         error("Please check input samplesheet -> Each sample needs at least one 'pacbio_hifi' row. No HiFi reads for: ${samples_without_hifi.join(', ')}")
+    }
+
+    // Without Hi-C reads a sample is assembled into contigs and checked, but not scaffolded
+    def samples_without_hic = rows
+        .groupBy { row -> row[0].id }
+        .findAll { _id, sample_rows -> !sample_rows.any { row -> row[0].datatype == 'hic' } }
+        .keySet()
+    if (samples_without_hic) {
+        log.warn("No Hi-C reads for: ${samples_without_hic.join(', ')}. These samples are assembled into contigs and checked, but not scaffolded.")
     }
 
     // A read file listed twice would be counted twice
