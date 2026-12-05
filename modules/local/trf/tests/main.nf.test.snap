@@ -1,0 +1,88 @@
+{
+    "V. germanica mitogenome": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.contigs.trf.txt:md5,32f6fc3d6d2460a6fe0ab6a3140211b1"
+                    ]
+                ],
+                "1": [
+                    [
+                        "TRF",
+                        "trf",
+                        "4.09.1"
+                    ]
+                ],
+                "trf": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.contigs.trf.txt:md5,32f6fc3d6d2460a6fe0ab6a3140211b1"
+                    ]
+                ],
+                "versions_trf": [
+                    [
+                        "TRF",
+                        "trf",
+                        "4.09.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-05T20:06:35.050819",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "V. germanica mitogenome - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.contigs.trf.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "TRF",
+                        "trf",
+                        "4.09.1"
+                    ]
+                ],
+                "trf": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.contigs.trf.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_trf": [
+                    [
+                        "TRF",
+                        "trf",
+                        "4.09.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-05T20:07:01.087588",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

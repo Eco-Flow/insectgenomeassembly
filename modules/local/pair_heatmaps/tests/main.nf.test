@@ -1,0 +1,40 @@
+nextflow_process {
+
+    name "Test Process PAIR_HEATMAPS"
+    script "../main.nf"
+    process "PAIR_HEATMAPS"
+
+    tag "modules"
+    tag "modules_local"
+    tag "pair_heatmaps"
+
+    // Stub only: the inputs come from earlier steps; the pipeline test runs the module on real data
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', contig_set:'hap1' ],
+                    file('pairs'),
+                    file('sizes'),
+                    file('telomere_pairs'),
+                    file('junctions'),
+                    file('telomeres')
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}
