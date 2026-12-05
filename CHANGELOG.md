@@ -21,7 +21,7 @@ Initial release of Eco-Flow/insectgenomeassembly, created with the [nf-core](htt
 
 - [#7](https://github.com/Eco-Flow/insectgenomeassembly/pull/7) - Stage 2b, purge_dups (optional, `--purge_dups`): haplotype duplicates out of the HiFi-only primary contigs (minimap2 read depth, `pbcstat`, `calcuts` or cut-offs from the k-mer homozygous peak with `--purge_dups_cutoffs kmer`, `split_fa`, self-alignment, `purge_dups -2`, `get_seqs -e`: contig ends only), never removing a telomere-capped chromosome end (`purge_keep_telomeres.py`, from the prototype kits); the result is a further contig set, `primary_purged`, in the contig QC.
 
-- [#8](https://github.com/Eco-Flow/insectgenomeassembly/pull/8) - Stage 4, the other haplotype's side of the fusion check (`--haplotype_fusion_check auto|always|never`): telomere arrays inside contigs of either haplotype, with where the other haplotype's flanks align, and the Hi-C-linked capped ends looked up in the other haplotype (minimap2, `haplotype_telomeres.py`, from the prototype kits). `auto` runs it when Hi-C links a pair of capped ends or a telomere array of 2 kb or more sits inside a contig.
+- [#9](https://github.com/Eco-Flow/insectgenomeassembly/pull/9) - Stage 4, the other haplotype's side of the fusion check (`--haplotype_fusion_check auto|always|never`): telomere arrays inside contigs of either haplotype, with where the other haplotype's flanks align, and the Hi-C-linked capped ends looked up in the other haplotype (minimap2, `haplotype_telomeres.py`, from the prototype kits). `auto` runs it when Hi-C links a pair of capped ends or a telomere array of 2 kb or more sits inside a contig.
 
 ### `Fixed`
 
