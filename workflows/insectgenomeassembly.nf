@@ -6,6 +6,7 @@
 include { PREPARE_READS          } from '../subworkflows/local/prepare_reads'
 include { KMER_PROFILE           } from '../subworkflows/local/kmer_profile'
 include { CONTIG_ASSEMBLY        } from '../subworkflows/local/contig_assembly'
+include { PURGE_DUPS             } from '../subworkflows/local/purge_dups'
 include { CONTIG_QC              } from '../subworkflows/local/contig_qc'
 include { HIC_SCAFFOLDING        } from '../subworkflows/local/hic_scaffolding'
 include { CURATION               } from '../subworkflows/local/curation'
@@ -63,10 +64,26 @@ workflow INSECTGENOMEASSEMBLY {
     )
 
     //
+    // SUBWORKFLOW: optionally, haplotype duplicates out of the HiFi-only primary contigs with purge_dups: a further
+    // contig set, 'primary_purged', for the QC to compare
+    //
+    def ch_contig_sets = CONTIG_ASSEMBLY.out.contigs
+    if (params.purge_dups) {
+        PURGE_DUPS(
+            CONTIG_ASSEMBLY.out.contigs,
+            PREPARE_READS.out.hifi,
+            KMER_PROFILE.out.genome_size,
+            params.telomere_motif,
+            params.purge_dups_cutoffs,
+        )
+        ch_contig_sets = ch_contig_sets.mix(PURGE_DUPS.out.contigs)
+    }
+
+    //
     // SUBWORKFLOW: QC of every contig set, and the choice of the set to scaffold
     //
     CONTIG_QC(
-        CONTIG_ASSEMBLY.out.contigs,
+        ch_contig_sets,
         PREPARE_READS.out.hifi,
         KMER_PROFILE.out.meryl_db,
         KMER_PROFILE.out.genome_size,

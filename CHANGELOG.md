@@ -19,6 +19,8 @@ Initial release of Eco-Flow/insectgenomeassembly, created with the [nf-core](htt
 
 - [#6](https://github.com/Eco-Flow/insectgenomeassembly/pull/6) - Stage 5, finalising: the curated layout applied (YaHS `juicer post`); mitochondrial scaffolds removed (`--mito_fasta`, minimap2); chromosomes named by size from the layout (`rename_by_size.py`); sequence the scaffolded haplotype lacks taken from the other haplotype by rule (`hap2_rescue.py`, read k-mer counts from meryl); contact map and QC of the final assembly (seqkit, telomeres, BUSCO, Merqury, `assembly_compare.py`, `telomere_ideogram.py`).
 
+- [#7](https://github.com/Eco-Flow/insectgenomeassembly/pull/7) - Stage 2b, purge_dups (optional, `--purge_dups`): haplotype duplicates out of the HiFi-only primary contigs (minimap2 read depth, `pbcstat`, `calcuts` or cut-offs from the k-mer homozygous peak with `--purge_dups_cutoffs kmer`, `split_fa`, self-alignment, `purge_dups -2`, `get_seqs -e`: contig ends only), never removing a telomere-capped chromosome end (`purge_keep_telomeres.py`, from the prototype kits); the result is a further contig set, `primary_purged`, in the contig QC.
+
 ### `Fixed`
 
 ### `Dependencies`
@@ -39,6 +41,7 @@ Initial release of Eco-Flow/insectgenomeassembly, created with the [nf-core](htt
 | `multiqc`      |             | 1.35        |
 | `nanoplot`     |             | 1.48.0      |
 | `pairtools`    |             | 1.1.3       |
+| `purge_dups`   |             | 1.2.6       |
 | `python`       |             | 3.12.2      |
 | `samtools`     |             | 1.25        |
 | `seqkit`       |             | 2.13.0      |

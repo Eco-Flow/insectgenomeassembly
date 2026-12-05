@@ -61,11 +61,15 @@ The two genome size estimates differ on purpose. GenomeScope2 fits a model to th
 <summary>Output files</summary>
 
 - `contigs/<sample>/`
-  - `<sample>.<set>.fasta.gz`: the contig sets. `hap1`, `hap2` and `hic_primary` come from hifiasm phased with the Hi-C reads (diploid samples with Hi-C reads only); `primary` from the HiFi reads alone.
+  - `<sample>.<set>.fasta.gz`: the contig sets. `hap1`, `hap2` and `hic_primary` come from hifiasm phased with the Hi-C reads (diploid samples with Hi-C reads only); `primary` from the HiFi reads alone; `primary_purged` is `primary` after purge_dups (with `--purge_dups`).
   - `<sample>.contig_qc.tsv`: one row per contig set: sequences, total size, N50, satellite share, telomere-capped ends, telomere-to-telomere contigs, internal telomere arrays, BUSCO, Merqury QV and completeness. The k-mer genome size, the reads' satellite share and the chosen set follow at the end.
   - `<sample>.chosen_contig_set.txt`: the set chosen for scaffolding, and why.
 - `contigs/<sample>/hifiasm/`
   - `<sample>.hic.log`, `<sample>.primary.log`: hifiasm's logs. Check that the homozygous coverage hifiasm infers matches the homozygous peak in `kmers/<sample>/<sample>.genome_size.txt`; a large satellite can mislead it.
+- `contigs/<sample>/purge_dups/` (with `--purge_dups`)
+  - `<sample>.PB.stat`, `<sample>.cutoffs`, `<sample>.calcuts.log`: the read-depth histogram along the primary contigs and the cut-offs purge_dups used. Check the cut-offs against the histogram: one-copy regions should sit at the homozygous peak and the boundary below it.
+  - `<sample>.dups.bed.gz`, `<sample>.purge_dups.log`: what purge_dups marked; `<sample>.dups.kept.bed`: what was cut after the telomere rule; `<sample>.dups.overruled.tsv`: the marks the telomere rule overruled, and why.
+  - `<sample>.primary_purged.hap.fasta.gz`: the sequence taken out.
 - `contigs/<sample>/qc/`
   - `seqkit/<sample>.<set>.seqkit.tsv`: size and contiguity.
   - `telomeres/<sample>.<set>.telomeres.txt`, `.bed`: telomere arrays (at least three tandem copies of the motif) and the ends they cap; an end is capped when an array in telomere orientation lies within 10 kb of it.
