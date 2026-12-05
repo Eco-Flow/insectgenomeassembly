@@ -12,6 +12,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 
 - [Reads](#reads) - Read QC of the HiFi (NanoPlot) and Hi-C (FastQC) reads
 - [k-mers](#k-mers) - k-mer spectrum, GenomeScope2 model and genome size estimates from the HiFi reads
+- [Contigs](#contigs) - Contig sets from hifiasm, their QC, and the set chosen for scaffolding
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -50,6 +51,28 @@ The runs of a sample and datatype are concatenated before QC; the merged reads a
 </details>
 
 The two genome size estimates differ on purpose. GenomeScope2 fits a model to the spectrum and leaves out much of the very high-copy sequence, such as satellite arrays. `<sample>.genome_size.txt` divides all k-mers above the error trough by the homozygous peak, so it keeps that sequence; it is the size an assembly that holds the satellite should approach. In a diploid, check that the peak it used is the homozygous one (about twice the heterozygous peak) against the GenomeScope2 plot.
+
+### Contigs
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `contigs/<sample>/`
+  - `<sample>.<set>.fasta.gz`: the contig sets. `hap1`, `hap2` and `hic_primary` come from hifiasm phased with the Hi-C reads (diploid samples with Hi-C reads only); `primary` from the HiFi reads alone.
+  - `<sample>.contig_qc.tsv`: one row per contig set: sequences, total size, N50, satellite share, telomere-capped ends, telomere-to-telomere contigs, internal telomere arrays, BUSCO, Merqury QV and completeness. The k-mer genome size, the reads' satellite share and the chosen set follow at the end.
+  - `<sample>.chosen_contig_set.txt`: the set chosen for scaffolding, and why.
+- `contigs/<sample>/hifiasm/`
+  - `<sample>.hic.log`, `<sample>.primary.log`: hifiasm's logs. Check that the homozygous coverage hifiasm infers matches the homozygous peak in `kmers/<sample>/<sample>.genome_size.txt`; a large satellite can mislead it.
+- `contigs/<sample>/qc/`
+  - `seqkit/<sample>.<set>.seqkit.tsv`: size and contiguity.
+  - `telomeres/<sample>.<set>.telomeres.txt`, `.bed`: telomere arrays (at least three tandem copies of the motif) and the ends they cap; an end is capped when an array in telomere orientation lies within 10 kb of it.
+  - `busco/short_summary.*.txt`: BUSCO completeness and duplication.
+  - `merqury/<set>/`: Merqury QV, k-mer completeness and copy-number spectra (`*.spectra-cn.*.png`); `haps` holds hap1 and hap2 together.
+  - `satellite/<sample>.<set>.satellite.txt`: the satellite's share of each set and of the reads (with `--satellite_fasta`).
+
+</details>
+
+The copy-number spectra are the best check of the phasing: in the `haps` spectra most k-mers should appear once in each haplotype, and a large population present twice in one haplotype at single-copy read depth means duplicates were kept.
 
 ### MultiQC
 

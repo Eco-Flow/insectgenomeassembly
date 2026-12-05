@@ -88,6 +88,28 @@ Rows with different `sample` names are assembled separately, so one samplesheet 
 - **I downloaded the reads from ENA or SRA.** Each run accession (a number starting `ERR`, `SRR` or `DRR`) is one row. A Hi-C run downloads as two files ending `_1.fastq.gz` and `_2.fastq.gz`, which are read 1 and read 2 of one row.
 - **How do I know which Hi-C files make a pair?** The two files of a pair have the same name apart from `R1`/`R2` (or `_1`/`_2`), and contain the same number of reads.
 
+## Assembly settings
+
+### Ploidy and Hi-C phasing
+
+With `--ploidy 2` (the default), a sample with Hi-C reads is assembled twice by hifiasm: phased with the Hi-C reads, giving two haploid assemblies (`hap1`, `hap2`) and a Hi-C primary (`hic_primary`), and from the HiFi reads alone (`primary`, reusing the error-corrected reads of the first run). Phasing keeps the two copies of a heterozygous region apart, so neither haplotype carries both copies of, for example, a satellite array.
+
+A haploid individual, such as a male hymenopteran, or an inbred line has no haplotypes to separate: give `--ploidy 1`, and the sample is assembled from the HiFi reads alone with hifiasm `-l0`. Hi-C phasing of a sample with no heterozygosity fails in hifiasm 0.25.0, so `--ploidy 1` is needed for such samples.
+
+### Telomere motif
+
+`--telomere_motif` is the telomere repeat unit on the G-rich strand. The default, `TTAGG`, is the ancestral insect repeat, but many Hymenoptera have lost it: the social wasps of the prototype kits have `TTGCGTCAGGG` (_Belonogaster_, _Polistes_, _Vespa_) or `TTGCGTCTGGG` (_Vespula_). Check the motif before a run: hifiasm keeps telomere-capped contig ends only for the motif it is given, and the telomere counts of the contig QC, and the curation later on, use it too.
+
+### BUSCO lineage
+
+`--busco_lineage` (default `insecta_odb12`) is downloaded at run time. For a run without internet access, download the lineage beforehand and give its folder with `--busco_lineages_path`.
+
+### Choosing the contig set
+
+The contig QC writes one table per sample (`contigs/<sample>/<sample>.contig_qc.tsv`) and chooses the set to scaffold: the lowest duplicated BUSCO, then the total size nearest the k-mer genome size, then the highest Merqury QV. Usually that is `hap1`. To scaffold another set, give `--contig_set hap2`, `hic_primary` or `primary`.
+
+With `--satellite_fasta` (one satellite monomer), the table also gives the satellite's share of each set and of the HiFi reads. A set well above the reads value keeps extra copies of the satellite.
+
 ## Running the pipeline
 
 The typical command for running the pipeline is as follows:

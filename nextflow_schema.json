@@ -80,10 +80,74 @@
                     "type": "integer",
                     "default": 2,
                     "minimum": 1,
-                    "maximum": 6,
-                    "description": "Ploidy of the sequenced individual, for GenomeScope2.",
-                    "help_text": "Use 1 for a haploid individual, such as a male hymenopteran, and 2 for a diploid one.",
+                    "maximum": 2,
+                    "description": "Ploidy of the sequenced individual: 1 for a haploid or inbred individual, 2 for a diploid one.",
+                    "help_text": "Sets GenomeScope2's model and the contig assembly. A diploid sample with Hi-C reads is assembled by hifiasm phased with Hi-C (hap1, hap2 and a Hi-C primary) and from the HiFi reads alone; a haploid individual, such as a male hymenopteran, or an inbred line has nothing to phase and is assembled from the HiFi reads alone, with `-l0`.",
                     "fa_icon": "fas fa-clone"
+                }
+            }
+        },
+        "contig_assembly_options": {
+            "title": "Contig assembly options",
+            "type": "object",
+            "fa_icon": "fas fa-puzzle-piece",
+            "description": "Contig assembly with hifiasm, and the choice of the contig set to scaffold.",
+            "properties": {
+                "telomere_motif": {
+                    "type": "string",
+                    "default": "TTAGG",
+                    "pattern": "^[ACGTacgt]+$",
+                    "description": "Telomere repeat unit, G-rich strand (the 3' overhang), e.g. TTAGG for most insects.",
+                    "help_text": "hifiasm gets its reverse complement through `--telo-m`, which keeps telomere-capped contig ends; the contig QC counts arrays of at least three tandem copies. Many Hymenoptera lack TTAGG: the social wasps in the prototype kits use TTGCGTCAGGG (*Belonogaster*, *Polistes*, *Vespa*) or TTGCGTCTGGG (*Vespula*).",
+                    "fa_icon": "fas fa-dna"
+                },
+                "contig_set": {
+                    "type": "string",
+                    "default": "auto",
+                    "enum": ["auto", "hap1", "hap2", "hic_primary", "primary"],
+                    "description": "Contig set to scaffold, or 'auto' to choose by rule.",
+                    "help_text": "'auto' takes the set with the lowest duplicated BUSCO, then the total size nearest the k-mer genome size, then the highest Merqury QV. `hap1`, `hap2` and `hic_primary` come from hifiasm phased with Hi-C; `primary` from the HiFi reads alone.",
+                    "fa_icon": "fas fa-check"
+                }
+            }
+        },
+        "contig_qc_options": {
+            "title": "Contig QC options",
+            "type": "object",
+            "fa_icon": "fas fa-clipboard-check",
+            "description": "QC of every contig set: BUSCO, Merqury, telomeres and satellite.",
+            "properties": {
+                "busco_lineage": {
+                    "type": "string",
+                    "default": "insecta_odb12",
+                    "description": "BUSCO lineage dataset, e.g. insecta_odb12 or hymenoptera_odb12.",
+                    "fa_icon": "fas fa-sitemap"
+                },
+                "busco_lineages_path": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "exists": true,
+                    "description": "Folder of downloaded BUSCO lineages, for runs without internet access.",
+                    "fa_icon": "fas fa-folder-open"
+                },
+                "satellite_fasta": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.(fa|fasta|fna)$",
+                    "description": "FASTA of one satellite monomer, to compare its share of each contig set with its share of the reads.",
+                    "help_text": "Exact 12-mers of the monomer, on both strands, are counted in every contig set and in every 20th HiFi read. An assembly above the reads value keeps extra copies (for example both haplotypes of satellite-only contigs); below it, arrays are collapsed.",
+                    "fa_icon": "fas fa-file"
+                },
+                "skip_busco": {
+                    "type": "boolean",
+                    "description": "Skip BUSCO.",
+                    "fa_icon": "fas fa-fast-forward"
+                },
+                "skip_merqury": {
+                    "type": "boolean",
+                    "description": "Skip Merqury.",
+                    "fa_icon": "fas fa-fast-forward"
                 }
             }
         },
@@ -247,6 +311,12 @@
         },
         {
             "$ref": "#/$defs/kmer_options"
+        },
+        {
+            "$ref": "#/$defs/contig_assembly_options"
+        },
+        {
+            "$ref": "#/$defs/contig_qc_options"
         },
         {
             "$ref": "#/$defs/institutional_config_options"

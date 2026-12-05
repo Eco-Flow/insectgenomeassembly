@@ -189,7 +189,11 @@ def toolCitationText() {
             params.skip_nanoplot ? "" : "NanoPlot (De Coster and Rademakers 2023),",
             params.skip_fastqc ? "" : "FastQC (Andrews 2010),",
             "meryl (Rhie et al. 2020),",
-            "GenomeScope2 (Ranallo-Benavidez et al. 2020)",
+            "GenomeScope2 (Ranallo-Benavidez et al. 2020),",
+            "hifiasm (Cheng et al. 2021, 2022),",
+            "SeqKit (Shen et al. 2024),",
+            params.skip_busco ? "" : "BUSCO (Manni et al. 2021),",
+            params.skip_merqury ? "" : "Merqury (Rhie et al. 2020),",
             "and MultiQC (Ewels et al. 2016)",
             "."
         ].join(' ').trim()
@@ -203,6 +207,10 @@ def toolBibliographyText() {
             params.skip_fastqc ? "" : "<li>Andrews S, (2010) FastQC, URL: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).</li>",
             "<li>Rhie, A., Walenz, B. P., Koren, S., & Phillippy, A. M. (2020). Merqury: reference-free quality, completeness, and phasing assessment for genome assemblies. Genome Biology, 21(1), 245. doi: 10.1186/s13059-020-02134-9</li>",
             "<li>Ranallo-Benavidez, T. R., Jaron, K. S., & Schatz, M. C. (2020). GenomeScope 2.0 and Smudgeplot for reference-free profiling of polyploid genomes. Nature Communications, 11(1), 1432. doi: 10.1038/s41467-020-14998-3</li>",
+            "<li>Cheng, H., Concepcion, G. T., Feng, X., Zhang, H., & Li, H. (2021). Haplotype-resolved de novo assembly using phased assembly graphs with hifiasm. Nature Methods, 18(2), 170-175. doi: 10.1038/s41592-020-01056-5</li>",
+            "<li>Cheng, H., Jarvis, E. D., Fedrigo, O., Koepfli, K. P., Urban, L., Gemmell, N. J., & Li, H. (2022). Haplotype-resolved assembly of diploid genomes without parental data. Nature Biotechnology, 40(9), 1332-1335. doi: 10.1038/s41587-022-01261-x</li>",
+            "<li>Shen, W., Sipos, B., & Zhao, L. (2024). SeqKit2: A Swiss army knife for sequence and alignment processing. iMeta, 3(3), e191. doi: 10.1002/imt2.191</li>",
+            params.skip_busco ? "" : "<li>Manni, M., Berkeley, M. R., Seppey, M., Simão, F. A., & Zdobnov, E. M. (2021). BUSCO update: novel and streamlined workflows along with broader and deeper phylogenetic coverage for scoring of eukaryotic, prokaryotic, and viral genomes. Molecular Biology and Evolution, 38(10), 4647-4654. doi: 10.1093/molbev/msab199</li>",
             "<li>Ewels, P., Magnusson, M., Lundin, S., & Käller, M. (2016). MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics , 32(19), 3047–3048. doi: /10.1093/bioinformatics/btw354</li>"
         ].join(' ').trim()
 

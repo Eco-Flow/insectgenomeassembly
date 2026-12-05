@@ -10,6 +10,10 @@
 
 ## Pipeline tools
 
+- [BUSCO](https://pubmed.ncbi.nlm.nih.gov/34320186/)
+
+> Manni M, Berkeley MR, Seppey M, Simão FA, Zdobnov EM. BUSCO Update: Novel and Streamlined Workflows along with Broader and Deeper Phylogenetic Coverage for Scoring of Eukaryotic, Prokaryotic, and Viral Genomes. Mol Biol Evol. 2021 Sep 27;38(10):4647-4654. doi: 10.1093/molbev/msab199. PubMed PMID: 34320186.
+
 - [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 
 > Andrews, S. (2010). FastQC: A Quality Control Tool for High Throughput Sequence Data [Online].
@@ -17,6 +21,14 @@
 - [GenomeScope2](https://pubmed.ncbi.nlm.nih.gov/32188846/)
 
 > Ranallo-Benavidez TR, Jaron KS, Schatz MC. GenomeScope 2.0 and Smudgeplot for reference-free profiling of polyploid genomes. Nat Commun. 2020 Mar 18;11(1):1432. doi: 10.1038/s41467-020-14998-3. PubMed PMID: 32188846.
+
+- [gfatools](https://github.com/lh3/gfatools)
+
+- [hifiasm](https://pubmed.ncbi.nlm.nih.gov/33526886/)
+
+> Cheng H, Concepcion GT, Feng X, Zhang H, Li H. Haplotype-resolved de novo assembly using phased assembly graphs with hifiasm. Nat Methods. 2021 Feb;18(2):170-175. doi: 10.1038/s41592-020-01056-5. PubMed PMID: 33526886.
+
+> Cheng H, Jarvis ED, Fedrigo O, Koepfli KP, Urban L, Gemmell NJ, Li H. Haplotype-resolved assembly of diploid genomes without parental data. Nat Biotechnol. 2022 Sep;40(9):1332-1335. doi: 10.1038/s41587-022-01261-x. PubMed PMID: 35332338.
 
 - [meryl](https://github.com/marbl/meryl), as part of [Merqury](https://pubmed.ncbi.nlm.nih.gov/32928274/)
 
@@ -29,6 +41,10 @@
 - [NanoPlot](https://pubmed.ncbi.nlm.nih.gov/37171891/)
 
 > De Coster W, Rademakers R. NanoPack2: population-scale evaluation of long-read sequencing data. Bioinformatics. 2023 May 4;39(5):btad311. doi: 10.1093/bioinformatics/btad311. PubMed PMID: 37171891.
+
+- [SeqKit](https://doi.org/10.1002/imt2.191)
+
+> Shen W, Sipos B, Zhao L. SeqKit2: A Swiss army knife for sequence and alignment processing. iMeta. 2024;3(3):e191. doi: 10.1002/imt2.191.
 
 ## Software packaging/containerisation tools
 

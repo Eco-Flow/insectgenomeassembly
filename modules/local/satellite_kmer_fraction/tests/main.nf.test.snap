@@ -1,0 +1,88 @@
+{
+    "sarscov2 reads - genome as the repeat unit": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "reads"
+                        },
+                        "test.reads.satellite.txt:md5,212725239e06e5afd27a7f800d8684ad"
+                    ]
+                ],
+                "1": [
+                    [
+                        "SATELLITE_KMER_FRACTION",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "reads"
+                        },
+                        "test.reads.satellite.txt:md5,212725239e06e5afd27a7f800d8684ad"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "SATELLITE_KMER_FRACTION",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-05T12:12:44.318525",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "sarscov2 reads - genome as the repeat unit - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "reads"
+                        },
+                        "test.reads.satellite.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "SATELLITE_KMER_FRACTION",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "reads"
+                        },
+                        "test.reads.satellite.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "SATELLITE_KMER_FRACTION",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-05T12:13:02.168449",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

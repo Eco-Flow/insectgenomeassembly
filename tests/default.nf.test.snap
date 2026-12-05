@@ -2,6 +2,15 @@
     "-profile test": {
         "content": [
             {
+                "BUSCO_BUSCO": {
+                    "busco": "6.1.0"
+                },
+                "CONTIG_QC_TABLE": {
+                    "python": "3.12.2"
+                },
+                "CONTIG_TELOMERES": {
+                    "python": "3.12.2"
+                },
                 "FASTQC": {
                     "fastqc": "0.13.0"
                 },
@@ -10,6 +19,15 @@
                 },
                 "GENOME_SIZE_FROM_HIST": {
                     "python": "3.12.2"
+                },
+                "GFATOOLS_GFA2FA": {
+                    "gfatools": "0.5-r234"
+                },
+                "HIFIASM_PRIMARY": {
+                    "hifiasm": "0.25.0-r726"
+                },
+                "MERQURY_MERQURY": {
+                    "merqury": 1.3
                 },
                 "MERYL_COUNT": {
                     "meryl": "1.4.1"
@@ -20,11 +38,48 @@
                 "NANOPLOT": {
                     "NanoPlot": "1.48.0"
                 },
+                "SEQKIT_STATS": {
+                    "seqkit": "2.13.0"
+                },
                 "Workflow": {
                     "Eco-Flow/insectgenomeassembly": "v1.0.0dev"
                 }
             },
             [
+                "contigs",
+                "contigs/athaliana_2mb",
+                "contigs/athaliana_2mb/athaliana_2mb.chosen_contig_set.txt",
+                "contigs/athaliana_2mb/athaliana_2mb.contig_qc.tsv",
+                "contigs/athaliana_2mb/athaliana_2mb.primary.fasta.gz",
+                "contigs/athaliana_2mb/hifiasm",
+                "contigs/athaliana_2mb/hifiasm/athaliana_2mb.primary.log",
+                "contigs/athaliana_2mb/qc",
+                "contigs/athaliana_2mb/qc/busco",
+                "contigs/athaliana_2mb/qc/busco/athaliana_2mb.primary-busco.batch_summary.txt",
+                "contigs/athaliana_2mb/qc/busco/short_summary.specific.bacteria_odb12.athaliana_2mb.primary.fasta.json",
+                "contigs/athaliana_2mb/qc/busco/short_summary.specific.bacteria_odb12.athaliana_2mb.primary.fasta.txt",
+                "contigs/athaliana_2mb/qc/merqury",
+                "contigs/athaliana_2mb/qc/merqury/primary",
+                "contigs/athaliana_2mb/qc/merqury/primary/athaliana_2mb.HiFi-Col-0_test_data.hist.ploidy",
+                "contigs/athaliana_2mb/qc/merqury/primary/athaliana_2mb.merqury_primary.athaliana_2mb.primary.qv",
+                "contigs/athaliana_2mb/qc/merqury/primary/athaliana_2mb.merqury_primary.athaliana_2mb.primary.spectra-cn.fl.png",
+                "contigs/athaliana_2mb/qc/merqury/primary/athaliana_2mb.merqury_primary.athaliana_2mb.primary.spectra-cn.hist",
+                "contigs/athaliana_2mb/qc/merqury/primary/athaliana_2mb.merqury_primary.athaliana_2mb.primary.spectra-cn.ln.png",
+                "contigs/athaliana_2mb/qc/merqury/primary/athaliana_2mb.merqury_primary.athaliana_2mb.primary.spectra-cn.st.png",
+                "contigs/athaliana_2mb/qc/merqury/primary/athaliana_2mb.merqury_primary.completeness.stats",
+                "contigs/athaliana_2mb/qc/merqury/primary/athaliana_2mb.merqury_primary.dist_only.hist",
+                "contigs/athaliana_2mb/qc/merqury/primary/athaliana_2mb.merqury_primary.qv",
+                "contigs/athaliana_2mb/qc/merqury/primary/athaliana_2mb.merqury_primary.spectra-asm.fl.png",
+                "contigs/athaliana_2mb/qc/merqury/primary/athaliana_2mb.merqury_primary.spectra-asm.hist",
+                "contigs/athaliana_2mb/qc/merqury/primary/athaliana_2mb.merqury_primary.spectra-asm.ln.png",
+                "contigs/athaliana_2mb/qc/merqury/primary/athaliana_2mb.merqury_primary.spectra-asm.st.png",
+                "contigs/athaliana_2mb/qc/merqury/primary/athaliana_2mb.primary_only.bed",
+                "contigs/athaliana_2mb/qc/merqury/primary/athaliana_2mb.primary_only.wig",
+                "contigs/athaliana_2mb/qc/seqkit",
+                "contigs/athaliana_2mb/qc/seqkit/athaliana_2mb.primary.seqkit.tsv",
+                "contigs/athaliana_2mb/qc/telomeres",
+                "contigs/athaliana_2mb/qc/telomeres/athaliana_2mb.primary.telomeres.bed",
+                "contigs/athaliana_2mb/qc/telomeres/athaliana_2mb.primary.telomeres.txt",
                 "kmers",
                 "kmers/athaliana_2mb",
                 "kmers/athaliana_2mb/athaliana_2mb.genome_size.txt",
@@ -38,6 +93,7 @@
                 "kmers/athaliana_2mb/genomescope2/athaliana_2mb_transformed_log_plot.png",
                 "multiqc",
                 "multiqc/multiqc_data",
+                "multiqc/multiqc_data/busco_plot_bacteria_odb12.txt",
                 "multiqc/multiqc_data/fastqc-status-check-heatmap.txt",
                 "multiqc/multiqc_data/fastqc_adapter_content_plot.txt",
                 "multiqc/multiqc_data/fastqc_per_base_n_content_plot.txt",
@@ -50,6 +106,7 @@
                 "multiqc/multiqc_data/llms-full.txt",
                 "multiqc/multiqc_data/multiqc.log",
                 "multiqc/multiqc_data/multiqc.parquet",
+                "multiqc/multiqc_data/multiqc_busco.txt",
                 "multiqc/multiqc_data/multiqc_citations.txt",
                 "multiqc/multiqc_data/multiqc_data.json",
                 "multiqc/multiqc_data/multiqc_fastqc.txt",
@@ -81,8 +138,24 @@
                 "reads/nanoplot/athaliana_2mb/athaliana_2mb_Yield_By_Length.html"
             ],
             [
+                "athaliana_2mb.chosen_contig_set.txt:md5,9a28012c128130c3bd433a6fa0be23dc",
+                "athaliana_2mb.contig_qc.tsv:md5,fdf3ef59af4de38c9749714a8ea4181f",
+                "short_summary.specific.bacteria_odb12.athaliana_2mb.primary.fasta.txt:md5,ab12fdc5073b4aebfb99481f3e68f56d",
+                "athaliana_2mb.HiFi-Col-0_test_data.hist.ploidy:md5,ab78f3e412bc3fff908338181f03ed55",
+                "athaliana_2mb.merqury_primary.athaliana_2mb.primary.qv:md5,161295e0c2d3c7dd797b7ac9486ab3de",
+                "athaliana_2mb.merqury_primary.athaliana_2mb.primary.spectra-cn.hist:md5,99704e18ed753b383d1559acbdd93017",
+                "athaliana_2mb.merqury_primary.completeness.stats:md5,cfda984904778c398892e0a20df568b8",
+                "athaliana_2mb.merqury_primary.dist_only.hist:md5,cfa37fc1010af632cf613fb0a1a5bcca",
+                "athaliana_2mb.merqury_primary.qv:md5,e3ae832db17c1dcef03acf99a0635a9b",
+                "athaliana_2mb.merqury_primary.spectra-asm.hist:md5,b4a9dc534a6ac2dcfa39f809771805fa",
+                "athaliana_2mb.primary_only.bed:md5,95a507b86f3daebad3cd7dd52f1f48c4",
+                "athaliana_2mb.primary_only.wig:md5,37786ca74129f8defe4b3cdff716b7a1",
+                "athaliana_2mb.primary.seqkit.tsv:md5,4fe788639f40fcc214b84eb2b43fa7ee",
+                "athaliana_2mb.primary.telomeres.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "athaliana_2mb.primary.telomeres.txt:md5,af6967ac45606e74f9d135d72139825c",
                 "athaliana_2mb.genome_size.txt:md5,fbd41a7202a815b8dc08c11b1e9f913e",
                 "athaliana_2mb.hist:md5,2cd0294f644f0019617157de189e6621",
+                "busco_plot_bacteria_odb12.txt:md5,27c5a553f36f1bdf71a4da5dee788387",
                 "fastqc-status-check-heatmap.txt:md5,357bbf9ab3a02c9ba021dc9ff002ac25",
                 "fastqc_adapter_content_plot.txt:md5,69781c3be53241d9c569607c12e44bb3",
                 "fastqc_per_base_n_content_plot.txt:md5,a22678292bfd56af91e1cfdf5c6d999a",
@@ -92,15 +165,16 @@
                 "fastqc_per_sequence_quality_scores_plot.txt:md5,a3a90b2a746a7da965d6892bd0fb073a",
                 "fastqc_sequence_counts_plot.txt:md5,93030b9707707f0a571edbdb35a4d34e",
                 "fastqc_sequence_duplication_levels_plot.txt:md5,3e5f8bd7faa82a435e6710adcdcb1aea",
-                "multiqc_citations.txt:md5,613fb67692e408c8225369c2081ff8b9",
+                "multiqc_busco.txt:md5,9878cf21457f73979bd62df5f1e5854c",
+                "multiqc_citations.txt:md5,89855dfde79762d89715a0ce4ad0a829",
                 "multiqc_fastqc.txt:md5,414d60b662ab3c9969df889391469f55",
-                "multiqc_general_stats.txt:md5,48156f093eecd583c48fa1c9b904122c",
+                "multiqc_general_stats.txt:md5,17fbdadffbb0c9b3440b70921790d95b",
                 "multiqc_nanostat.txt:md5,2a1a28d043b61c1308772e10ce596183",
                 "nanostat_fastq_stats_table.txt:md5,bbb1b8f97fbe45b0f64222fcd50becaf",
                 "nanostat_quality_dist.txt:md5,d7d0192af9082e57d3a24ed41853c69e"
             ]
         ],
-        "timestamp": "2026-12-05T11:50:08.788253",
+        "timestamp": "2026-12-05T12:16:41.031651",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

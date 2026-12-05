@@ -13,4 +13,9 @@ reads/nanoplot/*/*.{html,png}
 reads/nanoplot/*/*_NanoStats.txt
 kmers/*/genomescope2/*.png
 kmers/*/genomescope2/*_{model,summary}.txt
+contigs/*/*.fasta.gz
+contigs/*/hifiasm/*.log
+contigs/*/qc/busco/*.json
+contigs/*/qc/busco/*-busco.batch_summary.txt
+contigs/*/qc/merqury/*/*.png
 pipeline_info/*.{html,json,txt,yml}

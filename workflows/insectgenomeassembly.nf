@@ -5,6 +5,8 @@
 */
 include { PREPARE_READS          } from '../subworkflows/local/prepare_reads'
 include { KMER_PROFILE           } from '../subworkflows/local/kmer_profile'
+include { CONTIG_ASSEMBLY        } from '../subworkflows/local/contig_assembly'
+include { CONTIG_QC              } from '../subworkflows/local/contig_qc'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
@@ -47,6 +49,33 @@ workflow INSECTGENOMEASSEMBLY {
         PREPARE_READS.out.hifi,
         params.kmer_size,
     )
+
+    //
+    // SUBWORKFLOW: Contig assembly with hifiasm, phased with the Hi-C reads
+    //
+    CONTIG_ASSEMBLY(
+        PREPARE_READS.out.hifi,
+        PREPARE_READS.out.hic,
+        params.ploidy,
+    )
+
+    //
+    // SUBWORKFLOW: QC of every contig set, and the choice of the set to scaffold
+    //
+    CONTIG_QC(
+        CONTIG_ASSEMBLY.out.contigs,
+        PREPARE_READS.out.hifi,
+        KMER_PROFILE.out.meryl_db,
+        KMER_PROFILE.out.genome_size,
+        params.telomere_motif,
+        params.satellite_fasta,
+        params.busco_lineage,
+        params.busco_lineages_path,
+        params.skip_busco,
+        params.skip_merqury,
+        params.contig_set,
+    )
+    ch_multiqc_files = ch_multiqc_files.mix(CONTIG_QC.out.multiqc_files)
 
     //
     // Collate and save software versions
