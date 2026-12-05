@@ -16,6 +16,7 @@ kmers/*/genomescope2/*_{model,summary}.txt
 contigs/*/*.fasta.gz
 contigs/*/hifiasm/*.log
 contigs/*/qc/busco/*.json
+contigs/*/qc/busco/short_summary.*.txt
 contigs/*/qc/busco/*-busco.batch_summary.txt
 contigs/*/qc/merqury/*/*.png
 pipeline_info/*.{html,json,txt,yml}

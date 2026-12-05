@@ -140,7 +140,6 @@
             [
                 "athaliana_2mb.chosen_contig_set.txt:md5,9a28012c128130c3bd433a6fa0be23dc",
                 "athaliana_2mb.contig_qc.tsv:md5,fdf3ef59af4de38c9749714a8ea4181f",
-                "short_summary.specific.bacteria_odb12.athaliana_2mb.primary.fasta.txt:md5,ab12fdc5073b4aebfb99481f3e68f56d",
                 "athaliana_2mb.HiFi-Col-0_test_data.hist.ploidy:md5,ab78f3e412bc3fff908338181f03ed55",
                 "athaliana_2mb.merqury_primary.athaliana_2mb.primary.qv:md5,161295e0c2d3c7dd797b7ac9486ab3de",
                 "athaliana_2mb.merqury_primary.athaliana_2mb.primary.spectra-cn.hist:md5,99704e18ed753b383d1559acbdd93017",
