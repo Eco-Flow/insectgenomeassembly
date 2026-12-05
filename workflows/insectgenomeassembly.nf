@@ -9,6 +9,7 @@ include { CONTIG_ASSEMBLY        } from '../subworkflows/local/contig_assembly'
 include { CONTIG_QC              } from '../subworkflows/local/contig_qc'
 include { HIC_SCAFFOLDING        } from '../subworkflows/local/hic_scaffolding'
 include { CURATION               } from '../subworkflows/local/curation'
+include { FINALISE               } from '../subworkflows/local/finalise'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
@@ -104,6 +105,34 @@ workflow INSECTGENOMEASSEMBLY {
         params.telomere_motif,
         params.satellite_ranges,
     )
+
+    //
+    // SUBWORKFLOW: The final assembly: layout applied, mitochondrial scaffolds out, chromosomes named, sequence rescued
+    // from the other haplotype, final contact map and QC
+    //
+    FINALISE(
+        CURATION.out.curated_assembly,
+        CURATION.out.curated_layout,
+        HIC_SCAFFOLDING.out.jbat_liftover,
+        HIC_SCAFFOLDING.out.contigs,
+        HIC_SCAFFOLDING.out.contigs_fai,
+        HIC_SCAFFOLDING.out.yahs_bin,
+        CONTIG_ASSEMBLY.out.contigs,
+        KMER_PROFILE.out.meryl_db,
+        KMER_PROFILE.out.histogram,
+        CURATION.out.telomeres_bed,
+        CURATION.out.satellite_bed,
+        params.mito_fasta,
+        params.satellite_fasta,
+        params.min_chrom_length,
+        params.kmer_size,
+        params.telomere_motif,
+        params.busco_lineage,
+        params.busco_lineages_path,
+        params.skip_busco,
+        params.skip_merqury,
+    )
+    ch_multiqc_files = ch_multiqc_files.mix(FINALISE.out.multiqc_files)
 
     //
     // Collate and save software versions

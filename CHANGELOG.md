@@ -17,6 +17,8 @@ Initial release of Eco-Flow/insectgenomeassembly, created with the [nf-core](htt
 
 - [#5](https://github.com/Eco-Flow/insectgenomeassembly/pull/5) - Stage 4, rule-based curation: telomere arrays and satellite arrays (TRF, satellites chosen by rule or `--satellite_ranges`); Hi-C junction tests, telomere tails and grouping; fusion check and contact maps of Hi-C-linked telomere pairs; the layout by rule in two passes with the chain rule and arm pairs, with its log; unplaced-copy check (minimap2); contact map of the curated layout for Juicebox. The prototype's helpers are copied into `bin/` unchanged, but for one line in `pair_heatmaps.py` that skips its figure when no pair of contigs is long enough to draw (it stopped with an error).
 
+- [#6](https://github.com/Eco-Flow/insectgenomeassembly/pull/6) - Stage 5, finalising: the curated layout applied (YaHS `juicer post`); mitochondrial scaffolds removed (`--mito_fasta`, minimap2); chromosomes named by size from the layout (`rename_by_size.py`); sequence the scaffolded haplotype lacks taken from the other haplotype by rule (`hap2_rescue.py`, read k-mer counts from meryl); contact map and QC of the final assembly (seqkit, telomeres, BUSCO, Merqury, `assembly_compare.py`, `telomere_ideogram.py`).
+
 ### `Fixed`
 
 ### `Dependencies`

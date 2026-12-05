@@ -120,6 +120,14 @@ With `--satellite_fasta` (one satellite monomer), the table also gives the satel
 
 Satellite arrays have no uniquely mapping Hi-C reads, so the curation must not read the missing contact across one as a break, and leaves satellite-only pieces unplaced. The satellites are found by rule from the contigs' own tandem repeats (Tandem Repeats Finder): the period with the most sequence in arrays of 2 kb or more, with its multiples, is kept if it holds at least 1% of the contigs, and the search repeats for further families. The telomere repeat is never a satellite. To set the satellites by hand, give their period ranges, e.g. `--satellite_ranges 164-174,328-348,492-522`.
 
+### Mitogenome
+
+Give the mitogenome of the species, or of a close relative, with `--mito_fasta`: hifiasm assembles it as several concatenated copies, and scaffolds with over half their length aligned to it are removed from the final assembly.
+
+### Reviewing the layout
+
+The pipeline builds the layout by rule and applies it without stopping for review. Review it afterwards in Juicebox with the map of the curated layout (`curation/<sample>/maps/`), and with the final contact map (`final/<sample>/<sample>.hic`).
+
 ## Running the pipeline
 
 The typical command for running the pipeline is as follows:
