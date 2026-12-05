@@ -1,0 +1,99 @@
+{
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.named.fa:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.named.agp:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.named.names.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "mito_scaffolds.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "4": [
+                    [
+                        "FINAL_NAMES",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "agp": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.named.agp:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.named.fa:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "mito": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "mito_scaffolds.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "names": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.named.names.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "FINAL_NAMES",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-05T20:10:22.798276",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

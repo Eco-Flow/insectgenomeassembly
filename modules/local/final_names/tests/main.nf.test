@@ -1,0 +1,40 @@
+nextflow_process {
+
+    name "Test Process FINAL_NAMES"
+    script "../main.nf"
+    process "FINAL_NAMES"
+
+    tag "modules"
+    tag "modules_local"
+    tag "final_names"
+
+    // Stub only: the inputs come from earlier steps; the pipeline test runs the module on real data
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', contig_set:'hap1' ],
+                    file('fasta'),
+                    file('agp'),
+                    file('layout'),
+                    file('mito_paf')
+                ])
+                input[1] = 1000000
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

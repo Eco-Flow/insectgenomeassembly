@@ -1,0 +1,37 @@
+nextflow_process {
+
+    name "Test Process FINAL_MAP_AGP"
+    script "../main.nf"
+    process "FINAL_MAP_AGP"
+
+    tag "modules"
+    tag "modules_local"
+    tag "final_map_agp"
+
+    // Stub only: the inputs come from earlier steps; the pipeline test runs the module on real data
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', contig_set:'hap1' ],
+                    file('agp'),
+                    file('contigs_fai')
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}
