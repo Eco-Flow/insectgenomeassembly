@@ -1,0 +1,66 @@
+nextflow_process {
+
+    name "Test Process PURGE_KEEP_TELOMERES"
+    script "../main.nf"
+    process "PURGE_KEEP_TELOMERES"
+
+    tag "modules"
+    tag "modules_local"
+    tag "purge_keep_telomeres"
+
+    // Chromosome 23 of the test reference is capped by telomeres at both ends: the duplicate marked at its left end must
+    // be overruled, the one in the middle kept
+    test("V. germanica chromosomes 23 and 25 - a capped end marked as duplicate") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', contig_set:'primary_purged' ],
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reference/vger_2chr_iyVesGerm1.1.fa.gz', checkIfExists: true),
+                    file("${moduleDir}/tests/dups.bed", checkIfExists: true)
+                ])
+                input[1] = 'TTGCGTCTGGG'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.bed[0][1]).readLines() == [ 'vger_chr23\t2000000\t2050000\tOVLP\tvger_chr25' ] },
+                { assert path(process.out.overruled[0][1]).text.contains('vger_chr23') },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+    // Stub only: the inputs come from earlier steps; the pipeline test runs the module on real data
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', contig_set:'hap1' ],
+                    file('fasta'),
+                    file('dups_bed')
+                ])
+                input[1] = 'TTGCGTCTGGG'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

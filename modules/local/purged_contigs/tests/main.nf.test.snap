@@ -1,0 +1,63 @@
+{
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.hap1.fasta.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.hap1.hap.fasta.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "2": [
+                    [
+                        "PURGED_CONTIGS",
+                        "gzip",
+                        "1.12"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.hap1.fasta.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "haplotigs": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.hap1.hap.fasta.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "versions_gzip": [
+                    [
+                        "PURGED_CONTIGS",
+                        "gzip",
+                        "1.12"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-05T20:33:05.877829",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

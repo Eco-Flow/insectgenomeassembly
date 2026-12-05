@@ -112,9 +112,15 @@ hifiasm starts by allocating a bloom filter of 16 GB. For a genome under 200 Mb,
 
 ### Choosing the contig set
 
-The contig QC writes one table per sample (`contigs/<sample>/<sample>.contig_qc.tsv`) and chooses the set to scaffold: the lowest duplicated BUSCO, then the total size nearest the k-mer genome size, then the highest Merqury QV. Usually that is `hap1`. To scaffold another set, give `--contig_set hap2`, `hic_primary` or `primary`.
+The contig QC writes one table per sample (`contigs/<sample>/<sample>.contig_qc.tsv`) and chooses the set to scaffold: the lowest duplicated BUSCO, then the total size nearest the k-mer genome size, then the highest Merqury QV. Usually that is `hap1`. To scaffold another set, give `--contig_set hap2`, `hic_primary` or `primary` (or `primary_purged`, with `--purge_dups`).
 
 With `--satellite_fasta` (one satellite monomer), the table also gives the satellite's share of each set and of the HiFi reads. A set well above the reads value keeps extra copies of the satellite.
+
+### Purging haplotype duplicates
+
+hifiasm's HiFi-only primary contigs (`primary`) can keep both copies of a region where the two haplotypes differ. With `--purge_dups`, [purge_dups](https://github.com/dfguan/purge_dups) takes the lower-depth copy out, and the result joins the comparison as a further contig set, `primary_purged`; the rule (or `--contig_set primary_purged`) can then choose it. Only contig ends are cut, never the middle of a contig, and a telomere-capped end of a contig of 100 kb or more is never removed unless the whole contig goes and the contig it duplicates has a capped end of its own.
+
+purge_dups sets its read-depth cut-offs from the contigs, assuming one diploid individual. If the HiFi reads were pooled from several individuals, give `--purge_dups_cutoffs kmer` to set them from the homozygous peak of the k-mer spectrum instead. Check the cut-offs against the depth histogram in `contigs/<sample>/purge_dups/`.
 
 ### Satellites in the curation
 

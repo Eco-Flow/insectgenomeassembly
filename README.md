@@ -22,7 +22,7 @@
 1. Merge the sequencing runs of each sample ([`cat`](https://www.gnu.org/software/coreutils/))
 2. Read QC: HiFi reads ([`NanoPlot`](https://github.com/wdecoster/NanoPlot)), Hi-C reads ([`FastQC`](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/))
 3. k-mer profile of the HiFi reads ([`meryl`](https://github.com/marbl/meryl)), genome size and heterozygosity ([`GenomeScope2`](https://github.com/tbenavi1/genomescope2.0)), and a genome size that keeps high-copy satellite
-4. Contig assembly ([`hifiasm`](https://github.com/chhylp123/hifiasm)): phased with Hi-C for a diploid sample (hap1, hap2), and from the HiFi reads alone
+4. Contig assembly ([`hifiasm`](https://github.com/chhylp123/hifiasm)): phased with Hi-C for a diploid sample (hap1, hap2), and from the HiFi reads alone; optionally with haplotype duplicates purged from the latter ([`purge_dups`](https://github.com/dfguan/purge_dups))
 5. QC of every contig set ([`seqkit`](https://bioinf.shenwei.me/seqkit/), [`BUSCO`](https://busco.ezlab.org/), [`Merqury`](https://github.com/marbl/merqury), telomere-capped ends, optionally a satellite's share against the reads), and the set to scaffold chosen by rule
 6. Hi-C mapping ([`bwa-mem2`](https://github.com/bwa-mem2/bwa-mem2), [`pairtools`](https://github.com/open2c/pairtools)), scaffolding ([`YaHS`](https://github.com/c-zhou/yahs)) and contact maps for Juicebox ([`Juicer Tools`](https://github.com/aidenlab/juicer))
 7. Rule-based curation: telomere arrays, satellite arrays ([`TRF`](https://github.com/Benson-Genomics-Lab/TRF)), cuts and joins tested against the Hi-C contact curve, grouping, the layout by rule with a log of every decision, and a contact map of the layout for review in Juicebox
