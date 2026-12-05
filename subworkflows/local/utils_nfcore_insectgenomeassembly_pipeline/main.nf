@@ -207,7 +207,9 @@ def toolCitationText() {
             "pairtools (Open2C et al. 2024),",
             "SAMtools (Danecek et al. 2021),",
             "YaHS (Zhou et al. 2023),",
-            "Juicer Tools (Durand et al. 2016)",
+            "Juicer Tools (Durand et al. 2016),",
+            "Tandem Repeats Finder (Benson 1999),",
+            "minimap2 (Li 2018)",
             "and MultiQC (Ewels et al. 2016)",
             "."
         ].join(' ').trim()
@@ -230,6 +232,8 @@ def toolBibliographyText() {
             "<li>Danecek, P., Bonfield, J. K., Liddle, J., Marshall, J., Ohan, V., Pollard, M. O., Whitwham, A., Keane, T., McCarthy, S. A., Davies, R. M., & Li, H. (2021). Twelve years of SAMtools and BCFtools. GigaScience, 10(2), giab008. doi: 10.1093/gigascience/giab008</li>",
             "<li>Zhou, C., McCarthy, S. A., & Durbin, R. (2023). YaHS: yet another Hi-C scaffolding tool. Bioinformatics, 39(1), btac808. doi: 10.1093/bioinformatics/btac808</li>",
             "<li>Durand, N. C., Shamim, M. S., Machol, I., Rao, S. S., Huntley, M. H., Lander, E. S., & Aiden, E. L. (2016). Juicer provides a one-click system for analyzing loop-resolution Hi-C experiments. Cell Systems, 3(1), 95-98. doi: 10.1016/j.cels.2016.07.002</li>",
+            "<li>Benson, G. (1999). Tandem repeats finder: a program to analyze DNA sequences. Nucleic Acids Research, 27(2), 573-580. doi: 10.1093/nar/27.2.573</li>",
+            "<li>Li, H. (2018). Minimap2: pairwise alignment for nucleotide sequences. Bioinformatics, 34(18), 3094-3100. doi: 10.1093/bioinformatics/bty191</li>",
             "<li>Ewels, P., Magnusson, M., Lundin, S., & Käller, M. (2016). MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics , 32(19), 3047–3048. doi: /10.1093/bioinformatics/btw354</li>"
         ].join(' ').trim()
 

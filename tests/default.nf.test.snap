@@ -2,6 +2,9 @@
     "-profile test": {
         "content": [
             {
+                "AUTO_CURATE": {
+                    "python": "3.12.2"
+                },
                 "BUSCO_BUSCO": {
                     "busco": "6.1.0"
                 },
@@ -21,6 +24,15 @@
                 "CONTIG_TELOMERES": {
                     "python": "3.12.2"
                 },
+                "CONTIG_TELOMERES_CURATION": {
+                    "python": "3.12.2"
+                },
+                "CURATED_TRACKS": {
+                    "python": "3.12.2"
+                },
+                "EXTRACT_REGIONS": {
+                    "samtools": 1.25
+                },
                 "FASTQC": {
                     "fastqc": "0.13.0"
                 },
@@ -36,11 +48,17 @@
                 "GUNZIP_CONTIGS": {
                     "gunzip": 1.13
                 },
+                "HIC_EVIDENCE": {
+                    "python": "3.12.2"
+                },
                 "HIFIASM_HIC": {
                     "hifiasm": "0.25.0-r726"
                 },
                 "HIFIASM_PRIMARY": {
                     "hifiasm": "0.25.0-r726"
+                },
+                "JUICERTOOLS_PRE_CURATED": {
+                    "juicer_tools": "2.20.00"
                 },
                 "JUICERTOOLS_PRE_JBAT": {
                     "juicer_tools": "2.20.00"
@@ -57,6 +75,9 @@
                 "MERYL_HISTOGRAM": {
                     "meryl": "1.4.1"
                 },
+                "MINIMAP2_ALIGN_UNPLACED": {
+                    "minimap2": "2.30-r1287"
+                },
                 "NANOPLOT": {
                     "NanoPlot": "1.48.0"
                 },
@@ -72,6 +93,9 @@
                 "PAIRTOOLS_SPLIT": {
                     "pairtools": "1.1.3"
                 },
+                "PAIR_HEATMAPS": {
+                    "python": "3.12.13"
+                },
                 "SAMTOOLS_FAIDX_CONTIGS": {
                     "samtools": 1.25
                 },
@@ -81,11 +105,23 @@
                 "SAMTOOLS_SORT_BY_NAME": {
                     "samtools": 1.25
                 },
+                "SATELLITE_TRACK": {
+                    "python": "3.12.2"
+                },
                 "SEQKIT_STATS": {
                     "seqkit": "2.13.0"
                 },
                 "SEQKIT_STATS_SCAFFOLDS": {
                     "seqkit": "2.13.0"
+                },
+                "TELOMERE_PAIRS": {
+                    "python": "3.12.2"
+                },
+                "TRF": {
+                    "trf": "4.09.1"
+                },
+                "UNPLACED_COPIES": {
+                    "python": "3.12.2"
                 },
                 "Workflow": {
                     "Eco-Flow/insectgenomeassembly": "v1.0.0dev"
@@ -94,6 +130,9 @@
                     "yahs": "1.2.2"
                 },
                 "YAHS_CONTIG_EC": {
+                    "yahs": "1.2.2"
+                },
+                "YAHS_JUICERPRE_CURATED": {
                     "yahs": "1.2.2"
                 },
                 "YAHS_JUICERPRE_JBAT": {
@@ -203,6 +242,67 @@
                 "contigs/vger_2chr/vger_2chr.hap2.fasta.gz",
                 "contigs/vger_2chr/vger_2chr.hic_primary.fasta.gz",
                 "contigs/vger_2chr/vger_2chr.primary.fasta.gz",
+                "curation",
+                "curation/vger_2chr",
+                "curation/vger_2chr/hic_evidence",
+                "curation/vger_2chr/hic_evidence/JBAT.contigs.bed",
+                "curation/vger_2chr/hic_evidence/JBAT.grouping.groups.bed",
+                "curation/vger_2chr/hic_evidence/cuts.tsv",
+                "curation/vger_2chr/hic_evidence/grouping.contigs.tsv",
+                "curation/vger_2chr/hic_evidence/grouping.end_links.tsv",
+                "curation/vger_2chr/hic_evidence/grouping.groups.bed",
+                "curation/vger_2chr/hic_evidence/grouping.groups.tsv",
+                "curation/vger_2chr/hic_evidence/grouping.merges.tsv",
+                "curation/vger_2chr/hic_evidence/grouping.yahs_joins.tsv",
+                "curation/vger_2chr/hic_evidence/hic_evidence.log",
+                "curation/vger_2chr/hic_evidence/junctions.cuts.tsv",
+                "curation/vger_2chr/hic_evidence/junctions.tsv",
+                "curation/vger_2chr/hic_evidence/junctions_yahs.cuts.tsv",
+                "curation/vger_2chr/hic_evidence/junctions_yahs.tsv",
+                "curation/vger_2chr/hic_evidence/telomere_tails.cuts.tsv",
+                "curation/vger_2chr/layout",
+                "curation/vger_2chr/layout/JBAT.contigs.bed",
+                "curation/vger_2chr/layout/JBAT.grouping.groups.bed",
+                "curation/vger_2chr/layout/JBAT.vger_2chr.contigs.satellite.bed",
+                "curation/vger_2chr/layout/JBAT.vger_2chr.contigs.telomeres.bed",
+                "curation/vger_2chr/layout/arm_pairs.tsv",
+                "curation/vger_2chr/layout/auto_curate.log",
+                "curation/vger_2chr/layout/chain_links.joins.tsv",
+                "curation/vger_2chr/layout/chain_links.tsv",
+                "curation/vger_2chr/layout/curated.agp",
+                "curation/vger_2chr/layout/curated.assembly",
+                "curation/vger_2chr/layout/curated.layout.tsv",
+                "curation/vger_2chr/layout/curated.log.tsv",
+                "curation/vger_2chr/layout/curation_groups.bed",
+                "curation/vger_2chr/layout/pass1.agp",
+                "curation/vger_2chr/layout/pass1.assembly",
+                "curation/vger_2chr/layout/pass1.layout.tsv",
+                "curation/vger_2chr/layout/pass1.log.tsv",
+                "curation/vger_2chr/layout/placed.regions",
+                "curation/vger_2chr/layout/unplaced.regions",
+                "curation/vger_2chr/layout/unplaced_copies.tsv",
+                "curation/vger_2chr/maps",
+                "curation/vger_2chr/maps/curated.scaffolds.bed",
+                "curation/vger_2chr/maps/curated_JBAT.contigs.bed",
+                "curation/vger_2chr/maps/curated_JBAT.curated.scaffolds.bed",
+                "curation/vger_2chr/maps/curated_JBAT.grouping.groups.bed",
+                "curation/vger_2chr/maps/curated_JBAT.vger_2chr.contigs.satellite.bed",
+                "curation/vger_2chr/maps/curated_JBAT.vger_2chr.contigs.telomeres.bed",
+                "curation/vger_2chr/maps/vger_2chr.curated_JBAT.assembly",
+                "curation/vger_2chr/maps/vger_2chr.curated_JBAT.chrom.sizes",
+                "curation/vger_2chr/maps/vger_2chr.curated_JBAT.hic",
+                "curation/vger_2chr/maps/vger_2chr.curated_JBAT.liftover.agp",
+                "curation/vger_2chr/telomere_pairs",
+                "curation/vger_2chr/telomere_pairs/pair_heatmaps.corners.tsv",
+                "curation/vger_2chr/telomere_pairs/pair_heatmaps.counts.tsv.gz",
+                "curation/vger_2chr/telomere_pairs/pair_heatmaps.png",
+                "curation/vger_2chr/telomere_pairs/telomere_pairs.tsv",
+                "curation/vger_2chr/tracks",
+                "curation/vger_2chr/tracks/vger_2chr.contigs.satellite.bed",
+                "curation/vger_2chr/tracks/vger_2chr.contigs.satellite_choice.txt",
+                "curation/vger_2chr/tracks/vger_2chr.contigs.telomeres.bed",
+                "curation/vger_2chr/tracks/vger_2chr.contigs.telomeres.txt",
+                "curation/vger_2chr/tracks/vger_2chr.contigs.trf_periods.tsv",
                 "kmers",
                 "kmers/vger_2chr",
                 "kmers/vger_2chr/genomescope2",
@@ -337,6 +437,56 @@
                 "vger_2chr.primary.telomeres.txt:md5,5de02d87604023b55a65d17755365160",
                 "vger_2chr.chosen_contig_set.txt:md5,2cb0805a2c83a98109170ba2d9eb3a7d",
                 "vger_2chr.contig_qc.tsv:md5,eba5af8a36f388e08d3c6b72b674a07b",
+                "JBAT.contigs.bed:md5,d0f2f3d16145c560606190c80e2d1a8f",
+                "JBAT.grouping.groups.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "cuts.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "grouping.contigs.tsv:md5,4459071420b5f6947b8080d7b9e469ae",
+                "grouping.end_links.tsv:md5,c8308ade7b70d266349c18a627d10a34",
+                "grouping.groups.bed:md5,830db6e2dcca99fbe3ad0cf3a875ca05",
+                "grouping.groups.tsv:md5,47137d5fc5c0908be8df60611b663ede",
+                "grouping.merges.tsv:md5,8cf14f9ea9b0d6cb1f84b1bbcbab9ad4",
+                "grouping.yahs_joins.tsv:md5,d3bbb599413d927fceae736c76dcf99a",
+                "junctions.cuts.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "junctions.tsv:md5,ae66cf982b99870be0b6d2db53f07a34",
+                "junctions_yahs.cuts.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "junctions_yahs.tsv:md5,df8c89d4cd7846aed4a95cbacaf5cb32",
+                "telomere_tails.cuts.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "JBAT.contigs.bed:md5,4fb091e4d98713d969dcf488de9297a4",
+                "JBAT.grouping.groups.bed:md5,41424a3e05a4969a0553b1dc6fa85a9f",
+                "JBAT.vger_2chr.contigs.satellite.bed:md5,5cd3ad4b1627882bffa86f9fb839b2d9",
+                "JBAT.vger_2chr.contigs.telomeres.bed:md5,aab28803c215540ab4f13a3bf863c5e8",
+                "arm_pairs.tsv:md5,1a3c3c9d7716121be1472cd46002ccf6",
+                "chain_links.joins.tsv:md5,a9f508b6f0923171847efd601bf79d9b",
+                "chain_links.tsv:md5,0ab8f6350301ddcc961b5e95ecd49e55",
+                "curated.agp:md5,338b1e86aa12f2fb0d5145bf91ef8980",
+                "curated.assembly:md5,0291a81b1dcadb4e56cdd0c83c9c8ade",
+                "curated.layout.tsv:md5,1fd5a9bd381d65f4949d58368dd7c638",
+                "curated.log.tsv:md5,c74890c9d26da31f412ce0b715447f7f",
+                "curation_groups.bed:md5,830db6e2dcca99fbe3ad0cf3a875ca05",
+                "pass1.agp:md5,b18c973b328d964753ed89335da21b4f",
+                "pass1.assembly:md5,0d30a8ef1a5fda5592db62dbd1268caf",
+                "pass1.layout.tsv:md5,aa126ec0239a5f74874bc52e09a06dbb",
+                "pass1.log.tsv:md5,f15ad91e5c9bddefd28249befa470a5d",
+                "placed.regions:md5,545f4dc314166ed42c46791e9e5410c8",
+                "unplaced.regions:md5,7b79279f41bb679e2189a70e61cd3446",
+                "unplaced_copies.tsv:md5,a5dd558f325848c189bce3acdb9c8152",
+                "curated.scaffolds.bed:md5,88f9a439a406e89baffad2c29967665c",
+                "curated_JBAT.contigs.bed:md5,4fb091e4d98713d969dcf488de9297a4",
+                "curated_JBAT.curated.scaffolds.bed:md5,e93644a426d56b1bdb5f1fde10499e0b",
+                "curated_JBAT.grouping.groups.bed:md5,41424a3e05a4969a0553b1dc6fa85a9f",
+                "curated_JBAT.vger_2chr.contigs.satellite.bed:md5,5cd3ad4b1627882bffa86f9fb839b2d9",
+                "curated_JBAT.vger_2chr.contigs.telomeres.bed:md5,aab28803c215540ab4f13a3bf863c5e8",
+                "vger_2chr.curated_JBAT.assembly:md5,35d3d9dffc79adfdd2207357ec5cec3d",
+                "vger_2chr.curated_JBAT.chrom.sizes:md5,8005b9f6cbc9fbbf83434525fd9a2023",
+                "vger_2chr.curated_JBAT.liftover.agp:md5,cc58d205ac90d745070ab2b0930f129e",
+                "pair_heatmaps.corners.tsv:md5,4010af63667be2290c739105d3d0ce4d",
+                "pair_heatmaps.counts.tsv.gz:md5,823f012a804aeeb28220a19b1a578de8",
+                "telomere_pairs.tsv:md5,cfda462c201ca331cf5cff83f65cead6",
+                "vger_2chr.contigs.satellite.bed:md5,679510c3644e63cf469f878050d3b178",
+                "vger_2chr.contigs.satellite_choice.txt:md5,95fa8cfacf5a22418a8c401c8c262c46",
+                "vger_2chr.contigs.telomeres.bed:md5,2463cda8118bd2ba9a34702fa65f91b5",
+                "vger_2chr.contigs.telomeres.txt:md5,1175aa8fc6d20a86ba22c6365bfbbe8c",
+                "vger_2chr.contigs.trf_periods.tsv:md5,d683642cbb46ee8d065709f76600db46",
                 "vger_2chr.genome_size.txt:md5,33a8460db45cce98df05df8d772ccb34",
                 "vger_2chr.hist:md5,ae5a708191ef44103c54818906ecd67a",
                 "broom_plot_FF.txt:md5,62d9d0fb802143faf7c41590b25712c8",
@@ -379,7 +529,7 @@
                 "vger_2chr.yahs_contig_ec_scaffolds_final.agp:md5,a80288dc9d6caf6b309aa874207db180"
             ]
         ],
-        "timestamp": "2026-12-05T18:26:53.58877",
+        "timestamp": "2026-12-05T18:53:47.998553",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

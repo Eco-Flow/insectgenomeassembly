@@ -1,0 +1,58 @@
+nextflow_process {
+
+    name "Test Process TRF"
+    script "../main.nf"
+    process "TRF"
+
+    tag "modules"
+    tag "modules_local"
+    tag "trf"
+
+    test("V. germanica mitogenome") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', contig_set:'hap1' ],
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reference/vger_mt_HG996553.1.fa', checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.trf[0][1]).text.startsWith('@vger_mt') },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+    test("V. germanica mitogenome - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', contig_set:'hap1' ],
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reference/vger_mt_HG996553.1.fa', checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

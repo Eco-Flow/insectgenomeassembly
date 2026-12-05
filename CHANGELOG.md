@@ -15,6 +15,8 @@ Initial release of Eco-Flow/insectgenomeassembly, created with the [nf-core](htt
 
 - [#4](https://github.com/Eco-Flow/insectgenomeassembly/pull/4) - Stage 3, Hi-C scaffolding: Hi-C reads mapped to the chosen contig set (bwa-mem2 `-5SP -T0`, pairtools parse, sort, dedup and split); YaHS without contig error correction (the scaffolds) and with it at MAPQ 40 (the candidate cuts for curation); contact maps of the scaffolds and for Juicebox Assembly Tools (YaHS `juicer pre` as a local module, Juicer Tools `pre`). The test profile now uses reads simulated from two chromosomes and the mitogenome of _Vespula germanica_ (diploid, telomere-capped, three contigs per chromosome; Eco-Flow/test-datasets, branch `insectgenomeassembly`), and the stub test covers the haploid path. `--hifiasm_bloom_bits` (hifiasm `-f`; 0 for genomes under 200 Mb) avoids hifiasm's 16-GB bloom filter on small genomes.
 
+- [#5](https://github.com/Eco-Flow/insectgenomeassembly/pull/5) - Stage 4, rule-based curation: telomere arrays and satellite arrays (TRF, satellites chosen by rule or `--satellite_ranges`); Hi-C junction tests, telomere tails and grouping; fusion check and contact maps of Hi-C-linked telomere pairs; the layout by rule in two passes with the chain rule and arm pairs, with its log; unplaced-copy check (minimap2); contact map of the curated layout for Juicebox. The prototype's helpers are copied into `bin/` unchanged, but for one line in `pair_heatmaps.py` that skips its figure when no pair of contigs is long enough to draw (it stopped with an error).
+
 ### `Fixed`
 
 ### `Dependencies`
@@ -31,12 +33,14 @@ Initial release of Eco-Flow/insectgenomeassembly, created with the [nf-core](htt
 | `juicertools`  |             | 2.20.00     |
 | `merqury`      |             | 1.3         |
 | `meryl`        |             | 1.4.1       |
+| `minimap2`     |             | 2.30        |
 | `multiqc`      |             | 1.35        |
 | `nanoplot`     |             | 1.48.0      |
 | `pairtools`    |             | 1.1.3       |
 | `python`       |             | 3.12.2      |
 | `samtools`     |             | 1.25        |
 | `seqkit`       |             | 2.13.0      |
+| `trf`          |             | 4.09.1      |
 | `yahs`         |             | 1.2.2       |
 
 ### `Deprecated`
