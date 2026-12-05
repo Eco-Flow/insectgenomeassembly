@@ -1,0 +1,15 @@
+# name  image (BioContainers; tags as in the B. juncea kit, every one checked on quay.io, 20 Oct 2026)
+hifiasm       quay.io/biocontainers/hifiasm:0.25.0--h5ca1c30_0
+meryl         quay.io/biocontainers/meryl:1.4.2--hd19868c_0
+merqury       quay.io/biocontainers/merqury:1.4.1--hdfd78af_1
+genomescope2  quay.io/biocontainers/genomescope2:2.1.0--py313r44hdfd78af_0
+busco         quay.io/biocontainers/busco:6.1.0--pyhdfd78af_2
+seqkit        quay.io/biocontainers/seqkit:2.14.0--hb192632_0
+minimap2      quay.io/biocontainers/minimap2:2.31--h118bc1c_0
+samtools      quay.io/biocontainers/samtools:1.24--h9dcdb79_1
+bwa-mem2      quay.io/biocontainers/bwa-mem2:2.3--he70b90d_0
+pairtools     quay.io/biocontainers/pairtools:1.1.3--py311h534e829_0
+yahs          quay.io/biocontainers/yahs:1.2.2--he4a0461_0
+juicertools   quay.io/biocontainers/juicertools:2.20.00--hdfd78af_0
+trf           quay.io/biocontainers/trf:4.09.1--hec16e2b_3
+purge_dups    quay.io/biocontainers/purge_dups:1.2.6--h577a1d6_3
