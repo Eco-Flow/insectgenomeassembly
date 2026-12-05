@@ -22,8 +22,11 @@ process TELOMERE_IDEOGRAM {
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
-    export MPLCONFIGDIR=\$PWD/.mpl
-    telomere_ideogram.py ${agp} --telomeres ${telomeres} --satellite ${satellite} --only 'chr\\d+' ${args} --out ${prefix}.ideogram
+    export MPLCONFIGDIR=\$PWD/.mpl XDG_CACHE_HOME=\$PWD/.cache
+    # legend name of the satellite: the name stage 4 gave it (column 4 of its BED), not the helper's default
+    SAT_LABEL=satellite
+    if [ -s ${satellite} ]; then SAT_LABEL="satellite (\$(cut -f4 ${satellite} | sort -u | paste -sd, -))"; fi
+    telomere_ideogram.py ${agp} --telomeres ${telomeres} --satellite ${satellite} --only 'chr\\d+' --sat-label "\$SAT_LABEL" ${args} --out ${prefix}.ideogram
     """
 
     stub:

@@ -129,18 +129,18 @@ workflow FINALISE {
             rescued ? [ meta ] + rescued : [ meta, fasta, agp, names ]
         }
         .multiMap { meta, fasta, agp, names ->
-            fasta: [ meta, fasta ]
             agp: [ meta, agp ]
             all: [ meta, fasta, agp, names ]
         }
     FINAL_ASSEMBLY(ch_final.all)
+    def ch_final_fasta = FINAL_ASSEMBLY.out.uncompressed
 
     //
     // MODULES: contact map of the final assembly
     //
     FINAL_MAP_AGP(ch_final.agp.join(ch_contigs_fai))
     YAHS_JUICERPRE_FINAL(ch_yahs_bin.join(FINAL_MAP_AGP.out.agp).join(ch_contigs_fai), false)
-    SAMTOOLS_FAIDX_FINAL(ch_final.fasta.map { meta, fasta -> [ meta, fasta, [] ] }, true)
+    SAMTOOLS_FAIDX_FINAL(ch_final_fasta.map { meta, fasta -> [ meta, fasta, [] ] }, true)
     def ch_pre_final = YAHS_JUICERPRE_FINAL.out.links
         .join(SAMTOOLS_FAIDX_FINAL.out.sizes)
         .multiMap { meta, links, sizes ->
@@ -152,12 +152,12 @@ workflow FINALISE {
     //
     // MODULES: QC of the final assembly
     //
-    SEQKIT_STATS_FINAL(ch_final.fasta)
-    CONTIG_TELOMERES_FINAL(ch_final.fasta, telomere_motif)
+    SEQKIT_STATS_FINAL(ch_final_fasta)
+    CONTIG_TELOMERES_FINAL(ch_final_fasta, telomere_motif)
     def ch_busco_table = channel.empty()
     if (!skip_busco) {
         BUSCO_BUSCO_FINAL(
-            ch_final.fasta,
+            ch_final_fasta,
             'genome',
             busco_lineage,
             busco_lineages_path ? file(busco_lineages_path, checkIfExists: true) : [],
@@ -169,7 +169,7 @@ workflow FINALISE {
     }
     if (!skip_merqury) {
         MERQURY_MERQURY_FINAL(
-            ch_final.fasta
+            ch_final_fasta
                 .map { meta, fasta -> [ meta.id, meta, fasta ] }
                 .join(ch_meryl_db.map { meta, db -> [ meta.id, db ] })
                 .map { _id, meta, fasta, db -> [ meta, db, fasta ] }

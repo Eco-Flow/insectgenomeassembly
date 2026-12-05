@@ -24,8 +24,11 @@ process ASSEMBLY_COMPARE {
     def prefix = task.ext.prefix ?: "${meta.id}"
     def busco_arg = busco_table ? ",busco=${busco_table}" : ''
     """
+    # name of the satellite: the name stage 4 gave it (column 4 of its BED)
+    SAT_LABEL=satellite
+    if [ -s ${satellite} ]; then SAT_LABEL="satellite (\$(cut -f4 ${satellite} | sort -u | paste -sd, -))"; fi
     assembly_compare.py "name=${meta.id},layout=${agp},telomeres=${telomeres},satellite=${satellite}${busco_arg}" \\
-        ${args} --sat-label satellite --out ${prefix}
+        ${args} --sat-label "\$SAT_LABEL" --out ${prefix}
     """
 
     stub:

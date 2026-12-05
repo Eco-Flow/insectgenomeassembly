@@ -12,6 +12,7 @@ process FINAL_ASSEMBLY {
 
     output:
     tuple val(meta), path("${prefix}.fa.gz")    , emit: fasta
+    tuple val(meta), path("${prefix}.fa")       , emit: uncompressed
     tuple val(meta), path("${prefix}.agp")      , emit: agp
     tuple val(meta), path("${prefix}.names.tsv"), emit: names
     tuple val("${task.process}"), val('python'), eval("python3 --version | sed 's/Python //'"), emit: versions_python, topic: versions
@@ -20,10 +21,12 @@ process FINAL_ASSEMBLY {
     task.ext.when == null || task.ext.when
 
     script:
-    // The final assembly under the sample's name, whichever step made it
+    // The final assembly under the sample's name, whichever step made it. The uncompressed copy (not published) is
+    // what the final map and QC read, so their reports name the file that is published.
     prefix = task.ext.prefix ?: "${meta.id}"
     """
-    gzip -c ${fasta} > ${prefix}.fa.gz
+    cp ${fasta} ${prefix}.fa
+    gzip -c ${prefix}.fa > ${prefix}.fa.gz
     cp ${agp} ${prefix}.agp
     cp ${names} ${prefix}.names.tsv
     """
@@ -32,6 +35,6 @@ process FINAL_ASSEMBLY {
     prefix = task.ext.prefix ?: "${meta.id}"
     """
     echo "" | gzip > ${prefix}.fa.gz
-    touch ${prefix}.agp ${prefix}.names.tsv
+    touch ${prefix}.fa ${prefix}.agp ${prefix}.names.tsv
     """
 }
