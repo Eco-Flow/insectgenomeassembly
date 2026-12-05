@@ -83,7 +83,6 @@
             [
                 "athaliana_2mb.genome_size.txt:md5,fbd41a7202a815b8dc08c11b1e9f913e",
                 "athaliana_2mb.hist:md5,2cd0294f644f0019617157de189e6621",
-                "athaliana_2mb_summary.txt:md5,ba6c7095931ea2dee57dc259eb1cda5b",
                 "fastqc-status-check-heatmap.txt:md5,357bbf9ab3a02c9ba021dc9ff002ac25",
                 "fastqc_adapter_content_plot.txt:md5,69781c3be53241d9c569607c12e44bb3",
                 "fastqc_per_base_n_content_plot.txt:md5,a22678292bfd56af91e1cfdf5c6d999a",
@@ -98,11 +97,10 @@
                 "multiqc_general_stats.txt:md5,48156f093eecd583c48fa1c9b904122c",
                 "multiqc_nanostat.txt:md5,2a1a28d043b61c1308772e10ce596183",
                 "nanostat_fastq_stats_table.txt:md5,bbb1b8f97fbe45b0f64222fcd50becaf",
-                "nanostat_quality_dist.txt:md5,d7d0192af9082e57d3a24ed41853c69e",
-                "athaliana_2mb_NanoStats.txt:md5,02c7c34cc9df35e5e5616e94acd841e4"
+                "nanostat_quality_dist.txt:md5,d7d0192af9082e57d3a24ed41853c69e"
             ]
         ],
-        "timestamp": "2026-12-05T11:35:01.66493",
+        "timestamp": "2026-12-05T11:50:08.788253",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
