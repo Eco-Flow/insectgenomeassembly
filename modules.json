@@ -12,7 +12,7 @@
                     },
                     "fastqc": {
                         "branch": "master",
-                        "git_sha": "18eb358065b06f2d3419e37383b002fe7db3da02",
+                        "git_sha": "f3a7fb3aca1320fcd5e607c36c8c3a4133f2680b",
                         "installed_by": ["modules"]
                     },
                     "genomescope2": {
@@ -32,7 +32,7 @@
                     },
                     "multiqc": {
                         "branch": "master",
-                        "git_sha": "98403d15b0e50edae1f3fec5eae5e24982f1fade",
+                        "git_sha": "868791e991feaaeff234b79f7910b6b442627529",
                         "installed_by": ["modules"]
                     },
                     "nanoplot": {
