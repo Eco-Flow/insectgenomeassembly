@@ -31,8 +31,6 @@ To contribute code to any nf-core pipeline:
 
 If you are not used to this workflow with Git, see the [GitHub documentation](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests) or [Git resources](https://try.github.io/) for more information.
 
-
-
 ### GitHub Codespaces
 
 You can contribute to Eco-Flow/insectgenomeassembly without installing a local development environment on your machine by using [GitHub Codespaces](https://github.com/codespaces).
@@ -164,4 +162,5 @@ If you update images or graphics, follow the nf-core [style guidelines](https://
 
 ## Pipeline specific contribution guidelines
 
-<!-- TODO nf-core: Add any pipeline specific contribution guidelines here, such as coding styles, procedures, checklists etc. -->
+- The pipeline is being ported, stage by stage, from the shell scripts and Python helpers on the [`prototype`](https://github.com/Eco-Flow/insectgenomeassembly/tree/prototype) branch. When you port a helper into `bin/`, keep its rules and thresholds as they are and say so in the pull request; a change to a curation rule is a change of its own, with the reason and its effect on a test genome.
+- Each stage is one pull request into `dev`, with nf-test tests and an updated `CHANGELOG.md`, `docs/usage.md` and `docs/output.md`.

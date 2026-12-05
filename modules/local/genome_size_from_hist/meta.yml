@@ -1,0 +1,42 @@
+name: "genome_size_from_hist"
+description: Estimates genome size from a k-mer histogram, keeping every k-mer including high-copy repeats such as satellite arrays
+keywords:
+  - genome size
+  - k-mer
+  - histogram
+tools:
+  - "genome_size_from_hist.py":
+      description: "Divides the total k-mer occurrences above the error trough by the homozygous peak coverage"
+      homepage: "https://github.com/Eco-Flow/insectgenomeassembly"
+      licence: ["MIT"]
+input:
+  - - meta:
+        type: map
+        description: Groovy map containing sample information, e.g. `[ id:'sample1' ]`
+    - histogram:
+        type: file
+        description: k-mer histogram from `meryl histogram` (count, number of distinct k-mers)
+        pattern: "*.hist"
+output:
+  report:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - "*.genome_size.txt":
+          type: file
+          description: Error trough, coverage peaks, homozygous peak used, and the genome size estimate
+          pattern: "*.genome_size.txt"
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - python3 --version | sed 's/Python //':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

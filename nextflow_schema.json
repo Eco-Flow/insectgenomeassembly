@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://raw.githubusercontent.com/Eco-Flow/insectgenomeassembly/master/nextflow_schema.json",
+    "$id": "https://raw.githubusercontent.com/Eco-Flow/insectgenomeassembly/main/nextflow_schema.json",
     "title": "Eco-Flow/insectgenomeassembly pipeline parameters",
     "description": "Chromosome-level genome assembly from PacBio HiFi and Hi-C reads, built for insect genomes",
     "type": "object",
@@ -19,8 +19,8 @@
                     "schema": "assets/schema_input.json",
                     "mimetype": "text/csv",
                     "pattern": "^\\S+\\.csv$",
-                    "description": "Path to comma-separated file containing information about the samples in the experiment.",
-                    "help_text": "You will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row.",
+                    "description": "Path to comma-separated file listing the reads of each sample: PacBio HiFi files and Hi-C read pairs.",
+                    "help_text": "A CSV file with a header row and four columns: `sample`, `datatype` (`pacbio_hifi` or `hic`), `fastq_1` and `fastq_2` (Hi-C only). Give one row per HiFi file or Hi-C read pair; a sample sequenced in several runs has one row per run, and the runs are merged. See the usage documentation.",
                     "fa_icon": "fas fa-file-csv"
                 },
                 "outdir": {
@@ -40,6 +40,50 @@
                     "type": "string",
                     "description": "MultiQC report title. Printed as page header, used for filename if not otherwise specified.",
                     "fa_icon": "fas fa-file-signature"
+                }
+            }
+        },
+        "read_qc_options": {
+            "title": "Read QC options",
+            "type": "object",
+            "fa_icon": "fas fa-check-double",
+            "description": "Quality control of the input reads.",
+            "properties": {
+                "skip_fastqc": {
+                    "type": "boolean",
+                    "description": "Skip FastQC of the Hi-C reads.",
+                    "fa_icon": "fas fa-fast-forward"
+                },
+                "skip_nanoplot": {
+                    "type": "boolean",
+                    "description": "Skip NanoPlot of the PacBio HiFi reads.",
+                    "fa_icon": "fas fa-fast-forward"
+                }
+            }
+        },
+        "kmer_options": {
+            "title": "k-mer options",
+            "type": "object",
+            "fa_icon": "fas fa-chart-area",
+            "description": "k-mer counting of the HiFi reads, the k-mer spectrum and the genome size estimates.",
+            "properties": {
+                "kmer_size": {
+                    "type": "integer",
+                    "default": 21,
+                    "minimum": 11,
+                    "maximum": 31,
+                    "description": "k-mer length for meryl and GenomeScope2.",
+                    "help_text": "21 suits most insect genomes; Merqury later uses the same k-mer database.",
+                    "fa_icon": "fas fa-ruler-horizontal"
+                },
+                "ploidy": {
+                    "type": "integer",
+                    "default": 2,
+                    "minimum": 1,
+                    "maximum": 6,
+                    "description": "Ploidy of the sequenced individual, for GenomeScope2.",
+                    "help_text": "Use 1 for a haploid individual, such as a male hymenopteran, and 2 for a diploid one.",
+                    "fa_icon": "fas fa-clone"
                 }
             }
         },
@@ -197,6 +241,12 @@
     "allOf": [
         {
             "$ref": "#/$defs/input_output_options"
+        },
+        {
+            "$ref": "#/$defs/read_qc_options"
+        },
+        {
+            "$ref": "#/$defs/kmer_options"
         },
         {
             "$ref": "#/$defs/institutional_config_options"

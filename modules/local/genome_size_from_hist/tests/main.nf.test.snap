@@ -1,0 +1,88 @@
+{
+    "A. thaliana HiFi - meryl histogram - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.genome_size.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "GENOME_SIZE_FROM_HIST",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.genome_size.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "GENOME_SIZE_FROM_HIST",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-05T11:25:53.210466",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "A. thaliana HiFi - meryl histogram": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.genome_size.txt:md5,fbd41a7202a815b8dc08c11b1e9f913e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "GENOME_SIZE_FROM_HIST",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "report": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test.genome_size.txt:md5,fbd41a7202a815b8dc08c11b1e9f913e"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "GENOME_SIZE_FROM_HIST",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-05T11:25:04.21055",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

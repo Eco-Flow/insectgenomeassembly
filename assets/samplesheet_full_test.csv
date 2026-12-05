@@ -1,0 +1,5 @@
+sample,datatype,fastq_1,fastq_2
+vgermanica,pacbio_hifi,https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR663/006/ERR6635596/ERR6635596.fastq.gz,
+vgermanica,hic,https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR605/002/ERR6054562/ERR6054562_1.fastq.gz,https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR605/002/ERR6054562/ERR6054562_2.fastq.gz
+vgermanica,hic,https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR605/003/ERR6054563/ERR6054563_1.fastq.gz,https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR605/003/ERR6054563/ERR6054563_2.fastq.gz
+vgermanica,hic,https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR605/004/ERR6054564/ERR6054564_1.fastq.gz,https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR605/004/ERR6054564/ERR6054564_2.fastq.gz

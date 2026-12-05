@@ -6,28 +6,50 @@ This document describes the output produced by the pipeline. Most of the plots a
 
 The directories listed below will be created in the results directory after the pipeline has finished. All paths are relative to the top-level results directory.
 
-<!-- TODO nf-core: Write this documentation describing your workflow's output -->
-
 ## Pipeline overview
 
 The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes data using the following steps:
 
-- [FastQC](#fastqc) - Raw read QC
+- [Reads](#reads) - Read QC of the HiFi (NanoPlot) and Hi-C (FastQC) reads
+- [k-mers](#k-mers) - k-mer spectrum, GenomeScope2 model and genome size estimates from the HiFi reads
 - [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 - [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
-### FastQC
+The runs of a sample and datatype are concatenated before QC; the merged reads are not saved.
+
+### Reads
 
 <details markdown="1">
 <summary>Output files</summary>
 
-- `fastqc/`
-  - `*_fastqc.html`: FastQC report containing quality metrics.
-  - `*_fastqc.zip`: Zip archive containing the FastQC report, tab-delimited data file and plot images.
+- `reads/nanoplot/<sample>/`
+  - `<sample>_NanoPlot-report.html`: NanoPlot report of the HiFi reads: read lengths, read qualities and yield.
+  - `<sample>_NanoStats.txt`: summary statistics, also shown in the MultiQC report.
+  - `<sample>_*.html`, `<sample>_*.png`: the individual plots.
+- `reads/fastqc/`
+  - `<sample>_hic_{1,2}_fastqc.html`: FastQC report of each read of the Hi-C pair.
+  - `<sample>_hic_{1,2}_fastqc.zip`: zip archive with the FastQC report, tab-delimited data and plot images.
 
 </details>
 
-[FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) gives general quality metrics about your sequenced reads. It provides information about the quality score distribution across your reads, per base sequence content (%A/T/G/C), adapter contamination and overrepresented sequences. For further reading and documentation see the [FastQC help pages](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/).
+[NanoPlot](https://github.com/wdecoster/NanoPlot) summarises the length and quality of the long reads; for HiFi reads the N50 and the yield set the expected coverage. [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) gives general quality metrics about the Hi-C reads: base quality, sequence content, adapter contamination and overrepresented sequences. For further reading and documentation see the [FastQC help pages](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/).
+
+### k-mers
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `kmers/<sample>/`
+  - `<sample>.hist`: k-mer histogram of the HiFi reads from [meryl](https://github.com/marbl/meryl): coverage, then the number of distinct k-mers at that coverage.
+  - `<sample>.genome_size.txt`: genome size keeping every k-mer: the error trough, the coverage peaks found, the homozygous peak used, the estimate, and how much of it is high-copy sequence (k-mers at more than 10 times the homozygous peak).
+- `kmers/<sample>/genomescope2/`
+  - `<sample>_summary.txt`: [GenomeScope2](https://github.com/tbenavi1/genomescope2.0) estimates of genome size, heterozygosity and repeat content.
+  - `<sample>_model.txt`: the fitted model.
+  - `<sample>_linear_plot.png`, `<sample>_log_plot.png`, `<sample>_transformed_linear_plot.png`, `<sample>_transformed_log_plot.png`: the k-mer spectrum and model fit.
+
+</details>
+
+The two genome size estimates differ on purpose. GenomeScope2 fits a model to the spectrum and leaves out much of the very high-copy sequence, such as satellite arrays. `<sample>.genome_size.txt` divides all k-mers above the error trough by the homozygous peak, so it keeps that sequence; it is the size an assembly that holds the satellite should approach. In a diploid, check that the peak it used is the homozygous one (about twice the heterozygous peak) against the GenomeScope2 plot.
 
 ### MultiQC
 

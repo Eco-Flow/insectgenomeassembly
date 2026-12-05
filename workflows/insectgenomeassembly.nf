@@ -3,7 +3,8 @@
     IMPORT MODULES / SUBWORKFLOWS / FUNCTIONS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
-include { FASTQC                 } from '../modules/nf-core/fastqc/main'
+include { PREPARE_READS          } from '../subworkflows/local/prepare_reads'
+include { KMER_PROFILE           } from '../subworkflows/local/kmer_profile'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
@@ -30,10 +31,22 @@ workflow INSECTGENOMEASSEMBLY {
     def ch_versions = channel.empty()
     def ch_multiqc_files = channel.empty()
     //
-    // MODULE: Run FastQC
+    // SUBWORKFLOW: Merge the sequencing runs of each sample and datatype, and QC the reads
     //
-    FASTQC(ch_samplesheet)
-    ch_multiqc_files = ch_multiqc_files.mix(FASTQC.out.zip.map{ _meta, file -> file })
+    PREPARE_READS(
+        ch_samplesheet,
+        params.skip_fastqc,
+        params.skip_nanoplot,
+    )
+    ch_multiqc_files = ch_multiqc_files.mix(PREPARE_READS.out.multiqc_files)
+
+    //
+    // SUBWORKFLOW: k-mer database, spectrum and genome size from the HiFi reads
+    //
+    KMER_PROFILE(
+        PREPARE_READS.out.hifi,
+        params.kmer_size,
+    )
 
     //
     // Collate and save software versions
@@ -90,7 +103,8 @@ workflow INSECTGENOMEASSEMBLY {
             ]
         }
     )
-    emit:multiqc_report = MULTIQC.out.report.map { _meta, report -> [report] }.toList() // channel: /path/to/multiqc_report.html
+    emit:
+    multiqc_report = MULTIQC.out.report.map { _meta, report -> [report] }.toList() // channel: /path/to/multiqc_report.html
     versions       = ch_versions                 // channel: [ path(versions.yml) ]
 }
 
