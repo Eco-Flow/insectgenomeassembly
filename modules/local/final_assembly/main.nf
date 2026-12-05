@@ -26,7 +26,7 @@ process FINAL_ASSEMBLY {
     prefix = task.ext.prefix ?: "${meta.id}"
     """
     cp ${fasta} ${prefix}.fa
-    gzip -c ${prefix}.fa > ${prefix}.fa.gz
+    gzip -n -c ${prefix}.fa > ${prefix}.fa.gz
     cp ${agp} ${prefix}.agp
     cp ${names} ${prefix}.names.tsv
     """

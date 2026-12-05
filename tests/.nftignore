@@ -27,4 +27,10 @@ curation/*/hic_evidence/*.log
 curation/*/layout/*.log
 curation/*/telomere_pairs/*.png
 curation/*/maps/*.hic
+final/*/*.hic
+final/*/qc/*.{png,pdf}
+final/*/qc/busco/*.json
+final/*/qc/busco/short_summary.*.txt
+final/*/qc/busco/*-busco.batch_summary.txt
+final/*/qc/merqury/*.png
 pipeline_info/*.{html,json,txt,yml}
