@@ -106,21 +106,27 @@ workflow FINALISE {
             .join(FINAL_NAMES.out.names)
             .join(GUNZIP_OTHER_HAPLOTYPE.out.gunzip)
             .join(HAP2_RESCUE_FIND.out.candidates)
+            .join(HAP2_RESCUE_FIND.out.fasta)
             .join(RESCUE_KMERS.out.kmers)
-            .map { meta, fasta, agp, names, other, candidates, kmers -> [ meta.id, meta, fasta, agp, names, other, candidates, kmers ] }
+            .map { meta, fasta, agp, names, other, candidates, candidates_fasta, kmers -> [ meta.id, meta, fasta, agp, names, other, candidates, candidates_fasta, kmers ] }
             .join(ch_histogram.map { meta, hist -> [ meta.id, hist ] })
-            .map { _id, meta, fasta, agp, names, other, candidates, kmers, hist ->
-                [ meta, fasta, agp, names, other, candidates, kmers, hist, satellite_fasta ? file(satellite_fasta, checkIfExists: true) : [] ]
+            .map { _id, meta, fasta, agp, names, other, candidates, candidates_fasta, kmers, hist ->
+                [ meta, fasta, agp, names, other, candidates, candidates_fasta, kmers, hist, satellite_fasta ? file(satellite_fasta, checkIfExists: true) : [] ]
             }
     )
 
-    // The final assembly: with the rescue where there was another haplotype, as named otherwise
+    // The final assembly: with the rescue where there was another haplotype, as named otherwise. The rescue's three
+    // files travel as one element, because a join with remainder pads a missing right-hand side with a single null.
+    def ch_rescued = HAP2_RESCUE_APPLY.out.fasta
+        .join(HAP2_RESCUE_APPLY.out.agp)
+        .join(HAP2_RESCUE_APPLY.out.names)
+        .map { meta, fasta, agp, names -> [ meta, [ fasta, agp, names ] ] }
     def ch_final = FINAL_NAMES.out.fasta
         .join(FINAL_NAMES.out.agp)
         .join(FINAL_NAMES.out.names)
-        .join(HAP2_RESCUE_APPLY.out.fasta.join(HAP2_RESCUE_APPLY.out.agp).join(HAP2_RESCUE_APPLY.out.names), remainder: true)
-        .map { meta, fasta, agp, names, rescued_fasta, rescued_agp, rescued_names ->
-            [ meta, rescued_fasta ?: fasta, rescued_agp ?: agp, rescued_names ?: names ]
+        .join(ch_rescued, remainder: true)
+        .map { meta, fasta, agp, names, rescued ->
+            rescued ? [ meta ] + rescued : [ meta, fasta, agp, names ]
         }
         .multiMap { meta, fasta, agp, names ->
             fasta: [ meta, fasta ]

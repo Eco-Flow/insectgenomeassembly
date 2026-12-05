@@ -8,7 +8,7 @@ process HAP2_RESCUE_APPLY {
         : 'community.wave.seqera.io/library/python:3.12.2--b229f007be7a84c0'}"
 
     input:
-    tuple val(meta), path(fasta, stageAs: 'named/*'), path(agp, stageAs: 'named/*'), path(names, stageAs: 'named/*'), path(hap2), path(candidates), path(kmers), path(histogram), path(satellite)
+    tuple val(meta), path(fasta, stageAs: 'named/*'), path(agp, stageAs: 'named/*'), path(names, stageAs: 'named/*'), path(hap2), path(candidates), path(candidates_fasta), path(kmers), path(histogram), path(satellite)
 
     output:
     tuple val(meta), path("${prefix}.fa")       , emit: fasta
@@ -22,7 +22,9 @@ process HAP2_RESCUE_APPLY {
 
     script:
     // Sequence that the named assembly lacks and the reads put on both chromosome copies, taken from the other
-    // haplotype: gaps filled, or new unlocalized or unplaced pieces (hap2_rescue.py apply; every decision in the log)
+    // haplotype: gaps filled, or new unlocalized or unplaced pieces (hap2_rescue.py apply; every decision in the log).
+    // The helper reads the candidates' sequences from the FASTA next to the table (<prefix>.candidates.fa), as
+    // hap2_rescue.py find wrote them, so both are staged.
     prefix = task.ext.prefix ?: "${meta.id}"
     def satellite_arg = satellite ? "${satellite}" : 'none'
     """
