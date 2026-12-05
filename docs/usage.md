@@ -260,6 +260,20 @@ Whilst the default requirements set within the pipeline will hopefully work for 
 
 To change the resource requests, please see the [max resources](https://nf-co.re/docs/running/configuration/nextflow-for-your-system#set-max-resources) and [customise process resources](https://nf-co.re/docs/running/configuration/nextflow-for-your-system#customize-process-resources) section of the nf-core website.
 
+The defaults suit insect genomes of up to about 1.5 Gb. hifiasm asks for 12 CPUs, 96 GB and 48 hours, as it needed for the genomes the prototype assembled; for a larger genome, or deep HiFi coverage, raise it in a custom config given with `-c`, for example:
+
+```groovy title="resources.config"
+process {
+    withName: 'HIFIASM_HIC|HIFIASM_PRIMARY' {
+        cpus   = 32
+        memory = 200.GB
+        time   = 72.h
+    }
+}
+```
+
+On a cluster with an nf-core institutional profile, such as UCL's Myriad (`-profile ucl_myriad`), the profile sets the scheduler and the largest resources a job can request.
+
 ### Custom Containers
 
 In some cases, you may wish to change the container or conda environment used by a pipeline steps for a particular tool. By default, nf-core pipelines use containers and software from the [biocontainers](https://biocontainers.pro/) or [bioconda](https://bioconda.github.io/) projects. However, in some cases the pipeline specified version maybe out of date.

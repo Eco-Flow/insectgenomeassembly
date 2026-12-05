@@ -3,6 +3,8 @@ repository_type: pipeline
 nf_core_version: 4.2.2
 
 lint:
+  # no pipeline-specific config exists in nf-core/configs for a pipeline outside nf-core; the institutional profiles are included
+  included_configs: false
   files_unchanged:
     - CODE_OF_CONDUCT.md
     - assets/nf-core-insectgenomeassembly_logo_light.png
