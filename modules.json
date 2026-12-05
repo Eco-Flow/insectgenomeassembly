@@ -5,6 +5,11 @@
         "https://github.com/nf-core/modules.git": {
             "modules": {
                 "nf-core": {
+                    "busco/busco": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"]
+                    },
                     "cat/fastq": {
                         "branch": "master",
                         "git_sha": "3ed7dbab112fa8802f0affff345b8fa2ac935e5c",
@@ -16,6 +21,21 @@
                         "installed_by": ["modules"]
                     },
                     "genomescope2": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"]
+                    },
+                    "gfatools/gfa2fa": {
+                        "branch": "master",
+                        "git_sha": "8a4d97586618eb307937d3abcb4e21b746c439fe",
+                        "installed_by": ["modules"]
+                    },
+                    "hifiasm": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": ["modules"]
+                    },
+                    "merqury/merqury": {
                         "branch": "master",
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
@@ -38,6 +58,11 @@
                     "nanoplot": {
                         "branch": "master",
                         "git_sha": "9ab17d6c0c6cda0bb4ed8a1ee15173209eb4f881",
+                        "installed_by": ["modules"]
+                    },
+                    "seqkit/stats": {
+                        "branch": "master",
+                        "git_sha": "b37c02fb23e80372e4857dc6695b699d62fea612",
                         "installed_by": ["modules"]
                     }
                 }

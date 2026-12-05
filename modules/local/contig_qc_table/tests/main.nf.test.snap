@@ -1,0 +1,108 @@
+{
+    "one contig set - auto - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.contig_qc.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.chosen_contig_set.txt:md5,64db94e36d865a4ca30d75445a450656"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "hap1"
+                    ]
+                ],
+                "3": [
+                    [
+                        "CONTIG_QC_TABLE",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "chosen": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "hap1"
+                    ]
+                ],
+                "chosen_report": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.chosen_contig_set.txt:md5,64db94e36d865a4ca30d75445a450656"
+                    ]
+                ],
+                "table": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.contig_qc.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "CONTIG_QC_TABLE",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-05T12:11:47.53603",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "one contig set - auto": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "test.contig_qc.tsv:md5,21b46c8557e5c5c2200060606ebf31b4"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "test.chosen_contig_set.txt:md5,206cb7eb8db19c5d4a5797ee026ecb52"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "hap1"
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-05T12:11:29.033676",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

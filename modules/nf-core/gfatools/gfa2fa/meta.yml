@@ -1,0 +1,82 @@
+name: "gfatools_gfa2fa"
+description: Converts GFA or rGFA files to FASTA
+keywords:
+  - gfa
+  - rgfa
+  - fasta
+  - assembly
+  - genome graph
+  - genomics
+tools:
+  - "gfatools":
+      description: "Tools for manipulating sequence graphs in the GFA and rGFA formats"
+      homepage: "https://github.com/lh3/gfatools"
+      documentation: "https://github.com/lh3/gfatools"
+      tool_dev_url: "https://github.com/lh3/gfatools"
+      doi: ""
+      licence:
+        - "Unknown"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'test', single_end:false ]`
+    - gfa:
+        type: file
+        description: GFA or rGFA file
+        pattern: "*.gfa"
+        ontologies:
+          - edam: http://edamontology.org/format_3975 # GFA 1
+output:
+  fasta:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'test', single_end:false ]`
+      - "*.fasta.gz":
+          type: file
+          description: FASTA file
+          pattern: "*.fasta"
+          ontologies: []
+  versions_gfatools:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - gfatools:
+          type: string
+          description: The name of the tool
+      - gfatools version | sed '1!d; s/.* //':
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - gfatools:
+          type: string
+          description: The name of the tool
+      - gfatools version | sed '1!d; s/.* //':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@mahesh-panchal"
+maintainers:
+  - "@mahesh-panchal"
+containers:
+  docker:
+    linux/amd64:
+      name: community.wave.seqera.io/library/gfatools:0.5--d580643976f2e334
+      build_id: bd-d580643976f2e334_1
+      scan_id: sc-3e8e5afeffb04f7f_1
+  singularity:
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/gfatools:0.5--434803384d83d7da
+      build_id: bd-434803384d83d7da_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/59/590e92e087843842a825609903dc3b83bba5077f768aafd48af0f551ddb143e8/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/gfatools/gfa2fa/.conda-lock/linux_amd64-bd-d580643976f2e334_1.txt

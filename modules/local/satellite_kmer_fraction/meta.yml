@@ -1,0 +1,46 @@
+name: "satellite_kmer_fraction"
+description: Fraction of bases covered by k-mers of a satellite monomer, for an assembly or a sample of reads, so the two can be compared
+keywords:
+  - satellite
+  - repeat
+  - k-mer
+tools:
+  - "satellite_kmer_fraction.py":
+      description: "Exact k-mers (default 12) of the circular monomer on both strands; reports the covered fraction of non-N bases"
+      homepage: "https://github.com/Eco-Flow/insectgenomeassembly"
+      licence: ["MIT"]
+input:
+  - - meta:
+        type: map
+        description: Groovy map containing sample information, e.g. `[ id:'sample1', contig_set:'hap1' ]`
+    - sequences:
+        type: file
+        description: Assembly (FASTA) or reads (FASTQ), optionally gzipped
+        pattern: "*.{fa,fasta,fq,fastq}{,.gz}"
+  - satellite:
+      type: file
+      description: FASTA of one satellite monomer
+      pattern: "*.{fa,fasta}"
+output:
+  report:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - "*.satellite.txt":
+          type: file
+          description: Sequences used, bases, and the satellite k-mer coverage in Mb and as a percentage of non-N bases
+          pattern: "*.satellite.txt"
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - python3 --version | sed 's/Python //':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"
