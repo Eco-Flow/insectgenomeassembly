@@ -2,10 +2,16 @@
     "-profile test": {
         "content": [
             {
+                "ASSEMBLY_COMPARE": {
+                    "python": "3.12.2"
+                },
                 "AUTO_CURATE": {
                     "python": "3.12.2"
                 },
                 "BUSCO_BUSCO": {
+                    "busco": "6.1.0"
+                },
+                "BUSCO_BUSCO_FINAL": {
                     "busco": "6.1.0"
                 },
                 "BWAMEM2_INDEX": {
@@ -27,6 +33,9 @@
                 "CONTIG_TELOMERES_CURATION": {
                     "python": "3.12.2"
                 },
+                "CONTIG_TELOMERES_FINAL": {
+                    "python": "3.12.2"
+                },
                 "CURATED_TRACKS": {
                     "python": "3.12.2"
                 },
@@ -35,6 +44,15 @@
                 },
                 "FASTQC": {
                     "fastqc": "0.13.0"
+                },
+                "FINAL_ASSEMBLY": {
+                    "python": "3.12.2"
+                },
+                "FINAL_MAP_AGP": {
+                    "python": "3.12.2"
+                },
+                "FINAL_NAMES": {
+                    "python": "3.12.2"
                 },
                 "GENOMESCOPE2": {
                     "genomescope2": 2.0
@@ -48,6 +66,15 @@
                 "GUNZIP_CONTIGS": {
                     "gunzip": 1.13
                 },
+                "GUNZIP_OTHER_HAPLOTYPE": {
+                    "gunzip": 1.13
+                },
+                "HAP2_RESCUE_APPLY": {
+                    "python": "3.12.2"
+                },
+                "HAP2_RESCUE_FIND": {
+                    "python": "3.12.2"
+                },
                 "HIC_EVIDENCE": {
                     "python": "3.12.2"
                 },
@@ -60,6 +87,9 @@
                 "JUICERTOOLS_PRE_CURATED": {
                     "juicer_tools": "2.20.00"
                 },
+                "JUICERTOOLS_PRE_FINAL": {
+                    "juicer_tools": "2.20.00"
+                },
                 "JUICERTOOLS_PRE_JBAT": {
                     "juicer_tools": "2.20.00"
                 },
@@ -69,11 +99,20 @@
                 "MERQURY_MERQURY": {
                     "merqury": 1.3
                 },
+                "MERQURY_MERQURY_FINAL": {
+                    "merqury": 1.3
+                },
                 "MERYL_COUNT": {
                     "meryl": "1.4.1"
                 },
                 "MERYL_HISTOGRAM": {
                     "meryl": "1.4.1"
+                },
+                "MINIMAP2_ALIGN_MITO": {
+                    "minimap2": "2.30-r1287"
+                },
+                "MINIMAP2_ALIGN_RESCUE": {
+                    "minimap2": "2.30-r1287"
                 },
                 "MINIMAP2_ALIGN_UNPLACED": {
                     "minimap2": "2.30-r1287"
@@ -96,7 +135,13 @@
                 "PAIR_HEATMAPS": {
                     "python": "3.12.13"
                 },
+                "RESCUE_KMERS": {
+                    "meryl": "1.4.1"
+                },
                 "SAMTOOLS_FAIDX_CONTIGS": {
+                    "samtools": 1.25
+                },
+                "SAMTOOLS_FAIDX_FINAL": {
                     "samtools": 1.25
                 },
                 "SAMTOOLS_FAIDX_SCAFFOLDS": {
@@ -111,8 +156,14 @@
                 "SEQKIT_STATS": {
                     "seqkit": "2.13.0"
                 },
+                "SEQKIT_STATS_FINAL": {
+                    "seqkit": "2.13.0"
+                },
                 "SEQKIT_STATS_SCAFFOLDS": {
                     "seqkit": "2.13.0"
+                },
+                "TELOMERE_IDEOGRAM": {
+                    "python": "3.12.13"
                 },
                 "TELOMERE_PAIRS": {
                     "python": "3.12.2"
@@ -132,7 +183,13 @@
                 "YAHS_CONTIG_EC": {
                     "yahs": "1.2.2"
                 },
+                "YAHS_JUICERPOST": {
+                    "yahs": "1.2.2"
+                },
                 "YAHS_JUICERPRE_CURATED": {
+                    "yahs": "1.2.2"
+                },
+                "YAHS_JUICERPRE_FINAL": {
                     "yahs": "1.2.2"
                 },
                 "YAHS_JUICERPRE_JBAT": {
@@ -303,6 +360,46 @@
                 "curation/vger_2chr/tracks/vger_2chr.contigs.telomeres.bed",
                 "curation/vger_2chr/tracks/vger_2chr.contigs.telomeres.txt",
                 "curation/vger_2chr/tracks/vger_2chr.contigs.trf_periods.tsv",
+                "final",
+                "final/vger_2chr",
+                "final/vger_2chr/naming",
+                "final/vger_2chr/naming/mito_scaffolds.txt",
+                "final/vger_2chr/naming/vger_2chr.named.names.tsv",
+                "final/vger_2chr/qc",
+                "final/vger_2chr/qc/busco",
+                "final/vger_2chr/qc/busco/short_summary.specific.bacteria_odb12.vger_2chr.fa.json",
+                "final/vger_2chr/qc/busco/short_summary.specific.bacteria_odb12.vger_2chr.fa.txt",
+                "final/vger_2chr/qc/busco/vger_2chr.final-busco.batch_summary.txt",
+                "final/vger_2chr/qc/merqury",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.completeness.stats",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.dist_only.hist",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.qv",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.spectra-asm.fl.png",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.spectra-asm.hist",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.spectra-asm.ln.png",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.spectra-asm.st.png",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.vger_2chr.qv",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.vger_2chr.spectra-cn.fl.png",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.vger_2chr.spectra-cn.hist",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.vger_2chr.spectra-cn.ln.png",
+                "final/vger_2chr/qc/merqury/vger_2chr.final.merqury.vger_2chr.spectra-cn.st.png",
+                "final/vger_2chr/qc/merqury/vger_2chr.vger_2chr_pacbio_hifi.merged.hist.ploidy",
+                "final/vger_2chr/qc/merqury/vger_2chr_only.bed",
+                "final/vger_2chr/qc/merqury/vger_2chr_only.wig",
+                "final/vger_2chr/qc/vger_2chr.final.chromosomes.tsv",
+                "final/vger_2chr/qc/vger_2chr.final.ideogram.pdf",
+                "final/vger_2chr/qc/vger_2chr.final.ideogram.png",
+                "final/vger_2chr/qc/vger_2chr.final.seqkit.tsv",
+                "final/vger_2chr/qc/vger_2chr.final.summary.tsv",
+                "final/vger_2chr/qc/vger_2chr.final.telomeres.bed",
+                "final/vger_2chr/qc/vger_2chr.final.telomeres.txt",
+                "final/vger_2chr/rescue",
+                "final/vger_2chr/rescue/rescue.candidates.tsv",
+                "final/vger_2chr/rescue/rescue.log.tsv",
+                "final/vger_2chr/vger_2chr.agp",
+                "final/vger_2chr/vger_2chr.fa.gz",
+                "final/vger_2chr/vger_2chr.hic",
+                "final/vger_2chr/vger_2chr.names.tsv",
                 "kmers",
                 "kmers/vger_2chr",
                 "kmers/vger_2chr/genomescope2",
@@ -349,9 +446,11 @@
                 "multiqc/multiqc_data/pair_by_orient_cis_ranges_1-2Kb.txt",
                 "multiqc/multiqc_data/pair_by_orient_cis_ranges_10-15Kb.txt",
                 "multiqc/multiqc_data/pair_by_orient_cis_ranges_100-500bp.txt",
+                "multiqc/multiqc_data/pair_by_orient_cis_ranges_15-20Kb.txt",
                 "multiqc/multiqc_data/pair_by_orient_cis_ranges_2-5Kb.txt",
                 "multiqc/multiqc_data/pair_by_orient_cis_ranges_5-10Kb.txt",
                 "multiqc/multiqc_data/pair_by_orient_cis_ranges__100bp.txt",
+                "multiqc/multiqc_data/pair_by_orient_cis_ranges__20Kb.txt",
                 "multiqc/multiqc_data/pair_types.txt",
                 "multiqc/multiqc_report.html",
                 "pipeline_info",
@@ -435,66 +534,87 @@
                 "vger_2chr.hic_primary.telomeres.txt:md5,0b6fe6e0299c02f5d72dabf0b4cce8db",
                 "vger_2chr.primary.telomeres.bed:md5,2463cda8118bd2ba9a34702fa65f91b5",
                 "vger_2chr.primary.telomeres.txt:md5,5de02d87604023b55a65d17755365160",
-                "vger_2chr.chosen_contig_set.txt:md5,2cb0805a2c83a98109170ba2d9eb3a7d",
-                "vger_2chr.contig_qc.tsv:md5,eba5af8a36f388e08d3c6b72b674a07b",
-                "JBAT.contigs.bed:md5,d0f2f3d16145c560606190c80e2d1a8f",
+                "vger_2chr.chosen_contig_set.txt:md5,01d9071eb02a05a56547d92e74f43dba",
+                "vger_2chr.contig_qc.tsv:md5,db342e4b10f5b5700dd5b386cc0be2a7",
+                "JBAT.contigs.bed:md5,a479d14009d680b384cc82a658bf7d72",
                 "JBAT.grouping.groups.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "cuts.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "grouping.contigs.tsv:md5,4459071420b5f6947b8080d7b9e469ae",
-                "grouping.end_links.tsv:md5,c8308ade7b70d266349c18a627d10a34",
-                "grouping.groups.bed:md5,830db6e2dcca99fbe3ad0cf3a875ca05",
-                "grouping.groups.tsv:md5,47137d5fc5c0908be8df60611b663ede",
-                "grouping.merges.tsv:md5,8cf14f9ea9b0d6cb1f84b1bbcbab9ad4",
-                "grouping.yahs_joins.tsv:md5,d3bbb599413d927fceae736c76dcf99a",
+                "grouping.contigs.tsv:md5,b6a6750bd7842018a77842f45cb5eff0",
+                "grouping.end_links.tsv:md5,d58d468653dde4e44177d0c443810d06",
+                "grouping.groups.bed:md5,56d68b8f6f4a12b10765a27772074842",
+                "grouping.groups.tsv:md5,72cf0a87cac79afdc7ec518129bc2924",
+                "grouping.merges.tsv:md5,e9832d22abae42716bad4dc0be70e066",
+                "grouping.yahs_joins.tsv:md5,022e7268c84f04a97b44ffbb243da1c9",
                 "junctions.cuts.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "junctions.tsv:md5,ae66cf982b99870be0b6d2db53f07a34",
+                "junctions.tsv:md5,8c3ceabf2f0b0ba4fdee2fdda5db95eb",
                 "junctions_yahs.cuts.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "junctions_yahs.tsv:md5,df8c89d4cd7846aed4a95cbacaf5cb32",
+                "junctions_yahs.tsv:md5,217cee7f573000cfe8d214c5caf95ce1",
                 "telomere_tails.cuts.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "JBAT.contigs.bed:md5,4fb091e4d98713d969dcf488de9297a4",
-                "JBAT.grouping.groups.bed:md5,41424a3e05a4969a0553b1dc6fa85a9f",
-                "JBAT.vger_2chr.contigs.satellite.bed:md5,5cd3ad4b1627882bffa86f9fb839b2d9",
-                "JBAT.vger_2chr.contigs.telomeres.bed:md5,aab28803c215540ab4f13a3bf863c5e8",
-                "arm_pairs.tsv:md5,1a3c3c9d7716121be1472cd46002ccf6",
-                "chain_links.joins.tsv:md5,a9f508b6f0923171847efd601bf79d9b",
-                "chain_links.tsv:md5,0ab8f6350301ddcc961b5e95ecd49e55",
-                "curated.agp:md5,338b1e86aa12f2fb0d5145bf91ef8980",
-                "curated.assembly:md5,0291a81b1dcadb4e56cdd0c83c9c8ade",
-                "curated.layout.tsv:md5,1fd5a9bd381d65f4949d58368dd7c638",
-                "curated.log.tsv:md5,c74890c9d26da31f412ce0b715447f7f",
-                "curation_groups.bed:md5,830db6e2dcca99fbe3ad0cf3a875ca05",
-                "pass1.agp:md5,b18c973b328d964753ed89335da21b4f",
-                "pass1.assembly:md5,0d30a8ef1a5fda5592db62dbd1268caf",
-                "pass1.layout.tsv:md5,aa126ec0239a5f74874bc52e09a06dbb",
-                "pass1.log.tsv:md5,f15ad91e5c9bddefd28249befa470a5d",
-                "placed.regions:md5,545f4dc314166ed42c46791e9e5410c8",
-                "unplaced.regions:md5,7b79279f41bb679e2189a70e61cd3446",
-                "unplaced_copies.tsv:md5,a5dd558f325848c189bce3acdb9c8152",
-                "curated.scaffolds.bed:md5,88f9a439a406e89baffad2c29967665c",
-                "curated_JBAT.contigs.bed:md5,4fb091e4d98713d969dcf488de9297a4",
-                "curated_JBAT.curated.scaffolds.bed:md5,e93644a426d56b1bdb5f1fde10499e0b",
-                "curated_JBAT.grouping.groups.bed:md5,41424a3e05a4969a0553b1dc6fa85a9f",
-                "curated_JBAT.vger_2chr.contigs.satellite.bed:md5,5cd3ad4b1627882bffa86f9fb839b2d9",
-                "curated_JBAT.vger_2chr.contigs.telomeres.bed:md5,aab28803c215540ab4f13a3bf863c5e8",
-                "vger_2chr.curated_JBAT.assembly:md5,35d3d9dffc79adfdd2207357ec5cec3d",
-                "vger_2chr.curated_JBAT.chrom.sizes:md5,8005b9f6cbc9fbbf83434525fd9a2023",
-                "vger_2chr.curated_JBAT.liftover.agp:md5,cc58d205ac90d745070ab2b0930f129e",
-                "pair_heatmaps.corners.tsv:md5,4010af63667be2290c739105d3d0ce4d",
-                "pair_heatmaps.counts.tsv.gz:md5,823f012a804aeeb28220a19b1a578de8",
-                "telomere_pairs.tsv:md5,cfda462c201ca331cf5cff83f65cead6",
-                "vger_2chr.contigs.satellite.bed:md5,679510c3644e63cf469f878050d3b178",
-                "vger_2chr.contigs.satellite_choice.txt:md5,95fa8cfacf5a22418a8c401c8c262c46",
-                "vger_2chr.contigs.telomeres.bed:md5,2463cda8118bd2ba9a34702fa65f91b5",
-                "vger_2chr.contigs.telomeres.txt:md5,1175aa8fc6d20a86ba22c6365bfbbe8c",
-                "vger_2chr.contigs.trf_periods.tsv:md5,d683642cbb46ee8d065709f76600db46",
+                "JBAT.contigs.bed:md5,94ed0e0bebab4a9700a19e2485369c7b",
+                "JBAT.grouping.groups.bed:md5,a99df9676770842eddffc39aa011f9b1",
+                "JBAT.vger_2chr.contigs.satellite.bed:md5,c040e740aab1540f27ad9669f7aa8fbf",
+                "JBAT.vger_2chr.contigs.telomeres.bed:md5,d02544843185af8a77a5191041d18eb4",
+                "arm_pairs.tsv:md5,c92908b78577b5aa185877bc5474e733",
+                "chain_links.joins.tsv:md5,aeeeeaa3c3c5a204faf30db918dab063",
+                "chain_links.tsv:md5,88d984afdefceaa1f81c611cffc499bb",
+                "curated.agp:md5,a0fc82cf48862e6da055c6f7edd89fc9",
+                "curated.assembly:md5,dbc9af4d4ad734d628e4497fadd76bac",
+                "curated.layout.tsv:md5,fea6b1cb7b285b602c5573bf5b284807",
+                "curated.log.tsv:md5,36df9a2ad09b815e9f5159d69e4359aa",
+                "curation_groups.bed:md5,56d68b8f6f4a12b10765a27772074842",
+                "pass1.agp:md5,a0fc82cf48862e6da055c6f7edd89fc9",
+                "pass1.assembly:md5,dbc9af4d4ad734d628e4497fadd76bac",
+                "pass1.layout.tsv:md5,fea6b1cb7b285b602c5573bf5b284807",
+                "pass1.log.tsv:md5,36df9a2ad09b815e9f5159d69e4359aa",
+                "placed.regions:md5,0708d5f4adb11471618a570f9f0b5d99",
+                "unplaced.regions:md5,a85eb8236e4b02e0b456a63d36c46efe",
+                "unplaced_copies.tsv:md5,3aaa8a430481e24777ae7ef11f1bcd36",
+                "curated.scaffolds.bed:md5,9301338a74ce5d792828ddfae3ec714b",
+                "curated_JBAT.contigs.bed:md5,94ed0e0bebab4a9700a19e2485369c7b",
+                "curated_JBAT.curated.scaffolds.bed:md5,85117f60b4bcd8f4016170dd41ceeb06",
+                "curated_JBAT.grouping.groups.bed:md5,a99df9676770842eddffc39aa011f9b1",
+                "curated_JBAT.vger_2chr.contigs.satellite.bed:md5,c040e740aab1540f27ad9669f7aa8fbf",
+                "curated_JBAT.vger_2chr.contigs.telomeres.bed:md5,d02544843185af8a77a5191041d18eb4",
+                "vger_2chr.curated_JBAT.assembly:md5,877cf440009e230a79c3e8795f100855",
+                "vger_2chr.curated_JBAT.chrom.sizes:md5,d9a725dd84628745b6f84dea59cfcb5f",
+                "vger_2chr.curated_JBAT.liftover.agp:md5,1464c0a1d0144792402426da20aa1cb7",
+                "pair_heatmaps.corners.tsv:md5,933839afaf83013f00cfc7ec85a908c8",
+                "pair_heatmaps.counts.tsv.gz:md5,0e9e999f0f0209043f615c4dcf320723",
+                "telomere_pairs.tsv:md5,386f87f380a48c9bab92259d9427799d",
+                "vger_2chr.contigs.satellite.bed:md5,fec8ef2a372a47cd7659115a59f7d6bb",
+                "vger_2chr.contigs.satellite_choice.txt:md5,8061dccb29f10872103a5b61df1742cc",
+                "vger_2chr.contigs.telomeres.bed:md5,0cd349ac01b01a307d91c1bcc83f0e5c",
+                "vger_2chr.contigs.telomeres.txt:md5,2d57b85a6ac02a77116f7350065919b3",
+                "vger_2chr.contigs.trf_periods.tsv:md5,6fc6bce1821301d5b4e00c056eae7251",
+                "mito_scaffolds.txt:md5,20a7faccee37b60993af8f7774363a69",
+                "vger_2chr.named.names.tsv:md5,be1f7d85481a37e341b59bd132937c16",
+                "vger_2chr.final.merqury.completeness.stats:md5,f00f60d5c27341e00ac35f86d03481f6",
+                "vger_2chr.final.merqury.dist_only.hist:md5,f863486639be35ce00b3113bf365d36c",
+                "vger_2chr.final.merqury.qv:md5,dc1364b381fa7877a7a4f1e34ef2368d",
+                "vger_2chr.final.merqury.spectra-asm.hist:md5,121664f8c4db1615bed9e508e0f711bc",
+                "vger_2chr.final.merqury.vger_2chr.qv:md5,33bd8cd80b9e99328e78470b1230ebc5",
+                "vger_2chr.final.merqury.vger_2chr.spectra-cn.hist:md5,bf13408fbe6a24637be3abd0c7abb9ac",
+                "vger_2chr.vger_2chr_pacbio_hifi.merged.hist.ploidy:md5,88f9be892afed41af3e6c4acc12737c0",
+                "vger_2chr_only.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "vger_2chr_only.wig:md5,e31829801dbeffbcd212e64e889ae495",
+                "vger_2chr.final.chromosomes.tsv:md5,e2142f5d9ba95f2fde442f30f7b5d84a",
+                "vger_2chr.final.seqkit.tsv:md5,ad73677fd24c39cc6edcc04295112e25",
+                "vger_2chr.final.summary.tsv:md5,108c3f953ac8b4d51d4d21c1541504cf",
+                "vger_2chr.final.telomeres.bed:md5,539193d0b259f2f52324db384ae0eeda",
+                "vger_2chr.final.telomeres.txt:md5,16280db58f15d4e6513f808dcaa2e152",
+                "rescue.candidates.tsv:md5,cf02244344431fb2a30018513af2a9ea",
+                "rescue.log.tsv:md5,d767caa7c079e18fd36eca61580d1f4f",
+                "vger_2chr.agp:md5,63c6e13fc24a0c32cb520425be345f9a",
+                "vger_2chr.fa.gz:md5,d4f9a894997a1d412284d47a67452307",
+                "vger_2chr.names.tsv:md5,be1f7d85481a37e341b59bd132937c16",
                 "vger_2chr.genome_size.txt:md5,33a8460db45cce98df05df8d772ccb34",
                 "vger_2chr.hist:md5,ae5a708191ef44103c54818906ecd67a",
-                "broom_plot_FF.txt:md5,62d9d0fb802143faf7c41590b25712c8",
-                "broom_plot_FR.txt:md5,f61ee715b6d8709c0d12cf75ef4f5bde",
-                "broom_plot_P_s_.txt:md5,3e183d57b97116deeac29c1e4bc47770",
-                "broom_plot_RF.txt:md5,6eb992425d79c8695b400d5517e0bb3c",
-                "broom_plot_RR.txt:md5,a52df5506c9a421efa5f4bb43a14d731",
-                "busco_plot_bacteria_odb12.txt:md5,8fdcec4624d46ae8cb72e87d8db14145",
+                "broom_plot_FF.txt:md5,d47548a1eebb2b05f24c90c314aef03a",
+                "broom_plot_FR.txt:md5,45c951aacab939c735594ff822b1393d",
+                "broom_plot_P_s_.txt:md5,3a4aa7a0c5cad2da8d0be075ba46086f",
+                "broom_plot_RF.txt:md5,2d0cba01d361dca3d99d1dd3b904bc1a",
+                "broom_plot_RR.txt:md5,5f9cd7c10d6be0c8a32fd45800d5bbf6",
+                "busco_plot_bacteria_odb12.txt:md5,95ae90678c9a07c554512b1157b061f0",
                 "fastqc-status-check-heatmap.txt:md5,e214acade58bc705191591dd36c2b84d",
                 "fastqc_adapter_content_plot.txt:md5,5a7c56d509cf425da28209aea74ff300",
                 "fastqc_per_base_n_content_plot.txt:md5,4234f821c7bf2ee5e542646127aca10e",
@@ -504,32 +624,34 @@
                 "fastqc_per_sequence_quality_scores_plot.txt:md5,120bc33461269f0d3b12f01e0141da0d",
                 "fastqc_sequence_counts_plot.txt:md5,31eb711aaf370e5bd289ff1e2bb52628",
                 "fastqc_sequence_duplication_levels_plot.txt:md5,692a5789e945ea2beaba42ca93903ddd",
-                "multiqc_busco.txt:md5,f625be099b879a9bb4ddd05cc2d48ef0",
+                "multiqc_busco.txt:md5,0a5aacc25bc8b408515296536927a80a",
                 "multiqc_citations.txt:md5,180f42e98b0ea0f777a1b172a072b006",
                 "multiqc_fastqc.txt:md5,c92d0f8db454216568ab9ec6f57526a6",
-                "multiqc_general_stats.txt:md5,a9b109aebaf21a7f7aa60302bf9862d7",
+                "multiqc_general_stats.txt:md5,e1b17b9b06c88283b2923d7318cd23e1",
                 "multiqc_nanostat.txt:md5,07f3af4607eb621aac6bb40bac58472e",
-                "multiqc_pairtools.txt:md5,33d47472b7e850ee8aa8cdfb5ec6b35e",
+                "multiqc_pairtools.txt:md5,9109819c5f5a7e1df76634a55d73c152",
                 "nanostat_fastq_stats_table.txt:md5,76fa9f18c9965f508fd0c0dab0271c30",
                 "nanostat_quality_dist.txt:md5,9d5bbf6d5e794bf4b2b29fdfedd4a9ab",
-                "pair_by_orient_cis_ranges_0_5-1Kb.txt:md5,928d62a3265fa0c8b84c2a0c99be1ed5",
-                "pair_by_orient_cis_ranges_1-2Kb.txt:md5,c657efd2835ff3dcdba2cd48646c3bc7",
-                "pair_by_orient_cis_ranges_10-15Kb.txt:md5,8c88fee976aed6ed2c25d9b0fbc699a4",
-                "pair_by_orient_cis_ranges_100-500bp.txt:md5,9992a211e395cf33c0cb1327efa4facb",
-                "pair_by_orient_cis_ranges_2-5Kb.txt:md5,ee1a798d75a0af5e3d219e75656d3573",
-                "pair_by_orient_cis_ranges_5-10Kb.txt:md5,8f0e56a7fb70b0949e684d41dfbd1723",
-                "pair_by_orient_cis_ranges__100bp.txt:md5,480d48eef513474a44a83a077e21e3ab",
-                "pair_types.txt:md5,9678980e030bb1b588d5450e6755e7cf",
-                "vger_2chr.out_JBAT.assembly:md5,132214776cc8bc3d34ec79bf8dcd6c98",
-                "vger_2chr.out_JBAT.chrom.sizes:md5,8005b9f6cbc9fbbf83434525fd9a2023",
-                "vger_2chr.out_JBAT.liftover.agp:md5,ee2536dbd082bfc5f9c5405b82f17e26",
-                "vger_2chr.yahs_scaffolds.seqkit.tsv:md5,1cb6bff1a05544a776e4d98b5238e604",
-                "vger_2chr.yahs_scaffolds_final.agp:md5,982e1b1899da2d6703d7d2d439dca219",
-                "vger_2chr.yahs_scaffolds_final.fa:md5,d29a339c788a565eb2b572ee05e48367",
-                "vger_2chr.yahs_contig_ec_scaffolds_final.agp:md5,a80288dc9d6caf6b309aa874207db180"
+                "pair_by_orient_cis_ranges_0_5-1Kb.txt:md5,6bef83169a00c86fb1fbf8781dbfcb1d",
+                "pair_by_orient_cis_ranges_1-2Kb.txt:md5,669e42ad24061cdb919b5456272672d4",
+                "pair_by_orient_cis_ranges_10-15Kb.txt:md5,367f17e9093160300c9d5d0309f6f8ee",
+                "pair_by_orient_cis_ranges_100-500bp.txt:md5,e5ef964072a207ab67ec4d5d6841cd40",
+                "pair_by_orient_cis_ranges_15-20Kb.txt:md5,b94658250f9a056248d29dfba87adc48",
+                "pair_by_orient_cis_ranges_2-5Kb.txt:md5,13ba3056bd569eb2c83d1de86e6b7905",
+                "pair_by_orient_cis_ranges_5-10Kb.txt:md5,403fe379545a01fdfd845653080eb3f0",
+                "pair_by_orient_cis_ranges__100bp.txt:md5,bdaa6d755655d555cfb64b5dbe7809bf",
+                "pair_by_orient_cis_ranges__20Kb.txt:md5,17944afea8ba694d4a5222a89e1d0312",
+                "pair_types.txt:md5,e70a21dbd8a8e10a74134105f7343891",
+                "vger_2chr.out_JBAT.assembly:md5,4e7044e73e428ebaa08d62c9648e420f",
+                "vger_2chr.out_JBAT.chrom.sizes:md5,d9a725dd84628745b6f84dea59cfcb5f",
+                "vger_2chr.out_JBAT.liftover.agp:md5,2c09f8163f08044668d2f1753cb441e4",
+                "vger_2chr.yahs_scaffolds.seqkit.tsv:md5,e778deda878072ab843e4da1a1eb359b",
+                "vger_2chr.yahs_scaffolds_final.agp:md5,3cba2c619ab3033c7c88ac4c6ee27760",
+                "vger_2chr.yahs_scaffolds_final.fa:md5,6812094f696d54efb07f38d690195f0e",
+                "vger_2chr.yahs_contig_ec_scaffolds_final.agp:md5,3cba2c619ab3033c7c88ac4c6ee27760"
             ]
         ],
-        "timestamp": "2026-12-05T18:53:47.998553",
+        "timestamp": "2026-12-05T20:26:32.733104",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
