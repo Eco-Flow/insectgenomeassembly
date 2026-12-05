@@ -1,8 +1,8 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://raw.githubusercontent.com/Eco-Flow/insectgenomeassembly/master/assets/schema_input.json",
+    "$id": "https://raw.githubusercontent.com/Eco-Flow/insectgenomeassembly/main/assets/schema_input.json",
     "title": "Eco-Flow/insectgenomeassembly pipeline - params.input schema",
-    "description": "Schema for the file provided with params.input",
+    "description": "Schema for the file provided with params.input: one row per read file (PacBio HiFi) or read pair (Hi-C). A sample sequenced in several runs has one row per run.",
     "type": "array",
     "items": {
         "type": "object",
@@ -12,6 +12,12 @@
                 "pattern": "^\\S+$",
                 "errorMessage": "Sample name must be provided and cannot contain spaces",
                 "meta": ["id"]
+            },
+            "datatype": {
+                "type": "string",
+                "enum": ["pacbio_hifi", "hic"],
+                "errorMessage": "Datatype must be one of 'pacbio_hifi' or 'hic'",
+                "meta": ["datatype"]
             },
             "fastq_1": {
                 "type": "string",
@@ -28,6 +34,22 @@
                 "errorMessage": "FastQ file for reads 2 cannot contain spaces and must have extension '.fq.gz' or '.fastq.gz'"
             }
         },
-        "required": ["sample", "fastq_1"]
+        "required": ["sample", "datatype", "fastq_1"],
+        "allOf": [
+            {
+                "if": { "properties": { "datatype": { "const": "hic" } } },
+                "then": {
+                    "required": ["fastq_2"],
+                    "errorMessage": "Hi-C reads must be paired: give fastq_2"
+                }
+            },
+            {
+                "if": { "properties": { "datatype": { "const": "pacbio_hifi" } } },
+                "then": {
+                    "not": { "required": ["fastq_2"] },
+                    "errorMessage": "PacBio HiFi reads are single files: leave fastq_2 empty"
+                }
+            }
+        ]
     }
 }

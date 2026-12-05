@@ -4,49 +4,36 @@
 
 ## Introduction
 
-<!-- TODO nf-core: Add documentation about anything specific to running your pipeline. For general topics, please point to (and add to) the main nf-core website. -->
+The pipeline assembles one genome per sample from PacBio HiFi reads, with Hi-C reads from the same individual for scaffolding. For the k-mer steps, and for haplotype phasing later on, the HiFi and Hi-C reads of a sample should come from one individual. Set `--ploidy 1` for a haploid individual, such as a male hymenopteran.
 
 ## Samplesheet input
 
-You will need to create a samplesheet with information about the samples you would like to analyse before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row as shown in the examples below.
+You will need to create a samplesheet that lists the reads of each sample. Use the `--input` parameter to give its location. It has to be a comma-separated file with 4 columns and a header row, as in the example below.
 
 ```bash
 --input '[path to samplesheet file]'
 ```
 
+```csv title="samplesheet.csv"
+sample,datatype,fastq_1,fastq_2
+vgermanica,pacbio_hifi,ERR6635596.fastq.gz,
+vgermanica,hic,ERR6054562_1.fastq.gz,ERR6054562_2.fastq.gz
+vgermanica,hic,ERR6054563_1.fastq.gz,ERR6054563_2.fastq.gz
+vgermanica,hic,ERR6054564_1.fastq.gz,ERR6054564_2.fastq.gz
+```
+
+| Column     | Description                                                                                                                     |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `sample`   | Sample name, without spaces. Rows with the same name are the reads of one sample.                                               |
+| `datatype` | `pacbio_hifi` for a PacBio HiFi (CCS) read file, or `hic` for a Hi-C read pair (Arima, Omni-C or similar).                      |
+| `fastq_1`  | Full path to the HiFi reads, or to read 1 of the Hi-C pair. Gzipped, with the extension `.fastq.gz` or `.fq.gz`.                |
+| `fastq_2`  | Hi-C only: full path to read 2 of the pair. Gzipped, with the extension `.fastq.gz` or `.fq.gz`. Leave it empty for HiFi reads. |
+
+Each sample needs at least one `pacbio_hifi` row. Hi-C rows are optional for the steps in place so far, but scaffolding will need them.
+
 ### Multiple runs of the same sample
 
-The `sample` identifiers have to be the same when you have re-sequenced the same sample more than once e.g. to increase sequencing depth. The pipeline will concatenate the raw reads before performing any downstream analysis. Below is an example for the same sample sequenced across 3 lanes:
-
-```csv title="samplesheet.csv"
-sample,fastq_1,fastq_2
-CONTROL_REP1,AEG588A1_S1_L002_R1_001.fastq.gz,AEG588A1_S1_L002_R2_001.fastq.gz
-CONTROL_REP1,AEG588A1_S1_L003_R1_001.fastq.gz,AEG588A1_S1_L003_R2_001.fastq.gz
-CONTROL_REP1,AEG588A1_S1_L004_R1_001.fastq.gz,AEG588A1_S1_L004_R2_001.fastq.gz
-```
-
-### Full samplesheet
-
-The pipeline will auto-detect whether a sample is single- or paired-end using the information provided in the samplesheet. The samplesheet can have as many columns as you desire, however, there is a strict requirement for the first 3 columns to match those defined in the table below.
-
-A final samplesheet file consisting of both single- and paired-end data may look something like the one below. This is for 6 samples, where `TREATMENT_REP3` has been sequenced twice.
-
-```csv title="samplesheet.csv"
-sample,fastq_1,fastq_2
-CONTROL_REP1,AEG588A1_S1_L002_R1_001.fastq.gz,AEG588A1_S1_L002_R2_001.fastq.gz
-CONTROL_REP2,AEG588A2_S2_L002_R1_001.fastq.gz,AEG588A2_S2_L002_R2_001.fastq.gz
-CONTROL_REP3,AEG588A3_S3_L002_R1_001.fastq.gz,AEG588A3_S3_L002_R2_001.fastq.gz
-TREATMENT_REP1,AEG588A4_S4_L003_R1_001.fastq.gz,
-TREATMENT_REP2,AEG588A5_S5_L003_R1_001.fastq.gz,
-TREATMENT_REP3,AEG588A6_S6_L003_R1_001.fastq.gz,
-TREATMENT_REP3,AEG588A6_S6_L004_R1_001.fastq.gz,
-```
-
-| Column    | Description                                                                                                                                                                            |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sample`  | Custom sample name. This entry will be identical for multiple sequencing libraries/runs from the same sample. Spaces in sample names are automatically converted to underscores (`_`). |
-| `fastq_1` | Full path to FastQ file for Illumina short reads 1. File has to be gzipped and have the extension ".fastq.gz" or ".fq.gz".                                                             |
-| `fastq_2` | Full path to FastQ file for Illumina short reads 2. File has to be gzipped and have the extension ".fastq.gz" or ".fq.gz".                                                             |
+A sample sequenced in several runs has one row per run, with the same `sample` name. The pipeline concatenates the runs of each sample and datatype before anything else: in the example above, the three Hi-C runs become one read pair. A file listed twice is an error, because its reads would be counted twice.
 
 An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
 

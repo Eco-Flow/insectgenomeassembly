@@ -1,0 +1,78 @@
+nextflow_process {
+
+    name "Test Process GENOME_SIZE_FROM_HIST"
+    script "../main.nf"
+    process "GENOME_SIZE_FROM_HIST"
+
+    tag "modules"
+    tag "modules_local"
+    tag "genome_size_from_hist"
+    tag "meryl/count"
+    tag "meryl/histogram"
+
+    setup {
+        run("MERYL_COUNT") {
+            script "../../../nf-core/meryl/count/main.nf"
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', single_end:true ],
+                    file(params.pipelines_testdata_base_path + 'A_thaliana_Col-0_2mb/HiFi-Col-0_test_data.fastq.gz', checkIfExists: true)
+                ])
+                input[1] = 21
+                """
+            }
+        }
+        run("MERYL_HISTOGRAM") {
+            script "../../../nf-core/meryl/histogram/main.nf"
+            process {
+                """
+                input[0] = MERYL_COUNT.out.meryl_db
+                input[1] = 21
+                """
+            }
+        }
+    }
+
+    test("A. thaliana HiFi - meryl histogram") {
+
+        when {
+            process {
+                """
+                input[0] = MERYL_HISTOGRAM.out.hist
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.report[0][1]).readLines().any { line -> line.startsWith('genome size estimate') } },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+    test("A. thaliana HiFi - meryl histogram - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = MERYL_HISTOGRAM.out.hist
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

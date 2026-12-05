@@ -83,27 +83,21 @@ workflow PIPELINE_INITIALISATION {
     )
 
     //
-    // Create channel from input file provided through params.input
+    // Create channel from input file provided through params.input.
+    // One row per read file (HiFi) or read pair (Hi-C); the runs of a sample and datatype
+    // are grouped into one channel entry: [ meta, [ fastq, ... ] ]
     //
+    def samplesheet_rows = samplesheetToList(input, "${projectDir}/assets/schema_input.json")
+    validateInputSamplesheet(samplesheet_rows)
 
     channel
-        .fromList(samplesheetToList(input, "${projectDir}/assets/schema_input.json"))
-        .map {
-            meta, fastq_1, fastq_2 ->
-                if (!fastq_2) {
-                    return [ meta.id, meta + [ single_end:true ], [ fastq_1 ] ]
-                } else {
-                    return [ meta.id, meta + [ single_end:false ], [ fastq_1, fastq_2 ] ]
-                }
+        .fromList(samplesheet_rows)
+        .map { meta, fastq_1, fastq_2 ->
+            def reads = fastq_2 ? [ fastq_1, fastq_2 ] : [ fastq_1 ]
+            [ [ meta.id, meta.datatype ], meta + [ single_end: meta.datatype == 'pacbio_hifi' ], reads ]
         }
         .groupTuple()
-        .map { samplesheet ->
-            validateInputSamplesheet(samplesheet)
-        }
-        .map {
-            meta, fastqs ->
-                return [ meta, fastqs.flatten() ]
-        }
+        .map { _key, metas, fastqs -> [ metas[0], fastqs.flatten() ] }
         .set { ch_samplesheet }
 
     emit:
@@ -163,30 +157,40 @@ workflow PIPELINE_COMPLETION {
 */
 
 //
-// Validate channels from input samplesheet
+// Validate the rows of the input samplesheet as a whole (each row is [ meta, fastq_1, fastq_2 ]).
+// Per-row checks (datatype, file names, Hi-C pairs) are made by assets/schema_input.json.
 //
-def validateInputSamplesheet(input) {
-    def (metas, fastqs) = input[1..2]
-
-    // Check that multiple runs of the same sample are of the same datatype i.e. single-end / paired-end
-    def endedness_ok = metas.collect{ meta -> meta.single_end }.unique().size == 1
-    if (!endedness_ok) {
-        error("Please check input samplesheet -> Multiple runs of a sample must be of the same datatype i.e. single-end or paired-end: ${metas[0].id}")
+def validateInputSamplesheet(rows) {
+    // Every sample needs PacBio HiFi reads to assemble from; Hi-C reads are optional
+    def samples_without_hifi = rows
+        .groupBy { row -> row[0].id }
+        .findAll { _id, sample_rows -> !sample_rows.any { row -> row[0].datatype == 'pacbio_hifi' } }
+        .keySet()
+    if (samples_without_hifi) {
+        error("Please check input samplesheet -> Each sample needs at least one 'pacbio_hifi' row. No HiFi reads for: ${samples_without_hifi.join(', ')}")
     }
 
-    return [ metas[0], fastqs ]
+    // A read file listed twice would be counted twice
+    def duplicate_files = rows
+        .collectMany { row -> [ row[1], row[2] ].findAll { fastq -> fastq } }
+        .countBy { fastq -> fastq.toString() }
+        .findAll { _fastq, count -> count > 1 }
+        .keySet()
+    if (duplicate_files) {
+        error("Please check input samplesheet -> These files are listed more than once: ${duplicate_files.join(', ')}")
+    }
 }
 //
 // Generate methods description for MultiQC
 //
 def toolCitationText() {
-    // TODO nf-core: Optionally add in-text citation tools to this list.
-    // Can use ternary operators to dynamically construct based conditions, e.g. params["run_xyz"] ? "Tool (Foo et al. 2023)" : "",
-    // Uncomment function in methodsDescriptionText to render in MultiQC report
     def citation_text = [
             "Tools used in the workflow included:",
-            "FastQC (Andrews 2010),",
-            "MultiQC (Ewels et al. 2016)",
+            params.skip_nanoplot ? "" : "NanoPlot (De Coster and Rademakers 2023),",
+            params.skip_fastqc ? "" : "FastQC (Andrews 2010),",
+            "meryl (Rhie et al. 2020),",
+            "GenomeScope2 (Ranallo-Benavidez et al. 2020)",
+            "and MultiQC (Ewels et al. 2016)",
             "."
         ].join(' ').trim()
 
@@ -194,11 +198,11 @@ def toolCitationText() {
 }
 
 def toolBibliographyText() {
-    // TODO nf-core: Optionally add bibliographic entries to this list.
-    // Can use ternary operators to dynamically construct based conditions, e.g. params["run_xyz"] ? "<li>Author (2023) Pub name, Journal, DOI</li>" : "",
-    // Uncomment function in methodsDescriptionText to render in MultiQC report
     def reference_text = [
-            "<li>Andrews S, (2010) FastQC, URL: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).</li>",
+            params.skip_nanoplot ? "" : "<li>De Coster, W., & Rademakers, R. (2023). NanoPack2: population-scale evaluation of long-read sequencing data. Bioinformatics, 39(5), btad311. doi: 10.1093/bioinformatics/btad311</li>",
+            params.skip_fastqc ? "" : "<li>Andrews S, (2010) FastQC, URL: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).</li>",
+            "<li>Rhie, A., Walenz, B. P., Koren, S., & Phillippy, A. M. (2020). Merqury: reference-free quality, completeness, and phasing assessment for genome assemblies. Genome Biology, 21(1), 245. doi: 10.1186/s13059-020-02134-9</li>",
+            "<li>Ranallo-Benavidez, T. R., Jaron, K. S., & Schatz, M. C. (2020). GenomeScope 2.0 and Smudgeplot for reference-free profiling of polyploid genomes. Nature Communications, 11(1), 1432. doi: 10.1038/s41467-020-14998-3</li>",
             "<li>Ewels, P., Magnusson, M., Lundin, S., & Käller, M. (2016). MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics , 32(19), 3047–3048. doi: /10.1093/bioinformatics/btw354</li>"
         ].join(' ').trim()
 
@@ -226,12 +230,8 @@ def methodsDescriptionText(mqc_methods_yaml) {
     meta["nodoi_text"] = meta.manifest_map.doi ? "" : "<li>If available, make sure to update the text to include the Zenodo DOI of version of the pipeline used. </li>"
 
     // Tool references
-    meta["tool_citations"] = ""
-    meta["tool_bibliography"] = ""
-
-    // TODO nf-core: Only uncomment below if logic in toolCitationText/toolBibliographyText has been filled!
-    // meta["tool_citations"] = toolCitationText().replaceAll(", \\.", ".").replaceAll("\\. \\.", ".").replaceAll(", \\.", ".")
-    // meta["tool_bibliography"] = toolBibliographyText()
+    meta["tool_citations"] = toolCitationText().replaceAll(", \\.", ".").replaceAll("\\. \\.", ".").replaceAll(", \\.", ".")
+    meta["tool_bibliography"] = toolBibliographyText()
 
 
     def methods_text = mqc_methods_yaml.text

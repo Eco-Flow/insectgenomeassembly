@@ -1,0 +1,111 @@
+{
+    "-profile test": {
+        "content": [
+            {
+                "FASTQC": {
+                    "fastqc": "0.13.0"
+                },
+                "GENOMESCOPE2": {
+                    "genomescope2": 2.0
+                },
+                "GENOME_SIZE_FROM_HIST": {
+                    "python": "3.12.2"
+                },
+                "MERYL_COUNT": {
+                    "meryl": "1.4.1"
+                },
+                "MERYL_HISTOGRAM": {
+                    "meryl": "1.4.1"
+                },
+                "NANOPLOT": {
+                    "NanoPlot": "1.48.0"
+                },
+                "Workflow": {
+                    "Eco-Flow/insectgenomeassembly": "v1.0.0dev"
+                }
+            },
+            [
+                "kmers",
+                "kmers/athaliana_2mb",
+                "kmers/athaliana_2mb/athaliana_2mb.genome_size.txt",
+                "kmers/athaliana_2mb/athaliana_2mb.hist",
+                "kmers/athaliana_2mb/genomescope2",
+                "kmers/athaliana_2mb/genomescope2/athaliana_2mb_linear_plot.png",
+                "kmers/athaliana_2mb/genomescope2/athaliana_2mb_log_plot.png",
+                "kmers/athaliana_2mb/genomescope2/athaliana_2mb_model.txt",
+                "kmers/athaliana_2mb/genomescope2/athaliana_2mb_summary.txt",
+                "kmers/athaliana_2mb/genomescope2/athaliana_2mb_transformed_linear_plot.png",
+                "kmers/athaliana_2mb/genomescope2/athaliana_2mb_transformed_log_plot.png",
+                "multiqc",
+                "multiqc/multiqc_data",
+                "multiqc/multiqc_data/fastqc-status-check-heatmap.txt",
+                "multiqc/multiqc_data/fastqc_adapter_content_plot.txt",
+                "multiqc/multiqc_data/fastqc_per_base_n_content_plot.txt",
+                "multiqc/multiqc_data/fastqc_per_base_sequence_quality_plot.txt",
+                "multiqc/multiqc_data/fastqc_per_sequence_gc_content_plot_Counts.txt",
+                "multiqc/multiqc_data/fastqc_per_sequence_gc_content_plot_Percentages.txt",
+                "multiqc/multiqc_data/fastqc_per_sequence_quality_scores_plot.txt",
+                "multiqc/multiqc_data/fastqc_sequence_counts_plot.txt",
+                "multiqc/multiqc_data/fastqc_sequence_duplication_levels_plot.txt",
+                "multiqc/multiqc_data/llms-full.txt",
+                "multiqc/multiqc_data/multiqc.log",
+                "multiqc/multiqc_data/multiqc.parquet",
+                "multiqc/multiqc_data/multiqc_citations.txt",
+                "multiqc/multiqc_data/multiqc_data.json",
+                "multiqc/multiqc_data/multiqc_fastqc.txt",
+                "multiqc/multiqc_data/multiqc_general_stats.txt",
+                "multiqc/multiqc_data/multiqc_nanostat.txt",
+                "multiqc/multiqc_data/multiqc_software_versions.txt",
+                "multiqc/multiqc_data/multiqc_sources.txt",
+                "multiqc/multiqc_data/nanostat_fastq_stats_table.txt",
+                "multiqc/multiqc_data/nanostat_quality_dist.txt",
+                "multiqc/multiqc_report.html",
+                "pipeline_info",
+                "pipeline_info/insectgenomeassembly_software_mqc_versions.yml",
+                "reads",
+                "reads/fastqc",
+                "reads/fastqc/athaliana_2mb_hic_1_fastqc.html",
+                "reads/fastqc/athaliana_2mb_hic_1_fastqc.zip",
+                "reads/fastqc/athaliana_2mb_hic_2_fastqc.html",
+                "reads/fastqc/athaliana_2mb_hic_2_fastqc.zip",
+                "reads/nanoplot",
+                "reads/nanoplot/athaliana_2mb",
+                "reads/nanoplot/athaliana_2mb/athaliana_2mb_LengthvsQualityScatterPlot_dot.html",
+                "reads/nanoplot/athaliana_2mb/athaliana_2mb_LengthvsQualityScatterPlot_kde.html",
+                "reads/nanoplot/athaliana_2mb/athaliana_2mb_NanoPlot-report.html",
+                "reads/nanoplot/athaliana_2mb/athaliana_2mb_NanoStats.txt",
+                "reads/nanoplot/athaliana_2mb/athaliana_2mb_Non_weightedHistogramReadlength.html",
+                "reads/nanoplot/athaliana_2mb/athaliana_2mb_Non_weightedLogTransformed_HistogramReadlength.html",
+                "reads/nanoplot/athaliana_2mb/athaliana_2mb_WeightedHistogramReadlength.html",
+                "reads/nanoplot/athaliana_2mb/athaliana_2mb_WeightedLogTransformed_HistogramReadlength.html",
+                "reads/nanoplot/athaliana_2mb/athaliana_2mb_Yield_By_Length.html"
+            ],
+            [
+                "athaliana_2mb.genome_size.txt:md5,fbd41a7202a815b8dc08c11b1e9f913e",
+                "athaliana_2mb.hist:md5,2cd0294f644f0019617157de189e6621",
+                "athaliana_2mb_summary.txt:md5,ba6c7095931ea2dee57dc259eb1cda5b",
+                "fastqc-status-check-heatmap.txt:md5,357bbf9ab3a02c9ba021dc9ff002ac25",
+                "fastqc_adapter_content_plot.txt:md5,69781c3be53241d9c569607c12e44bb3",
+                "fastqc_per_base_n_content_plot.txt:md5,a22678292bfd56af91e1cfdf5c6d999a",
+                "fastqc_per_base_sequence_quality_plot.txt:md5,fb7ba2cb47e4681cbffaecf5e7bbf09d",
+                "fastqc_per_sequence_gc_content_plot_Counts.txt:md5,b4bce57de3ea6bb1d410d432dc967d8a",
+                "fastqc_per_sequence_gc_content_plot_Percentages.txt:md5,3d233c6f7ec7385339df75c75547be49",
+                "fastqc_per_sequence_quality_scores_plot.txt:md5,a3a90b2a746a7da965d6892bd0fb073a",
+                "fastqc_sequence_counts_plot.txt:md5,93030b9707707f0a571edbdb35a4d34e",
+                "fastqc_sequence_duplication_levels_plot.txt:md5,3e5f8bd7faa82a435e6710adcdcb1aea",
+                "multiqc_citations.txt:md5,613fb67692e408c8225369c2081ff8b9",
+                "multiqc_fastqc.txt:md5,414d60b662ab3c9969df889391469f55",
+                "multiqc_general_stats.txt:md5,48156f093eecd583c48fa1c9b904122c",
+                "multiqc_nanostat.txt:md5,2a1a28d043b61c1308772e10ce596183",
+                "nanostat_fastq_stats_table.txt:md5,bbb1b8f97fbe45b0f64222fcd50becaf",
+                "nanostat_quality_dist.txt:md5,d7d0192af9082e57d3a24ed41853c69e",
+                "athaliana_2mb_NanoStats.txt:md5,02c7c34cc9df35e5e5616e94acd841e4"
+            ]
+        ],
+        "timestamp": "2026-12-05T11:35:01.66493",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}
