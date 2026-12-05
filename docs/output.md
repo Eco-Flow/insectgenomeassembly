@@ -157,7 +157,7 @@ To review the layout, open `curation/<sample>/maps/<sample>.curated_JBAT.hic` in
 - `final/<sample>/qc/`
   - `<sample>.final.summary.tsv`, `.chromosomes.tsv`: size, scaffold and contig N50, gaps, chromosomes and their sizes, the share of the assembly in chromosomes, telomere-capped ends and T2T chromosomes, internal telomere arrays, where the satellite sits, and on which sequences the complete BUSCO genes lie; then one row per chromosome.
   - `<sample>.final.telomeres.txt`, `.bed`, `<sample>.final.seqkit.tsv`, `busco/`, `merqury/`: the contig QC, on the final assembly.
-  - `<sample>.final.ideogram.png`: one bar per chromosome, with telomere caps, internal arrays, satellite and gaps; sequence from the other haplotype in green.
+  - `<sample>.final.ideogram.png` (and `.pdf`): one bar per chromosome, with telomere caps, internal arrays, satellite and gaps; sequence from the other haplotype in green.
 
 </details>
 
