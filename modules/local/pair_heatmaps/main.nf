@@ -20,9 +20,10 @@ process PAIR_HEATMAPS {
 
     script:
     // Step 6d of the prototype kits: contact maps of the Hi-C-linked telomere pairs, with reference panels
+    def args = task.ext.args ?: ''
     """
-    export MPLCONFIGDIR=\$PWD/.mpl
-    pair_heatmaps.py ${pairs} ${sizes} ${telomere_pairs} ${junctions} --telomeres ${telomeres} --prefix pair_heatmaps
+    export MPLCONFIGDIR=\$PWD/.mpl XDG_CACHE_HOME=\$PWD/.cache
+    pair_heatmaps.py ${pairs} ${sizes} ${telomere_pairs} ${junctions} --telomeres ${telomeres} --prefix pair_heatmaps ${args}
     [ -e pair_heatmaps.corners.tsv ] || : > pair_heatmaps.corners.tsv
     """
 

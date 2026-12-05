@@ -119,6 +119,7 @@ with open(f"{a.prefix}.corners.tsv", "w") as fh:
         mats.append((p, m, na, nbb, cs, wm))
 print(f"{len(panels)} panels ({sum(p[1] == 'capped' for p in panels)} capped pairs, {nref} references, "
       f"{sum(p[1] == 'negT' for p in panels)} negT); corners in {a.prefix}.corners.tsv")
+if not mats: print("no panels to draw: no PNG"); raise SystemExit
 try:
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
