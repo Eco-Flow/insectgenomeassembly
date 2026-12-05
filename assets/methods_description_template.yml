@@ -3,6 +3,7 @@ description: "Suggested text and references to use when describing pipeline usag
 section_name: "Eco-Flow/insectgenomeassembly Methods Description"
 section_href: "https://github.com/Eco-Flow/insectgenomeassembly"
 plot_type: "html"
+## TODO nf-core: add the pipeline's publication citation here once it is published (the Zenodo DOI comes from manifest.doi by itself)
 ## You inject any metadata in the Nextflow '${workflow}' object
 data: |
   <h4>Methods</h4>
