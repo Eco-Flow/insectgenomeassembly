@@ -186,6 +186,14 @@
                     "description": "Tandem-repeat period ranges of the genome's satellite, e.g. '164-174,328-348,492-522'. By default they are chosen from the contigs' own tandem repeats.",
                     "help_text": "Satellite arrays have no uniquely mapping Hi-C reads, so the curation must not read low contact across them as a break. By default the satellites are found by rule: the tandem-repeat period with the most sequence in arrays of 2 kb or more, with its multiples, kept if it holds at least 1% of the contigs, repeated for further families. Give ranges to set them by hand.",
                     "fa_icon": "fas fa-ruler"
+                },
+                "haplotype_fusion_check": {
+                    "type": "string",
+                    "default": "auto",
+                    "enum": ["auto", "always", "never"],
+                    "description": "Look for chromosome fusions in the other haplotype too: 'auto' when there is something to check, 'always', or 'never'.",
+                    "help_text": "For a Hi-C-phased sample, the other haplotype (hap2, or hap1 when hap2 is scaffolded) is aligned to the scaffolded contigs. Telomere arrays inside contigs of either haplotype are listed, with where the other haplotype's flanks align: an array whose two flanks align to two capped ends is a fusion assembled through on one homologue. Each pair of telomere-capped ends that Hi-C links is also looked up in the other haplotype. 'auto' runs it when Hi-C links a pair of capped ends, or when a contig of either haplotype carries a telomere array of 2 kb or more inside it.",
+                    "fa_icon": "fas fa-link"
                 }
             }
         },

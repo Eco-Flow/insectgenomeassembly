@@ -119,8 +119,11 @@ workflow INSECTGENOMEASSEMBLY {
         HIC_SCAFFOLDING.out.yahs_bin,
         HIC_SCAFFOLDING.out.jbat_assembly,
         HIC_SCAFFOLDING.out.jbat_liftover,
+        CONTIG_ASSEMBLY.out.contigs,
+        CONTIG_QC.out.telomeres_bed,
         params.telomere_motif,
         params.satellite_ranges,
+        params.haplotype_fusion_check,
     )
 
     //

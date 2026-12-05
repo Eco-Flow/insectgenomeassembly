@@ -126,6 +126,10 @@ purge_dups sets its read-depth cut-offs from the contigs, assuming one diploid i
 
 Satellite arrays have no uniquely mapping Hi-C reads, so the curation must not read the missing contact across one as a break, and leaves satellite-only pieces unplaced. The satellites are found by rule from the contigs' own tandem repeats (Tandem Repeats Finder): the period with the most sequence in arrays of 2 kb or more, with its multiples, is kept if it holds at least 1% of the contigs, and the search repeats for further families. The telomere repeat is never a satellite. To set the satellites by hand, give their period ranges, e.g. `--satellite_ranges 164-174,328-348,492-522`.
 
+### Fusions on one homologue
+
+The curation asks whether telomere-capped contig ends that Hi-C links are chromosome fusions. For a Hi-C-phased sample it can also look in the other haplotype (hap2, or hap1 when hap2 is scaffolded): a telomere array inside one of its contigs whose two flanks align to two capped ends of the scaffolded contigs is a fusion assembled through on one homologue, with the other homologue unfused. `--haplotype_fusion_check` sets when it runs: `auto` (the default) when Hi-C links a pair of capped ends or a contig of either haplotype carries a telomere array of 2 kb or more inside it, `always`, or `never`. The results are in `curation/<sample>/telomere_pairs/haplotype_telomeres.*`.
+
 ### Mitogenome
 
 Give the mitogenome of the species, or of a close relative, with `--mito_fasta`: hifiasm assembles it as several concatenated copies, and scaffolds with over half their length aligned to it are removed from the final assembly.
