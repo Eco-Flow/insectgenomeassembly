@@ -12,6 +12,8 @@ nextflow_pipeline {
             params {
                 outdir = "$outputDir"
                 ploidy = 1
+                // the test profile scaffolds hap1, which a haploid run does not have
+                contig_set = 'auto'
             }
         }
 
