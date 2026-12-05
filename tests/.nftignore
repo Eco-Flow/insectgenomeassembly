@@ -23,4 +23,8 @@ scaffolds/*/hic/*.pairs.stat
 scaffolds/*/yahs/*.log
 scaffolds/*/yahs_contig_ec/*.log
 scaffolds/*/maps/*.hic
+curation/*/hic_evidence/*.log
+curation/*/layout/*.log
+curation/*/telomere_pairs/*.png
+curation/*/maps/*.hic
 pipeline_info/*.{html,json,txt,yml}
