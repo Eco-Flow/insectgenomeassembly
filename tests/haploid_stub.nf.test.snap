@@ -2,6 +2,9 @@
     "-profile test --ploidy 1 -stub": {
         "content": [
             {
+                "AUTO_CURATE": {
+                    "python": "3.12.2"
+                },
                 "BUSCO_BUSCO": {
                     "busco": "6.1.0"
                 },
@@ -21,6 +24,15 @@
                 "CONTIG_TELOMERES": {
                     "python": "3.12.2"
                 },
+                "CONTIG_TELOMERES_CURATION": {
+                    "python": "3.12.2"
+                },
+                "CURATED_TRACKS": {
+                    "python": "3.12.2"
+                },
+                "EXTRACT_REGIONS": {
+                    "samtools": 1.25
+                },
                 "FASTQC": {
                     "fastqc": "0.13.0"
                 },
@@ -36,8 +48,14 @@
                 "GUNZIP_CONTIGS": {
                     "gunzip": 1.13
                 },
+                "HIC_EVIDENCE": {
+                    "python": "3.12.2"
+                },
                 "HIFIASM_PRIMARY": {
                     "hifiasm": "0.25.0-r726"
+                },
+                "JUICERTOOLS_PRE_CURATED": {
+                    "juicer_tools": "2.20.00"
                 },
                 "JUICERTOOLS_PRE_JBAT": {
                     "juicer_tools": "2.20.00"
@@ -54,6 +72,9 @@
                 "MERYL_HISTOGRAM": {
                     "meryl": "1.4.1"
                 },
+                "MINIMAP2_ALIGN_UNPLACED": {
+                    "minimap2": "2.30-r1287"
+                },
                 "NANOPLOT": {
                     "NanoPlot": "1.48.0"
                 },
@@ -69,6 +90,9 @@
                 "PAIRTOOLS_SPLIT": {
                     "pairtools": "1.1.3"
                 },
+                "PAIR_HEATMAPS": {
+                    "python": "3.12.13"
+                },
                 "SAMTOOLS_FAIDX_CONTIGS": {
                     "samtools": 1.25
                 },
@@ -78,11 +102,23 @@
                 "SAMTOOLS_SORT_BY_NAME": {
                     "samtools": 1.25
                 },
+                "SATELLITE_TRACK": {
+                    "python": "3.12.2"
+                },
                 "SEQKIT_STATS": {
                     "seqkit": "2.13.0"
                 },
                 "SEQKIT_STATS_SCAFFOLDS": {
                     "seqkit": "2.13.0"
+                },
+                "TELOMERE_PAIRS": {
+                    "python": "3.12.2"
+                },
+                "TRF": {
+                    "trf": "4.09.1"
+                },
+                "UNPLACED_COPIES": {
+                    "python": "3.12.2"
                 },
                 "Workflow": {
                     "Eco-Flow/insectgenomeassembly": "v1.0.0dev"
@@ -91,6 +127,9 @@
                     "yahs": "1.2.2"
                 },
                 "YAHS_CONTIG_EC": {
+                    "yahs": "1.2.2"
+                },
+                "YAHS_JUICERPRE_CURATED": {
                     "yahs": "1.2.2"
                 },
                 "YAHS_JUICERPRE_JBAT": {
@@ -133,6 +172,46 @@
                 "contigs/vger_2chr/vger_2chr.chosen_contig_set.txt",
                 "contigs/vger_2chr/vger_2chr.contig_qc.tsv",
                 "contigs/vger_2chr/vger_2chr.primary.fasta.gz",
+                "curation",
+                "curation/vger_2chr",
+                "curation/vger_2chr/hic_evidence",
+                "curation/vger_2chr/hic_evidence/JBAT.grouping.groups.bed",
+                "curation/vger_2chr/hic_evidence/cuts.tsv",
+                "curation/vger_2chr/hic_evidence/grouping.contigs.tsv",
+                "curation/vger_2chr/hic_evidence/grouping.end_links.tsv",
+                "curation/vger_2chr/hic_evidence/grouping.groups.bed",
+                "curation/vger_2chr/hic_evidence/hic_evidence.log",
+                "curation/vger_2chr/hic_evidence/junctions.tsv",
+                "curation/vger_2chr/hic_evidence/junctions_yahs.cuts.tsv",
+                "curation/vger_2chr/hic_evidence/junctions_yahs.tsv",
+                "curation/vger_2chr/hic_evidence/telomere_tails.cuts.tsv",
+                "curation/vger_2chr/layout",
+                "curation/vger_2chr/layout/JBAT.contigs.bed",
+                "curation/vger_2chr/layout/auto_curate.log",
+                "curation/vger_2chr/layout/curated.agp",
+                "curation/vger_2chr/layout/curated.assembly",
+                "curation/vger_2chr/layout/curated.layout.tsv",
+                "curation/vger_2chr/layout/curated.log.tsv",
+                "curation/vger_2chr/layout/curation_groups.bed",
+                "curation/vger_2chr/layout/placed.regions",
+                "curation/vger_2chr/layout/unplaced.regions",
+                "curation/vger_2chr/layout/unplaced_copies.tsv",
+                "curation/vger_2chr/maps",
+                "curation/vger_2chr/maps/curated.scaffolds.bed",
+                "curation/vger_2chr/maps/curated_JBAT.contigs.bed",
+                "curation/vger_2chr/maps/vger_2chr.curated_JBAT.assembly",
+                "curation/vger_2chr/maps/vger_2chr.curated_JBAT.chrom.sizes",
+                "curation/vger_2chr/maps/vger_2chr.curated_JBAT.hic",
+                "curation/vger_2chr/maps/vger_2chr.curated_JBAT.liftover.agp",
+                "curation/vger_2chr/telomere_pairs",
+                "curation/vger_2chr/telomere_pairs/pair_heatmaps.corners.tsv",
+                "curation/vger_2chr/telomere_pairs/telomere_pairs.tsv",
+                "curation/vger_2chr/tracks",
+                "curation/vger_2chr/tracks/vger_2chr.contigs.satellite.bed",
+                "curation/vger_2chr/tracks/vger_2chr.contigs.satellite_choice.txt",
+                "curation/vger_2chr/tracks/vger_2chr.contigs.telomeres.bed",
+                "curation/vger_2chr/tracks/vger_2chr.contigs.telomeres.txt",
+                "curation/vger_2chr/tracks/vger_2chr.contigs.trf_periods.tsv",
                 "kmers",
                 "kmers/vger_2chr",
                 "kmers/vger_2chr/genomescope2",
@@ -187,7 +266,7 @@
                 "scaffolds/vger_2chr/yahs_contig_ec/vger_2chr.yahs_contig_ec_scaffolds_final.agp"
             ]
         ],
-        "timestamp": "2026-12-05T18:54:12.850666",
+        "timestamp": "2026-12-05T18:58:32.26427",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
