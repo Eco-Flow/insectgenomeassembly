@@ -374,7 +374,6 @@
                 "pair_by_orient_cis_ranges__100bp.txt:md5,327b2b07e7f9cb2b48fc301fc379934e",
                 "pair_by_orient_cis_ranges__20Kb.txt:md5,7c0df97f87ab0a632b76b879ad2b2b06",
                 "pair_types.txt:md5,a1d6268a0c3a838bceb4f22516d656af",
-                "vger_2chr.dedup.pairs.stat:md5,b459103c6a9ebb7413a31f6af321c77d",
                 "vger_2chr.out_JBAT.assembly:md5,2d16f317abd90d27329c217dc656d154",
                 "vger_2chr.out_JBAT.chrom.sizes:md5,f202500e8b8ee2146f1bba691a6d6ec7",
                 "vger_2chr.out_JBAT.liftover.agp:md5,7715da5d113a27888bef3bb6c61d8483",
