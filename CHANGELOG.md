@@ -23,6 +23,8 @@ Initial release of Eco-Flow/insectgenomeassembly, created with the [nf-core](htt
 
 - [#9](https://github.com/Eco-Flow/insectgenomeassembly/pull/9) - Stage 4, the other haplotype's side of the fusion check (`--haplotype_fusion_check auto|always|never`): telomere arrays inside contigs of either haplotype, with where the other haplotype's flanks align, and the Hi-C-linked capped ends looked up in the other haplotype (minimap2, `haplotype_telomeres.py`, from the prototype kits). `auto` runs it when Hi-C links a pair of capped ends or a telomere array of 2 kb or more sits inside a contig.
 
+- [#10](https://github.com/Eco-Flow/insectgenomeassembly/pull/10) - Release preparation: a metro map of the pipeline; resources for real insect genomes (hifiasm 12 CPUs, 96 GB, 48 h, as the prototype kits needed; more memory for the Python helpers that hold Hi-C contacts); the full test profile removes the mitogenome; the README and methods description for a release.
+
 ### `Fixed`
 
 ### `Dependencies`

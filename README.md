@@ -14,10 +14,11 @@
 
 ## Introduction
 
-**Eco-Flow/insectgenomeassembly** is a bioinformatics pipeline that assembles chromosome-level genomes from PacBio HiFi and Hi-C reads, built for insect genomes. Contigs are scaffolded with Hi-C and the scaffolds are curated by explicit rules rather than by eye: a telomere-capped contig end is a chromosome end, every join needs Hi-C support, and every cut, join and refused join is logged with its evidence. The rules come from reassembling five social wasp genomes; the original scripts are on the [`prototype`](https://github.com/Eco-Flow/insectgenomeassembly/tree/prototype) branch.
+**Eco-Flow/insectgenomeassembly** is a bioinformatics pipeline that assembles chromosome-level genomes from PacBio HiFi and Hi-C reads, built for insect genomes. Contigs are scaffolded with Hi-C and the scaffolds are curated by explicit rules rather than by eye: a telomere-capped contig end is a chromosome end, every join needs Hi-C support, and every cut, join and refused join is logged with its evidence. The rules come from reassembling four social wasp genomes and the plant _Brassica juncea_; the original scripts are on the [`prototype`](https://github.com/Eco-Flow/insectgenomeassembly/tree/prototype) branch.
 
-> [!NOTE]
-> The pipeline is under development and is being built in stages (see the [roadmap](https://github.com/Eco-Flow/insectgenomeassembly/issues/2)). Every stage from the reads to the final assembly is in place; the later stages are listed below as planned.
+![Eco-Flow/insectgenomeassembly metro map](docs/images/metro_map.png)
+
+The pipeline runs these steps:
 
 1. Merge the sequencing runs of each sample ([`cat`](https://www.gnu.org/software/coreutils/))
 2. Read QC: HiFi reads ([`NanoPlot`](https://github.com/wdecoster/NanoPlot)), Hi-C reads ([`FastQC`](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/))
@@ -29,9 +30,7 @@
 8. Finalising: the layout applied, mitochondrial scaffolds removed ([`minimap2`](https://github.com/lh3/minimap2)), chromosomes named by size, sequence the scaffolded haplotype lacks rescued from the other, a final contact map, and the final QC
 9. Present QC ([`MultiQC`](http://multiqc.info/))
 
-Planned:
-
-10. Optionally, an existing annotation carried over ([`Liftoff`](https://github.com/agshumate/Liftoff))
+Planned for later versions (see the [roadmap](https://github.com/Eco-Flow/insectgenomeassembly/issues/2)): carrying an existing annotation across ([`Liftoff`](https://github.com/agshumate/Liftoff)), a read-level telomere check, finalising from a layout reviewed in Juicebox, and a route for PacBio CLR reads.
 
 ## Usage
 
