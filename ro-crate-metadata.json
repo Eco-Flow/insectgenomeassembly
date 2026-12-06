@@ -5,6 +5,16 @@
     ],
     "@graph": [
         {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.3"
+            }
+        },
+        {
             "@id": "./",
             "@type": "Dataset",
             "conformsTo": [
@@ -15,15 +25,21 @@
                     "@id": "https://w3id.org/ro/wftest/0.2"
                 }
             ],
-            "creativeWorkStatus": "InProgress",
-            "datePublished": "2026-12-05T09:30:30+00:00",
+            "creativeWorkStatus": "Stable",
+            "datePublished": "2026-12-06T08:50:05+00:00",
             "description": "# Eco-Flow/insectgenomeassembly\n\n[![Open in GitHub Codespaces](https://img.shields.io/badge/Open_In_GitHub_Codespaces-black?labelColor=grey&logo=github)](https://github.com/codespaces/new/Eco-Flow/insectgenomeassembly)\n[![GitHub Actions CI Status](https://github.com/Eco-Flow/insectgenomeassembly/actions/workflows/nf-test.yml/badge.svg)](https://github.com/Eco-Flow/insectgenomeassembly/actions/workflows/nf-test.yml)\n[![GitHub Actions Linting Status](https://github.com/Eco-Flow/insectgenomeassembly/actions/workflows/linting.yml/badge.svg)](https://github.com/Eco-Flow/insectgenomeassembly/actions/workflows/linting.yml)[![Cite with Zenodo](http://img.shields.io/badge/DOI-10.5281/zenodo.XXXXXXX-1073c8?labelColor=000000)](https://doi.org/10.5281/zenodo.XXXXXXX)\n[![nf-test](https://img.shields.io/badge/unit_tests-nf--test-337ab7.svg)](https://www.nf-test.com)\n\n[![Nextflow](https://img.shields.io/badge/version-%E2%89%A525.10.4-green?style=flat&logo=nextflow&logoColor=white&color=%230DC09D&link=https%3A%2F%2Fnextflow.io)](https://www.nextflow.io/)\n[![nf-core template version](https://img.shields.io/badge/nf--core_template-4.2.2-green?style=flat&logo=nfcore&logoColor=white&color=%2324B064&link=https%3A%2F%2Fnf-co.re)](https://github.com/nf-core/tools/releases/tag/4.2.2)\n[![run with conda](http://img.shields.io/badge/run%20with-conda-3EB049?labelColor=000000&logo=anaconda)](https://docs.conda.io/en/latest/)\n[![run with docker](https://img.shields.io/badge/run%20with-docker-0db7ed?labelColor=000000&logo=docker)](https://www.docker.com/)\n[![run with singularity](https://img.shields.io/badge/run%20with-singularity-1d355c.svg?labelColor=000000)](https://sylabs.io/docs/)\n[![Launch on Seqera Platform](https://img.shields.io/badge/Launch%20%F0%9F%9A%80-Seqera%20Platform-%234256e7)](https://cloud.seqera.io/launch?pipeline=https://github.com/Eco-Flow/insectgenomeassembly)\n\n## Introduction\n\n**Eco-Flow/insectgenomeassembly** is a bioinformatics pipeline that assembles chromosome-level genomes from PacBio HiFi and Hi-C reads, built for insect genomes. Contigs are scaffolded with Hi-C and the scaffolds are curated by explicit rules rather than by eye: a telomere-capped contig end is a chromosome end, every join needs Hi-C support, and every cut, join and refused join is logged with its evidence. The rules come from reassembling four social wasp genomes and the plant _Brassica juncea_; the original scripts are on the [`prototype`](https://github.com/Eco-Flow/insectgenomeassembly/tree/prototype) branch.\n\n![Eco-Flow/insectgenomeassembly metro map](docs/images/metro_map.png)\n\nThe pipeline runs these steps:\n\n1. Merge the sequencing runs of each sample ([`cat`](https://www.gnu.org/software/coreutils/))\n2. Read QC: HiFi reads ([`NanoPlot`](https://github.com/wdecoster/NanoPlot)), Hi-C reads ([`FastQC`](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/))\n3. k-mer profile of the HiFi reads ([`meryl`](https://github.com/marbl/meryl)), genome size and heterozygosity ([`GenomeScope2`](https://github.com/tbenavi1/genomescope2.0)), and a genome size that keeps high-copy satellite\n4. Contig assembly ([`hifiasm`](https://github.com/chhylp123/hifiasm)): phased with Hi-C for a diploid sample (hap1, hap2), and from the HiFi reads alone; optionally with haplotype duplicates purged from the latter ([`purge_dups`](https://github.com/dfguan/purge_dups))\n5. QC of every contig set ([`seqkit`](https://bioinf.shenwei.me/seqkit/), [`BUSCO`](https://busco.ezlab.org/), [`Merqury`](https://github.com/marbl/merqury), telomere-capped ends, optionally a satellite's share against the reads), and the set to scaffold chosen by rule\n6. Hi-C mapping ([`bwa-mem2`](https://github.com/bwa-mem2/bwa-mem2), [`pairtools`](https://github.com/open2c/pairtools)), scaffolding ([`YaHS`](https://github.com/c-zhou/yahs)) and contact maps for Juicebox ([`Juicer Tools`](https://github.com/aidenlab/juicer))\n7. Rule-based curation: telomere arrays, satellite arrays ([`TRF`](https://github.com/Benson-Genomics-Lab/TRF)), cuts and joins tested against the Hi-C contact curve, grouping, a fusion check of Hi-C-linked telomere-capped ends (in the other haplotype too, when there is something to check), the layout by rule with a log of every decision, and a contact map of the layout for review in Juicebox\n8. Finalising: the layout applied, mitochondrial scaffolds removed ([`minimap2`](https://github.com/lh3/minimap2)), chromosomes named by size, sequence the scaffolded haplotype lacks rescued from the other, a final contact map, and the final QC\n9. Present QC ([`MultiQC`](http://multiqc.info/))\n\nPlanned for later versions (see the [roadmap](https://github.com/Eco-Flow/insectgenomeassembly/issues/2)): carrying an existing annotation across ([`Liftoff`](https://github.com/agshumate/Liftoff)), a read-level telomere check, finalising from a layout reviewed in Juicebox, and a route for PacBio CLR reads.\n\n## Usage\n\n> [!NOTE]\n> If you are new to Nextflow and nf-core, please refer to [this page](https://nf-co.re/docs/get_started/environment_setup/overview) on how to set-up Nextflow. Make sure to [test your setup](https://nf-co.re/docs/get_started/run-your-first-pipeline) with `-profile test` before running the workflow on actual data.\n\nFirst, prepare a samplesheet that lists the reads of each sample:\n\n`samplesheet.csv`:\n\n```csv\nsample,datatype,fastq_1,fastq_2\nspecies_a,pacbio_hifi,species_a_hifi_run1.fastq.gz,\nspecies_a,pacbio_hifi,species_a_hifi_run2.fastq.gz,\nspecies_a,hic,species_a_hic_R1.fastq.gz,species_a_hic_R2.fastq.gz\n```\n\nEach row is one PacBio HiFi file, or one pair of Hi-C files (read 1 and read 2 on the same row). Sequencing providers often send several files of each type, one for each SMRT Cell or sequencing lane: list each on its own row with the same sample name, and the pipeline joins them. Every sample needs HiFi reads. The [usage documentation](docs/usage.md#samplesheet-input) explains the samplesheet with a worked example.\n\nNow, you can run the pipeline using:\n\n```bash\nnextflow run Eco-Flow/insectgenomeassembly \\\n   -profile <docker/singularity/.../institute> \\\n   --input samplesheet.csv \\\n   --outdir <OUTDIR>\n```\n\n> [!WARNING]\n> Please provide pipeline parameters via the CLI or Nextflow `-params-file` option. Custom config files including those provided by the `-c` Nextflow option can be used to provide any configuration _**except for parameters**_; see [docs](https://nf-co.re/docs/running/run-pipelines#using-parameter-files).\n\n## Credits\n\nEco-Flow/insectgenomeassembly was originally written by Chris Wyatt.\n\n## Contributions and Support\n\nIf you would like to contribute to this pipeline, please see the [contributing guidelines](docs/CONTRIBUTING.md).\n\n## Citations\n\n<!-- TODO nf-core: Add citation for pipeline after first release. Uncomment lines below and update Zenodo doi and badge at the top of this file. -->\n<!-- If you use Eco-Flow/insectgenomeassembly for your analysis, please cite it using the following doi: [10.5281/zenodo.XXXXXX](https://doi.org/10.5281/zenodo.XXXXXX) -->\n\nAn extensive list of references for the tools used by the pipeline can be found in the [`CITATIONS.md`](CITATIONS.md) file.\n\nThis pipeline uses code and infrastructure developed and maintained by the [nf-core](https://nf-co.re) community, reused here under the [MIT license](https://github.com/nf-core/tools/blob/main/LICENSE).\n\n> **The nf-core framework for community-curated bioinformatics pipelines.**\n>\n> Philip Ewels, Alexander Peltzer, Sven Fillinger, Harshil Patel, Johannes Alneberg, Andreas Wilm, Maxime Ulysse Garcia, Paolo Di Tommaso & Sven Nahnsen.\n>\n> _Nat Biotechnol._ 2020 Feb 13. doi: [10.1038/s41587-020-0439-x](https://dx.doi.org/10.1038/s41587-020-0439-x).\n",
             "hasPart": [
                 {
                     "@id": "main.nf"
                 },
                 {
+                    "@id": "docs/images/metro_map.png"
+                },
+                {
                     "@id": "assets/"
+                },
+                {
+                    "@id": "bin/"
                 },
                 {
                     "@id": "conf/"
@@ -32,7 +48,13 @@
                     "@id": "docs/"
                 },
                 {
+                    "@id": "docs/images/"
+                },
+                {
                     "@id": "modules/"
+                },
+                {
+                    "@id": "modules/local/"
                 },
                 {
                     "@id": "modules/nf-core/"
@@ -87,20 +109,10 @@
             },
             "mentions": [
                 {
-                    "@id": "#3e203c28-51fd-42fb-bdc4-db88871e62b6"
+                    "@id": "#db0531bf-d5cd-465d-9c53-7dbbf6079c5d"
                 }
             ],
             "name": "Eco-Flow/insectgenomeassembly"
-        },
-        {
-            "@id": "ro-crate-metadata.json",
-            "@type": "CreativeWork",
-            "about": {
-                "@id": "./"
-            },
-            "conformsTo": {
-                "@id": "https://w3id.org/ro/crate/1.3"
-            }
         },
         {
             "@id": "main.nf",
@@ -109,20 +121,28 @@
                 "SoftwareSourceCode",
                 "ComputationalWorkflow"
             ],
-            "contributor": [
+            "author": [
                 {
-                    "@id": "#3a9e74b5-41c2-4ccd-a828-1d0001a4e319"
+                    "@id": "#bf13ca3b-ac55-4ec7-af4f-99fae850d156"
                 }
             ],
             "dateCreated": "",
-            "dateModified": "2026-12-05T10:30:30Z",
+            "dateModified": "2026-12-06T09:50:06Z",
             "dct:conformsTo": "https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE/",
+            "image": {
+                "@id": "docs/images/metro_map.png"
+            },
             "keywords": [
                 "nf-core",
                 "nextflow"
             ],
             "license": [
                 "MIT"
+            ],
+            "maintainer": [
+                {
+                    "@id": "#bf13ca3b-ac55-4ec7-af4f-99fae850d156"
+                }
             ],
             "name": [
                 "Eco-Flow/insectgenomeassembly"
@@ -135,10 +155,10 @@
             },
             "url": [
                 "https://github.com/Eco-Flow/insectgenomeassembly",
-                "https://nf-co.re/Eco-Flow/insectgenomeassembly/dev/"
+                "https://nf-co.re/Eco-Flow/insectgenomeassembly/1.0.0/"
             ],
             "version": [
-                "1.0.0dev"
+                "1.0.0"
             ]
         },
         {
@@ -163,11 +183,19 @@
             "version": "1.1"
         },
         {
-            "@id": "#3e203c28-51fd-42fb-bdc4-db88871e62b6",
+            "@id": "docs/images/metro_map.png",
+            "@type": [
+                "File",
+                "ImageObject"
+            ],
+            "name": "Workflow diagram"
+        },
+        {
+            "@id": "#db0531bf-d5cd-465d-9c53-7dbbf6079c5d",
             "@type": "TestSuite",
             "instance": [
                 {
-                    "@id": "#dda24d31-4956-4f23-ba16-2734a28ab7b7"
+                    "@id": "#9f6696a0-c85c-418e-8603-281be9cc427a"
                 }
             ],
             "mainEntity": {
@@ -185,7 +213,7 @@
             "version": "0.2"
         },
         {
-            "@id": "#dda24d31-4956-4f23-ba16-2734a28ab7b7",
+            "@id": "#9f6696a0-c85c-418e-8603-281be9cc427a",
             "@type": "TestInstance",
             "name": "GitHub Actions workflow for testing Eco-Flow/insectgenomeassembly",
             "resource": "repos/Eco-Flow/insectgenomeassembly/actions/workflows/nf-test.yml",
@@ -208,6 +236,11 @@
             "description": "Additional files"
         },
         {
+            "@id": "bin/",
+            "@type": "Dataset",
+            "description": "Scripts that must be callable from a pipeline process"
+        },
+        {
             "@id": "conf/",
             "@type": "Dataset",
             "description": "Configuration files"
@@ -218,9 +251,19 @@
             "description": "Markdown files for documenting the pipeline"
         },
         {
+            "@id": "docs/images/",
+            "@type": "Dataset",
+            "description": "Images for the documentation files"
+        },
+        {
             "@id": "modules/",
             "@type": "Dataset",
             "description": "Modules used by the pipeline"
+        },
+        {
+            "@id": "modules/local/",
+            "@type": "Dataset",
+            "description": "Pipeline-specific modules"
         },
         {
             "@id": "modules/nf-core/",
@@ -304,9 +347,11 @@
             "url": "https://nf-co.re/"
         },
         {
-            "@id": "#3a9e74b5-41c2-4ccd-a828-1d0001a4e319",
+            "@id": "#bf13ca3b-ac55-4ec7-af4f-99fae850d156",
             "@type": "Person",
-            "name": "Chris Wyatt"
+            "email": "9978862+chriswyatt1@users.noreply.github.com",
+            "name": "Chris Wyatt",
+            "url": "https://github.com/chriswyatt1"
         }
     ]
 }
