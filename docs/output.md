@@ -123,6 +123,7 @@ The Hi-C reads are mapped as in Dovetail's recipe: bwa-mem2 with `-5SP -T0`, the
 - `curation/<sample>/telomere_pairs/`
   - `telomere_pairs.tsv`: each Hi-C-linked pair of telomere-capped ends in its four orientations.
   - `pair_heatmaps.png`, `pair_heatmaps.corners.tsv`: contact maps of those pairs, with reference panels.
+  - `haplotype_telomeres.internal_arrays.tsv`, `.capped_pairs.tsv`, `.log` (`--haplotype_fusion_check`): telomere arrays inside contigs of either haplotype, with where the other haplotype's flanks align (a `FUSION in hap2` reading: an array whose two flanks align to two capped ends), and each Hi-C-linked pair of capped ends looked up in the other haplotype. The helper calls the scaffolded haplotype hap1 and the other hap2.
 - `curation/<sample>/tracks/`
   - `<sample>.contigs.telomeres.bed`, `.txt`: telomere arrays on the contigs.
   - `<sample>.contigs.trf_periods.tsv`, `.satellite_choice.txt`, `.satellite.bed`: tandem-repeat periods, the satellites chosen from them, and their arrays.

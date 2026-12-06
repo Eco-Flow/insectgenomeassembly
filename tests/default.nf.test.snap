@@ -75,6 +75,9 @@
                 "HAP2_RESCUE_FIND": {
                     "python": "3.12.2"
                 },
+                "HAPLOTYPE_TELOMERES": {
+                    "python": "3.12.2"
+                },
                 "HIC_EVIDENCE": {
                     "python": "3.12.2"
                 },
@@ -107,6 +110,9 @@
                 },
                 "MERYL_HISTOGRAM": {
                     "meryl": "1.4.1"
+                },
+                "MINIMAP2_ALIGN_FUSION": {
+                    "minimap2": "2.30-r1287"
                 },
                 "MINIMAP2_ALIGN_MITO": {
                     "minimap2": "2.30-r1287"
@@ -409,6 +415,9 @@
                 "curation/vger_2chr/maps/vger_2chr.curated_JBAT.hic",
                 "curation/vger_2chr/maps/vger_2chr.curated_JBAT.liftover.agp",
                 "curation/vger_2chr/telomere_pairs",
+                "curation/vger_2chr/telomere_pairs/haplotype_telomeres.capped_pairs.tsv",
+                "curation/vger_2chr/telomere_pairs/haplotype_telomeres.internal_arrays.tsv",
+                "curation/vger_2chr/telomere_pairs/haplotype_telomeres.log",
                 "curation/vger_2chr/telomere_pairs/pair_heatmaps.corners.tsv",
                 "curation/vger_2chr/telomere_pairs/pair_heatmaps.counts.tsv.gz",
                 "curation/vger_2chr/telomere_pairs/pair_heatmaps.png",
@@ -657,6 +666,9 @@
                 "vger_2chr.curated_JBAT.assembly:md5,877cf440009e230a79c3e8795f100855",
                 "vger_2chr.curated_JBAT.chrom.sizes:md5,d9a725dd84628745b6f84dea59cfcb5f",
                 "vger_2chr.curated_JBAT.liftover.agp:md5,1464c0a1d0144792402426da20aa1cb7",
+                "haplotype_telomeres.capped_pairs.tsv:md5,4d2324573fbb13555944601a90cbcbe2",
+                "haplotype_telomeres.internal_arrays.tsv:md5,7786df81228f6a37f0adeba34aad4f11",
+                "haplotype_telomeres.log:md5,34009e6b387061eccc98e9f575a949cd",
                 "pair_heatmaps.corners.tsv:md5,933839afaf83013f00cfc7ec85a908c8",
                 "pair_heatmaps.counts.tsv.gz:md5,0e9e999f0f0209043f615c4dcf320723",
                 "telomere_pairs.tsv:md5,386f87f380a48c9bab92259d9427799d",
@@ -730,7 +742,7 @@
                 "vger_2chr.yahs_contig_ec_scaffolds_final.agp:md5,3cba2c619ab3033c7c88ac4c6ee27760"
             ]
         ],
-        "timestamp": "2026-12-05T21:38:15.020956",
+        "timestamp": "2026-12-05T23:20:51.524008",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
