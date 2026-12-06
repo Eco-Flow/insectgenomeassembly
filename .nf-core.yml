@@ -33,10 +33,9 @@ lint:
 template:
   org: Eco-Flow
   name: insectgenomeassembly
-  description: Chromosome-level genome assembly from PacBio HiFi and Hi-C reads, built
-    for insect genomes
+  description: Chromosome-level genome assembly from PacBio HiFi and Hi-C reads, built for insect genomes
   author: Chris Wyatt
-  version: 1.0.0dev
+  version: 1.0.0
   force: true
   outdir: /Users/cwyatt/Documents/GitHub/insectgenomeassembly
   skip_features:
