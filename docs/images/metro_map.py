@@ -84,4 +84,4 @@ for colour, dashed, label in items:
     x += 290
 add(f'<circle cx="{x+10}" cy="{ly}" r="12" fill="white" stroke="#666" stroke-width="4" stroke-dasharray="5 3"/><text x="{x+32}" y="{ly+6}" font-size="18" fill="#333">optional or conditional step</text>')
 add('</svg>')
-open(sys.argv[1], "w").write("\n".join(out))
+open(sys.argv[1], "w").write("\n".join(out) + "\n")
