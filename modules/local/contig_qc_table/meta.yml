@@ -1,0 +1,70 @@
+name: "contig_qc_table"
+description: Collects the QC of a sample's contig sets into one table and chooses the set to scaffold
+keywords:
+  - assembly
+  - qc
+  - contigs
+tools:
+  - "contig_qc_table.py":
+      description: "Chooses by lowest duplicated BUSCO, then total size nearest the k-mer genome size, then highest Merqury QV, unless a set is named"
+      homepage: "https://github.com/Eco-Flow/insectgenomeassembly"
+      licence: ["MIT"]
+input:
+  - - meta:
+        type: map
+        description: Groovy map containing sample information, e.g. `[ id:'sample1' ]`
+    - contig_sets:
+        type: list
+        description: Names of the contig sets (e.g. hap1, hap2, hic_primary, primary)
+    - qc_files:
+        type: file
+        description: Per-set QC files named <sample>.<set>.* (seqkit, telomeres, satellite), BUSCO short summaries and Merqury .qv and .completeness.stats files
+    - genome_size:
+        type: file
+        description: genome_size_from_hist.py report (optional)
+        pattern: "*.genome_size.txt"
+    - reads_satellite:
+        type: file
+        description: satellite_kmer_fraction.py report for the reads (optional)
+        pattern: "*.satellite.txt"
+  - choice:
+      type: string
+      description: "'auto', or the name of the contig set to use"
+output:
+  table:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - "*.contig_qc.tsv":
+          type: file
+          description: One row per contig set, with the choice and its reason at the end
+          pattern: "*.contig_qc.tsv"
+  chosen_report:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - "*.chosen_contig_set.txt":
+          type: file
+          description: The chosen contig set and the reason, tab-separated
+          pattern: "*.chosen_contig_set.txt"
+  chosen:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - CHOSEN:
+          type: string
+          description: Name of the chosen contig set
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - python3 --version | sed 's/Python //':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

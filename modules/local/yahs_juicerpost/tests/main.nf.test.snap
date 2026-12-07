@@ -1,0 +1,63 @@
+{
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.curated.FINAL.fa:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.curated.FINAL.agp:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        "YAHS_JUICERPOST",
+                        "yahs",
+                        "1.2.2"
+                    ]
+                ],
+                "agp": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.curated.FINAL.agp:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.curated.FINAL.fa:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_yahs": [
+                    [
+                        "YAHS_JUICERPOST",
+                        "yahs",
+                        "1.2.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-05T20:12:06.346075",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

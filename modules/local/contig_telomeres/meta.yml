@@ -1,0 +1,53 @@
+name: "contig_telomeres"
+description: Finds telomere arrays in an assembly and counts telomere-capped sequence ends, telomere-to-telomere sequences and internal arrays
+keywords:
+  - telomere
+  - assembly
+  - qc
+tools:
+  - "contig_telomeres.py":
+      description: "Arrays of at least three tandem copies of the motif or its reverse complement, merged within 1 kb; an end is capped when an array in telomere orientation lies within 10 kb of it"
+      homepage: "https://github.com/Eco-Flow/insectgenomeassembly"
+      licence: ["MIT"]
+input:
+  - - meta:
+        type: map
+        description: Groovy map containing sample information, e.g. `[ id:'sample1', contig_set:'hap1' ]`
+    - fasta:
+        type: file
+        description: Assembly in FASTA format, optionally gzipped
+        pattern: "*.{fa,fasta,fa.gz,fasta.gz}"
+  - motif:
+      type: string
+      description: Telomere repeat unit, G-rich strand (e.g. TTAGG)
+output:
+  summary:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - "*.telomeres.txt":
+          type: file
+          description: One line of tab-separated keys and values - sequences, ends, capped ends, T2T, internal arrays
+          pattern: "*.telomeres.txt"
+  bed:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - "*.telomeres.bed":
+          type: file
+          description: Every array - sequence, start, end, kind, length, strand (+ G-rich, - C-rich)
+          pattern: "*.telomeres.bed"
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - python3 --version | sed 's/Python //':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@chriswyatt1"
+maintainers:
+  - "@chriswyatt1"

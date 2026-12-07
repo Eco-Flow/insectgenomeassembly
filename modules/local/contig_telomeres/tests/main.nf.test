@@ -1,0 +1,60 @@
+nextflow_process {
+
+    name "Test Process CONTIG_TELOMERES"
+    script "../main.nf"
+    process "CONTIG_TELOMERES"
+
+    tag "modules"
+    tag "modules_local"
+    tag "contig_telomeres"
+
+    test("V. germanica chromosomes 23 and 25 - TTGCGTCTGGG") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', contig_set:'hap1' ],
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reference/vger_2chr_iyVesGerm1.1.fa.gz', checkIfExists: true)
+                ])
+                input[1] = 'TTGCGTCTGGG'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.summary[0][1]).text.contains('ends_capped') },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+    test("V. germanica chromosomes 23 and 25 - TTGCGTCTGGG - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', contig_set:'hap1' ],
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reference/vger_2chr_iyVesGerm1.1.fa.gz', checkIfExists: true)
+                ])
+                input[1] = 'TTGCGTCTGGG'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

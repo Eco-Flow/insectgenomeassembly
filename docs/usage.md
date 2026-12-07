@@ -4,51 +4,141 @@
 
 ## Introduction
 
-<!-- TODO nf-core: Add documentation about anything specific to running your pipeline. For general topics, please point to (and add to) the main nf-core website. -->
+The pipeline assembles one genome per sample from PacBio HiFi reads, with Hi-C reads from the same individual for scaffolding. For the k-mer steps, and for haplotype phasing later on, the HiFi and Hi-C reads of a sample should come from one individual. Set `--ploidy 1` for a haploid individual, such as a male hymenopteran.
 
 ## Samplesheet input
 
-You will need to create a samplesheet with information about the samples you would like to analyse before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row as shown in the examples below.
+The samplesheet is a small table that tells the pipeline where your read files are and which genome they belong to. It is a plain-text, comma-separated (`.csv`) file, which you can write in a text editor or save from a spreadsheet program. Give its location with `--input`:
 
 ```bash
---input '[path to samplesheet file]'
+--input samplesheet.csv
 ```
 
-### Multiple runs of the same sample
+### Why there can be several files of each read type
 
-The `sample` identifiers have to be the same when you have re-sequenced the same sample more than once e.g. to increase sequencing depth. The pipeline will concatenate the raw reads before performing any downstream analysis. Below is an example for the same sample sequenced across 3 lanes:
+Sequencing data rarely arrive as one file per read type:
+
+- **PacBio HiFi reads.** Each SMRT Cell run on the sequencer produces its own file of reads, and a genome is often sequenced on more than one SMRT Cell to get enough reads. So you may receive several HiFi files for one insect.
+- **Hi-C reads.** Hi-C reads are paired: each DNA fragment is read from both ends, and the two reads are written to two files that belong together, read 1 (`_R1` or `_1` in the file name) and read 2 (`_R2` or `_2`). One Hi-C library is also often sequenced on several lanes or runs, and each lane gives its own pair of files.
+
+The samplesheet has **one row for each HiFi file** and **one row for each pair of Hi-C files**. You do not need to join the files yourself: before anything else, the pipeline joins all the HiFi files of a sample into one, and all its Hi-C pairs into one pair. The result is the same as if all the reads had come in one file of each type.
+
+### An example
+
+Suppose the sequencing provider sent these files for one wasp:
+
+```text
+hifi/
+  m64094_210226_093118.hifi_reads.fastq.gz    SMRT Cell 1
+  m64094_210303_142010.hifi_reads.fastq.gz    SMRT Cell 2
+hic/
+  vger_hic_L001_R1.fastq.gz                   lane 1, read 1
+  vger_hic_L001_R2.fastq.gz                   lane 1, read 2
+  vger_hic_L002_R1.fastq.gz                   lane 2, read 1
+  vger_hic_L002_R2.fastq.gz                   lane 2, read 2
+```
+
+The samplesheet for them is:
 
 ```csv title="samplesheet.csv"
-sample,fastq_1,fastq_2
-CONTROL_REP1,AEG588A1_S1_L002_R1_001.fastq.gz,AEG588A1_S1_L002_R2_001.fastq.gz
-CONTROL_REP1,AEG588A1_S1_L003_R1_001.fastq.gz,AEG588A1_S1_L003_R2_001.fastq.gz
-CONTROL_REP1,AEG588A1_S1_L004_R1_001.fastq.gz,AEG588A1_S1_L004_R2_001.fastq.gz
+sample,datatype,fastq_1,fastq_2
+vgermanica,pacbio_hifi,/data/vger/hifi/m64094_210226_093118.hifi_reads.fastq.gz,
+vgermanica,pacbio_hifi,/data/vger/hifi/m64094_210303_142010.hifi_reads.fastq.gz,
+vgermanica,hic,/data/vger/hic/vger_hic_L001_R1.fastq.gz,/data/vger/hic/vger_hic_L001_R2.fastq.gz
+vgermanica,hic,/data/vger/hic/vger_hic_L002_R1.fastq.gz,/data/vger/hic/vger_hic_L002_R2.fastq.gz
 ```
 
-### Full samplesheet
+- The first line is the header and is always the same.
+- There are two HiFi rows, one for each file. A HiFi file has no partner, so the `fastq_2` column is left empty: the row ends with a comma.
+- There are two Hi-C rows, one for each lane. Read 1 and read 2 of a lane go on the **same row**, read 1 in `fastq_1` and read 2 in `fastq_2`.
+- All four rows have the same `sample` name, so they are the reads of one genome.
 
-The pipeline will auto-detect whether a sample is single- or paired-end using the information provided in the samplesheet. The samplesheet can have as many columns as you desire, however, there is a strict requirement for the first 3 columns to match those defined in the table below.
+The pipeline then assembles `vgermanica` from one HiFi file (both SMRT Cells) and one Hi-C pair (both lanes).
 
-A final samplesheet file consisting of both single- and paired-end data may look something like the one below. This is for 6 samples, where `TREATMENT_REP3` has been sequenced twice.
+An [example samplesheet](../assets/samplesheet.csv) is provided with the pipeline.
 
-```csv title="samplesheet.csv"
-sample,fastq_1,fastq_2
-CONTROL_REP1,AEG588A1_S1_L002_R1_001.fastq.gz,AEG588A1_S1_L002_R2_001.fastq.gz
-CONTROL_REP2,AEG588A2_S2_L002_R1_001.fastq.gz,AEG588A2_S2_L002_R2_001.fastq.gz
-CONTROL_REP3,AEG588A3_S3_L002_R1_001.fastq.gz,AEG588A3_S3_L002_R2_001.fastq.gz
-TREATMENT_REP1,AEG588A4_S4_L003_R1_001.fastq.gz,
-TREATMENT_REP2,AEG588A5_S5_L003_R1_001.fastq.gz,
-TREATMENT_REP3,AEG588A6_S6_L003_R1_001.fastq.gz,
-TREATMENT_REP3,AEG588A6_S6_L004_R1_001.fastq.gz,
-```
+### The columns
 
-| Column    | Description                                                                                                                                                                            |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sample`  | Custom sample name. This entry will be identical for multiple sequencing libraries/runs from the same sample. Spaces in sample names are automatically converted to underscores (`_`). |
-| `fastq_1` | Full path to FastQ file for Illumina short reads 1. File has to be gzipped and have the extension ".fastq.gz" or ".fq.gz".                                                             |
-| `fastq_2` | Full path to FastQ file for Illumina short reads 2. File has to be gzipped and have the extension ".fastq.gz" or ".fq.gz".                                                             |
+| Column     | What to put in it                                                                                                                                                 |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sample`   | A name you choose for the genome, without spaces, for example the species name. It names the output files. Rows with the same name are the reads of one genome.   |
+| `datatype` | `pacbio_hifi` for a PacBio HiFi read file, or `hic` for a pair of Hi-C read files (Arima, Omni-C or similar).                                                     |
+| `fastq_1`  | The HiFi read file, or read 1 of the Hi-C pair: a full path, or a web address (`https://...`). The file must be gzipped FASTQ, ending in `.fastq.gz` or `.fq.gz`. |
+| `fastq_2`  | Hi-C only: read 2 of the pair, in the same form. Leave it empty for HiFi reads.                                                                                   |
 
-An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
+### What the pipeline checks
+
+The pipeline checks the samplesheet before it starts, and stops with a message naming the problem if:
+
+- a sample has no `pacbio_hifi` row (every genome needs HiFi reads);
+- a `hic` row has no `fastq_2`, or a `pacbio_hifi` row has one;
+- the same file is listed twice, which would count its reads twice;
+- a sample name has a space in it, or a file name does not end in `.fastq.gz` or `.fq.gz`.
+
+A sample without `hic` rows is not an error, but it is only assembled into contigs and checked: scaffolding needs Hi-C reads, so the pipeline warns about it at the start and skips the sample from scaffolding on.
+
+All the reads of one sample should come from one individual: the k-mer steps, and the separation of the two haplotypes, assume they do.
+
+### Several genomes in one run
+
+Rows with different `sample` names are assembled separately, so one samplesheet can hold several genomes. For example, adding rows with the sample name `vcrabro` would assemble a second genome from those reads, in its own output folders.
+
+### Common questions
+
+- **My HiFi reads came as a BAM file** (for example `hifi_reads.bam`). Convert it to gzipped FASTQ first, for example with `samtools fastq hifi_reads.bam | gzip > hifi_reads.fastq.gz`, and list the FASTQ file.
+- **My files end in `.fastq`, not `.fastq.gz`.** Compress them with `gzip reads.fastq`, which writes `reads.fastq.gz`.
+- **I downloaded the reads from ENA or SRA.** Each run accession (a number starting `ERR`, `SRR` or `DRR`) is one row. A Hi-C run downloads as two files ending `_1.fastq.gz` and `_2.fastq.gz`, which are read 1 and read 2 of one row.
+- **How do I know which Hi-C files make a pair?** The two files of a pair have the same name apart from `R1`/`R2` (or `_1`/`_2`), and contain the same number of reads.
+
+## Assembly settings
+
+### Ploidy and Hi-C phasing
+
+With `--ploidy 2` (the default), a sample with Hi-C reads is assembled twice by hifiasm: phased with the Hi-C reads, giving two haploid assemblies (`hap1`, `hap2`) and a Hi-C primary (`hic_primary`), and from the HiFi reads alone (`primary`, reusing the error-corrected reads of the first run). Phasing keeps the two copies of a heterozygous region apart, so neither haplotype carries both copies of, for example, a satellite array.
+
+A haploid individual, such as a male hymenopteran, or an inbred line has no haplotypes to separate: give `--ploidy 1`, and the sample is assembled from the HiFi reads alone with hifiasm `-l0`. Hi-C phasing of a sample with no heterozygosity fails in hifiasm 0.25.0, so `--ploidy 1` is needed for such samples.
+
+### Memory for small genomes
+
+hifiasm starts by allocating a bloom filter of 16 GB. For a genome under 200 Mb, give `--hifiasm_bloom_bits 0` to disable it, as hifiasm recommends; the assembly then needs far less memory.
+
+### Telomere motif
+
+`--telomere_motif` is the telomere repeat unit on the G-rich strand. The default, `TTAGG`, is the ancestral insect repeat, but many Hymenoptera have lost it: the social wasps of the prototype kits have `TTGCGTCAGGG` (_Belonogaster_, _Polistes_, _Vespa_) or `TTGCGTCTGGG` (_Vespula_). Check the motif before a run: hifiasm keeps telomere-capped contig ends only for the motif it is given, and the telomere counts of the contig QC, and the curation later on, use it too.
+
+### BUSCO lineage
+
+`--busco_lineage` (default `insecta_odb12`) is downloaded at run time. For a run without internet access, download the lineage beforehand and give its folder with `--busco_lineages_path`.
+
+### Choosing the contig set
+
+The contig QC writes one table per sample (`contigs/<sample>/<sample>.contig_qc.tsv`) and chooses the set to scaffold: the lowest duplicated BUSCO, then the total size nearest the k-mer genome size, then the highest Merqury QV. Usually that is `hap1`. To scaffold another set, give `--contig_set hap2`, `hic_primary` or `primary` (or `primary_purged`, with `--purge_dups`).
+
+With `--satellite_fasta` (one satellite monomer), the table also gives the satellite's share of each set and of the HiFi reads. A set well above the reads value keeps extra copies of the satellite.
+
+### Purging haplotype duplicates
+
+hifiasm's HiFi-only primary contigs (`primary`) can keep both copies of a region where the two haplotypes differ. With `--purge_dups`, [purge_dups](https://github.com/dfguan/purge_dups) takes the lower-depth copy out, and the result joins the comparison as a further contig set, `primary_purged`; the rule (or `--contig_set primary_purged`) can then choose it. Only contig ends are cut, never the middle of a contig, and a telomere-capped end of a contig of 100 kb or more is never removed unless the whole contig goes and the contig it duplicates has a capped end of its own.
+
+purge_dups sets its read-depth cut-offs from the contigs, assuming one diploid individual. If the HiFi reads were pooled from several individuals, give `--purge_dups_cutoffs kmer` to set them from the homozygous peak of the k-mer spectrum instead. Check the cut-offs against the depth histogram in `contigs/<sample>/purge_dups/`.
+
+purge_dups runs only with containers (`-profile docker`, `singularity`, `apptainer` or `podman`): its conda build crashes, so the nf-core purge_dups modules refuse conda, and with a conda or mamba profile the pipeline stops at the start.
+
+### Satellites in the curation
+
+Satellite arrays have no uniquely mapping Hi-C reads, so the curation must not read the missing contact across one as a break, and leaves satellite-only pieces unplaced. The satellites are found by rule from the contigs' own tandem repeats (Tandem Repeats Finder): the period with the most sequence in arrays of 2 kb or more, with its multiples, is kept if it holds at least 1% of the contigs, and the search repeats for further families. The telomere repeat is never a satellite. To set the satellites by hand, give their period ranges, e.g. `--satellite_ranges 164-174,328-348,492-522`.
+
+### Fusions on one homologue
+
+The curation asks whether telomere-capped contig ends that Hi-C links are chromosome fusions. For a Hi-C-phased sample it can also look in the other haplotype (hap2, or hap1 when hap2 is scaffolded): a telomere array inside one of its contigs whose two flanks align to two capped ends of the scaffolded contigs is a fusion assembled through on one homologue, with the other homologue unfused. `--haplotype_fusion_check` sets when it runs: `auto` (the default) when Hi-C links a pair of capped ends or a contig of either haplotype carries a telomere array of 2 kb or more inside it, `always`, or `never`. The results are in `curation/<sample>/telomere_pairs/haplotype_telomeres.*`.
+
+### Mitogenome
+
+Give the mitogenome of the species, or of a close relative, with `--mito_fasta`: hifiasm assembles it as several concatenated copies, and scaffolds with over half their length aligned to it are removed from the final assembly.
+
+### Reviewing the layout
+
+The pipeline builds the layout by rule and applies it without stopping for review. Review it afterwards in Juicebox with the map of the curated layout (`curation/<sample>/maps/`), and with the final contact map (`final/<sample>/<sample>.hic`).
 
 ## Running the pipeline
 
@@ -171,6 +261,20 @@ Specify the path to a specific config file (this is a core Nextflow command). Se
 Whilst the default requirements set within the pipeline will hopefully work for most people and with most input data, you may find that you want to customise the compute resources that the pipeline requests. Each step in the pipeline has a default set of requirements for number of CPUs, memory and time. For most of the pipeline steps, if the job exits with any of the error codes specified [here](https://github.com/nf-core/rnaseq/blob/4c27ef5610c87db00c3c5a3eed10b1d161abf575/conf/base.config#L18) it will automatically be resubmitted with higher resources request (2 x original, then 3 x original). If it still fails after the third attempt then the pipeline execution is stopped.
 
 To change the resource requests, please see the [max resources](https://nf-co.re/docs/running/configuration/nextflow-for-your-system#set-max-resources) and [customise process resources](https://nf-co.re/docs/running/configuration/nextflow-for-your-system#customize-process-resources) section of the nf-core website.
+
+The defaults suit insect genomes of up to about 1.5 Gb. hifiasm asks for 12 CPUs, 96 GB and 48 hours, as it needed for the genomes the prototype assembled; for a larger genome, or deep HiFi coverage, raise it in a custom config given with `-c`, for example:
+
+```groovy title="resources.config"
+process {
+    withName: 'HIFIASM_HIC|HIFIASM_PRIMARY' {
+        cpus   = 32
+        memory = 200.GB
+        time   = 72.h
+    }
+}
+```
+
+On a cluster with an nf-core institutional profile, such as UCL's Myriad (`-profile ucl_myriad`), the profile sets the scheduler and the largest resources a job can request.
 
 ### Custom Containers
 

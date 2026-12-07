@@ -1,0 +1,124 @@
+{
+    "V. germanica chromosomes 23 and 25 - TTGCGTCTGGG - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.hap1.telomeres.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.hap1.telomeres.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        "CONTIG_TELOMERES",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "bed": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.hap1.telomeres.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "summary": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.hap1.telomeres.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "CONTIG_TELOMERES",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-05T12:40:33.359699",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "V. germanica chromosomes 23 and 25 - TTGCGTCTGGG": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.hap1.telomeres.txt:md5,2dffc30e1d9a1ab2332edba8af363236"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.hap1.telomeres.bed:md5,f2741147a073f15afd03fb9cc432c24f"
+                    ]
+                ],
+                "2": [
+                    [
+                        "CONTIG_TELOMERES",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "bed": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.hap1.telomeres.bed:md5,f2741147a073f15afd03fb9cc432c24f"
+                    ]
+                ],
+                "summary": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.hap1.telomeres.txt:md5,2dffc30e1d9a1ab2332edba8af363236"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "CONTIG_TELOMERES",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-05T12:40:15.296533",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

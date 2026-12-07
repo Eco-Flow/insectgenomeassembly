@@ -1,0 +1,160 @@
+{
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.dups.kept.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.dups.overruled.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.telomeres.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        "PURGE_KEEP_TELOMERES",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "bed": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.dups.kept.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "overruled": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.dups.overruled.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "telomeres": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.telomeres.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "PURGE_KEEP_TELOMERES",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-05T20:32:48.059176",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "V. germanica chromosomes 23 and 25 - a capped end marked as duplicate": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "primary_purged"
+                        },
+                        "test.dups.kept.bed:md5,4d78710a4c6aca4c4e30b592809ecec9"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "primary_purged"
+                        },
+                        "test.dups.overruled.tsv:md5,0424ae246dbd6556771cda2527592e3e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "primary_purged"
+                        },
+                        "test.telomeres.bed:md5,f2741147a073f15afd03fb9cc432c24f"
+                    ]
+                ],
+                "3": [
+                    [
+                        "PURGE_KEEP_TELOMERES",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "bed": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "primary_purged"
+                        },
+                        "test.dups.kept.bed:md5,4d78710a4c6aca4c4e30b592809ecec9"
+                    ]
+                ],
+                "overruled": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "primary_purged"
+                        },
+                        "test.dups.overruled.tsv:md5,0424ae246dbd6556771cda2527592e3e"
+                    ]
+                ],
+                "telomeres": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "primary_purged"
+                        },
+                        "test.telomeres.bed:md5,f2741147a073f15afd03fb9cc432c24f"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "PURGE_KEEP_TELOMERES",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-05T20:35:03.091208",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

@@ -1,0 +1,41 @@
+nextflow_process {
+
+    name "Test Process CURATED_TRACKS"
+    script "../main.nf"
+    process "CURATED_TRACKS"
+
+    tag "modules"
+    tag "modules_local"
+    tag "curated_tracks"
+
+    // Stub only: the inputs come from earlier steps; the pipeline test runs the module on real data
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', contig_set:'hap1' ],
+                    file('curated_jbat_assembly'),
+                    file('curated_jbat_liftover'),
+                    file('curated_agp'),
+                    file('telomeres'),
+                    file('satellite'),
+                    file('groups')
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://raw.githubusercontent.com/Eco-Flow/insectgenomeassembly/master/nextflow_schema.json",
+    "$id": "https://raw.githubusercontent.com/Eco-Flow/insectgenomeassembly/main/nextflow_schema.json",
     "title": "Eco-Flow/insectgenomeassembly pipeline parameters",
     "description": "Chromosome-level genome assembly from PacBio HiFi and Hi-C reads, built for insect genomes",
     "type": "object",
@@ -19,8 +19,8 @@
                     "schema": "assets/schema_input.json",
                     "mimetype": "text/csv",
                     "pattern": "^\\S+\\.csv$",
-                    "description": "Path to comma-separated file containing information about the samples in the experiment.",
-                    "help_text": "You will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row.",
+                    "description": "Path to comma-separated file listing the reads of each sample: PacBio HiFi files and Hi-C read pairs.",
+                    "help_text": "A CSV file with a header row and four columns: `sample`, `datatype` (`pacbio_hifi` or `hic`), `fastq_1` and `fastq_2` (Hi-C only). Give one row per HiFi file or Hi-C read pair; a sample sequenced in several runs has one row per run, and the runs are merged. See the usage documentation.",
                     "fa_icon": "fas fa-file-csv"
                 },
                 "outdir": {
@@ -40,6 +40,184 @@
                     "type": "string",
                     "description": "MultiQC report title. Printed as page header, used for filename if not otherwise specified.",
                     "fa_icon": "fas fa-file-signature"
+                }
+            }
+        },
+        "read_qc_options": {
+            "title": "Read QC options",
+            "type": "object",
+            "fa_icon": "fas fa-check-double",
+            "description": "Quality control of the input reads.",
+            "properties": {
+                "skip_fastqc": {
+                    "type": "boolean",
+                    "description": "Skip FastQC of the Hi-C reads.",
+                    "fa_icon": "fas fa-fast-forward"
+                },
+                "skip_nanoplot": {
+                    "type": "boolean",
+                    "description": "Skip NanoPlot of the PacBio HiFi reads.",
+                    "fa_icon": "fas fa-fast-forward"
+                }
+            }
+        },
+        "kmer_options": {
+            "title": "k-mer options",
+            "type": "object",
+            "fa_icon": "fas fa-chart-area",
+            "description": "k-mer counting of the HiFi reads, the k-mer spectrum and the genome size estimates.",
+            "properties": {
+                "kmer_size": {
+                    "type": "integer",
+                    "default": 21,
+                    "minimum": 11,
+                    "maximum": 31,
+                    "description": "k-mer length for meryl and GenomeScope2.",
+                    "help_text": "21 suits most insect genomes; Merqury later uses the same k-mer database.",
+                    "fa_icon": "fas fa-ruler-horizontal"
+                },
+                "ploidy": {
+                    "type": "integer",
+                    "default": 2,
+                    "minimum": 1,
+                    "maximum": 2,
+                    "description": "Ploidy of the sequenced individual: 1 for a haploid or inbred individual, 2 for a diploid one.",
+                    "help_text": "Sets GenomeScope2's model and the contig assembly. A diploid sample with Hi-C reads is assembled by hifiasm phased with Hi-C (hap1, hap2 and a Hi-C primary) and from the HiFi reads alone; a haploid individual, such as a male hymenopteran, or an inbred line has nothing to phase and is assembled from the HiFi reads alone, with `-l0`.",
+                    "fa_icon": "fas fa-clone"
+                }
+            }
+        },
+        "contig_assembly_options": {
+            "title": "Contig assembly options",
+            "type": "object",
+            "fa_icon": "fas fa-puzzle-piece",
+            "description": "Contig assembly with hifiasm, and the choice of the contig set to scaffold.",
+            "properties": {
+                "telomere_motif": {
+                    "type": "string",
+                    "default": "TTAGG",
+                    "pattern": "^[ACGTacgt]+$",
+                    "description": "Telomere repeat unit, G-rich strand (the 3' overhang), e.g. TTAGG for most insects.",
+                    "help_text": "hifiasm gets its reverse complement through `--telo-m`, which keeps telomere-capped contig ends; the contig QC counts arrays of at least three tandem copies. Many Hymenoptera lack TTAGG: the social wasps in the prototype kits use TTGCGTCAGGG (*Belonogaster*, *Polistes*, *Vespa*) or TTGCGTCTGGG (*Vespula*).",
+                    "fa_icon": "fas fa-dna"
+                },
+                "hifiasm_bloom_bits": {
+                    "type": "integer",
+                    "default": 37,
+                    "minimum": 0,
+                    "maximum": 40,
+                    "description": "Bits of hifiasm's initial bloom filter (`-f`); 0 disables it. Use 0 for genomes under 200 Mb.",
+                    "help_text": "hifiasm's default bloom filter (37 bits) takes 16 GB of memory at the start. hifiasm recommends disabling it for small genomes, which then need far less memory.",
+                    "fa_icon": "fas fa-memory"
+                },
+                "contig_set": {
+                    "type": "string",
+                    "default": "auto",
+                    "enum": ["auto", "hap1", "hap2", "hic_primary", "primary", "primary_purged"],
+                    "description": "Contig set to scaffold, or 'auto' to choose by rule.",
+                    "help_text": "'auto' takes the set with the lowest duplicated BUSCO, then the total size nearest the k-mer genome size, then the highest Merqury QV. `hap1`, `hap2` and `hic_primary` come from hifiasm phased with Hi-C; `primary` from the HiFi reads alone; `primary_purged` is `primary` after purge_dups (with `--purge_dups`).",
+                    "fa_icon": "fas fa-check"
+                },
+                "purge_dups": {
+                    "type": "boolean",
+                    "description": "Also purge haplotype duplicates from the HiFi-only primary contigs with purge_dups, as a further contig set ('primary_purged') for the contig QC to compare.",
+                    "help_text": "Read depth (minimap2, pbcstat) and the contigs aligned to each other mark sequence present twice; the copy with lower depth is taken out. Only contig ends are cut, and a telomere-capped end of a contig of 100 kb or more is never removed unless the whole contig goes and its partner has a capped end of its own. The contig QC then compares the purged set with the others, and the rule (or --contig_set primary_purged) can choose it. Needs a container profile (docker, singularity, apptainer, podman): purge_dups' conda build crashes, so the pipeline stops at the start with conda or mamba.",
+                    "fa_icon": "fas fa-cut"
+                },
+                "purge_dups_cutoffs": {
+                    "type": "string",
+                    "default": "calcuts",
+                    "enum": ["calcuts", "kmer"],
+                    "description": "Read-depth cut-offs for purge_dups: its own (calcuts), or from the homozygous peak of the k-mer spectrum (kmer).",
+                    "help_text": "calcuts guesses the one-copy and two-copy depths from the contigs, assuming one diploid individual. For reads pooled from several individuals, 'kmer' sets them from the reads instead: low 5x, the boundary at 3/4 of the homozygous peak, high at 3 times it.",
+                    "fa_icon": "fas fa-sliders-h"
+                }
+            }
+        },
+        "contig_qc_options": {
+            "title": "Contig QC options",
+            "type": "object",
+            "fa_icon": "fas fa-clipboard-check",
+            "description": "QC of every contig set: BUSCO, Merqury, telomeres and satellite.",
+            "properties": {
+                "busco_lineage": {
+                    "type": "string",
+                    "default": "insecta_odb12",
+                    "description": "BUSCO lineage dataset, e.g. insecta_odb12 or hymenoptera_odb12.",
+                    "fa_icon": "fas fa-sitemap"
+                },
+                "busco_lineages_path": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "exists": true,
+                    "description": "Folder of downloaded BUSCO lineages, for runs without internet access.",
+                    "fa_icon": "fas fa-folder-open"
+                },
+                "satellite_fasta": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.(fa|fasta|fna)$",
+                    "description": "FASTA of one satellite monomer, to compare its share of each contig set with its share of the reads.",
+                    "help_text": "Exact 12-mers of the monomer, on both strands, are counted in every contig set and in every 20th HiFi read. An assembly above the reads value keeps extra copies (for example both haplotypes of satellite-only contigs); below it, arrays are collapsed.",
+                    "fa_icon": "fas fa-file"
+                },
+                "skip_busco": {
+                    "type": "boolean",
+                    "description": "Skip BUSCO.",
+                    "fa_icon": "fas fa-fast-forward"
+                },
+                "skip_merqury": {
+                    "type": "boolean",
+                    "description": "Skip Merqury.",
+                    "fa_icon": "fas fa-fast-forward"
+                }
+            }
+        },
+        "curation_options": {
+            "title": "Curation options",
+            "type": "object",
+            "fa_icon": "fas fa-cut",
+            "description": "Rule-based curation of the Hi-C scaffolds.",
+            "properties": {
+                "satellite_ranges": {
+                    "type": "string",
+                    "pattern": "^\\d+-\\d+(,\\d+-\\d+)*$",
+                    "description": "Tandem-repeat period ranges of the genome's satellite, e.g. '164-174,328-348,492-522'. By default they are chosen from the contigs' own tandem repeats.",
+                    "help_text": "Satellite arrays have no uniquely mapping Hi-C reads, so the curation must not read low contact across them as a break. By default the satellites are found by rule: the tandem-repeat period with the most sequence in arrays of 2 kb or more, with its multiples, kept if it holds at least 1% of the contigs, repeated for further families. Give ranges to set them by hand.",
+                    "fa_icon": "fas fa-ruler"
+                },
+                "haplotype_fusion_check": {
+                    "type": "string",
+                    "default": "auto",
+                    "enum": ["auto", "always", "never"],
+                    "description": "Look for chromosome fusions in the other haplotype too: 'auto' when there is something to check, 'always', or 'never'.",
+                    "help_text": "For a Hi-C-phased sample, the other haplotype (hap2, or hap1 when hap2 is scaffolded) is aligned to the scaffolded contigs. Telomere arrays inside contigs of either haplotype are listed, with where the other haplotype's flanks align: an array whose two flanks align to two capped ends is a fusion assembled through on one homologue. Each pair of telomere-capped ends that Hi-C links is also looked up in the other haplotype. 'auto' runs it when Hi-C links a pair of capped ends, or when a contig of either haplotype carries a telomere array of 2 kb or more inside it.",
+                    "fa_icon": "fas fa-link"
+                }
+            }
+        },
+        "finalising_options": {
+            "title": "Finalising options",
+            "type": "object",
+            "fa_icon": "fas fa-flag-checkered",
+            "description": "The final assembly: mitochondrial scaffolds, chromosome names and the rescue from the other haplotype.",
+            "properties": {
+                "mito_fasta": {
+                    "type": "string",
+                    "format": "file-path",
+                    "exists": true,
+                    "pattern": "^\\S+\\.(fa|fasta|fna)(\\.gz)?$",
+                    "description": "Mitogenome FASTA. Scaffolds with over half their length aligned to it are removed from the final assembly.",
+                    "help_text": "The mitogenome of the species, or of a close relative. hifiasm assembles it as several concatenated copies, which would otherwise stay in the assembly as unplaced pieces.",
+                    "fa_icon": "fas fa-file"
+                },
+                "min_chrom_length": {
+                    "type": "integer",
+                    "default": 1000000,
+                    "minimum": 1,
+                    "description": "Shortest chromosome, for scaffolds that the curated layout gives no role.",
+                    "fa_icon": "fas fa-ruler-horizontal"
                 }
             }
         },
@@ -170,7 +348,7 @@
                     "type": "string",
                     "fa_icon": "far fa-check-circle",
                     "description": "Base URL or local path to location of pipeline test dataset files",
-                    "default": "https://raw.githubusercontent.com/nf-core/test-datasets/",
+                    "default": "https://raw.githubusercontent.com/Eco-Flow/test-datasets/insectgenomeassembly/",
                     "hidden": true
                 },
                 "trace_report_suffix": {
@@ -197,6 +375,24 @@
     "allOf": [
         {
             "$ref": "#/$defs/input_output_options"
+        },
+        {
+            "$ref": "#/$defs/read_qc_options"
+        },
+        {
+            "$ref": "#/$defs/kmer_options"
+        },
+        {
+            "$ref": "#/$defs/contig_assembly_options"
+        },
+        {
+            "$ref": "#/$defs/contig_qc_options"
+        },
+        {
+            "$ref": "#/$defs/curation_options"
+        },
+        {
+            "$ref": "#/$defs/finalising_options"
         },
         {
             "$ref": "#/$defs/institutional_config_options"

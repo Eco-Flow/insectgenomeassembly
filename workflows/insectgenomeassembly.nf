@@ -3,7 +3,14 @@
     IMPORT MODULES / SUBWORKFLOWS / FUNCTIONS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
-include { FASTQC                 } from '../modules/nf-core/fastqc/main'
+include { PREPARE_READS          } from '../subworkflows/local/prepare_reads'
+include { KMER_PROFILE           } from '../subworkflows/local/kmer_profile'
+include { CONTIG_ASSEMBLY        } from '../subworkflows/local/contig_assembly'
+include { PURGE_DUPS             } from '../subworkflows/local/purge_dups'
+include { CONTIG_QC              } from '../subworkflows/local/contig_qc'
+include { HIC_SCAFFOLDING        } from '../subworkflows/local/hic_scaffolding'
+include { CURATION               } from '../subworkflows/local/curation'
+include { FINALISE               } from '../subworkflows/local/finalise'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
@@ -30,10 +37,122 @@ workflow INSECTGENOMEASSEMBLY {
     def ch_versions = channel.empty()
     def ch_multiqc_files = channel.empty()
     //
-    // MODULE: Run FastQC
+    // SUBWORKFLOW: Merge the sequencing runs of each sample and datatype, and QC the reads
     //
-    FASTQC(ch_samplesheet)
-    ch_multiqc_files = ch_multiqc_files.mix(FASTQC.out.zip.map{ _meta, file -> file })
+    PREPARE_READS(
+        ch_samplesheet,
+        params.skip_fastqc,
+        params.skip_nanoplot,
+    )
+    ch_multiqc_files = ch_multiqc_files.mix(PREPARE_READS.out.multiqc_files)
+
+    //
+    // SUBWORKFLOW: k-mer database, spectrum and genome size from the HiFi reads
+    //
+    KMER_PROFILE(
+        PREPARE_READS.out.hifi,
+        params.kmer_size,
+    )
+
+    //
+    // SUBWORKFLOW: Contig assembly with hifiasm, phased with the Hi-C reads
+    //
+    CONTIG_ASSEMBLY(
+        PREPARE_READS.out.hifi,
+        PREPARE_READS.out.hic,
+        params.ploidy,
+    )
+
+    //
+    // SUBWORKFLOW: optionally, haplotype duplicates out of the HiFi-only primary contigs with purge_dups: a further
+    // contig set, 'primary_purged', for the QC to compare
+    //
+    def ch_contig_sets = CONTIG_ASSEMBLY.out.contigs
+    if (params.purge_dups) {
+        PURGE_DUPS(
+            CONTIG_ASSEMBLY.out.contigs,
+            PREPARE_READS.out.hifi,
+            KMER_PROFILE.out.genome_size,
+            params.telomere_motif,
+            params.purge_dups_cutoffs,
+        )
+        ch_contig_sets = ch_contig_sets.mix(PURGE_DUPS.out.contigs)
+    }
+
+    //
+    // SUBWORKFLOW: QC of every contig set, and the choice of the set to scaffold
+    //
+    CONTIG_QC(
+        ch_contig_sets,
+        PREPARE_READS.out.hifi,
+        KMER_PROFILE.out.meryl_db,
+        KMER_PROFILE.out.genome_size,
+        params.telomere_motif,
+        params.satellite_fasta,
+        params.busco_lineage,
+        params.busco_lineages_path,
+        params.skip_busco,
+        params.skip_merqury,
+        params.contig_set,
+    )
+    ch_multiqc_files = ch_multiqc_files.mix(CONTIG_QC.out.multiqc_files)
+
+    //
+    // SUBWORKFLOW: Hi-C mapping and scaffolding of the chosen contig set, with contact maps
+    //
+    HIC_SCAFFOLDING(
+        CONTIG_QC.out.chosen_contigs,
+        PREPARE_READS.out.hic,
+    )
+    ch_multiqc_files = ch_multiqc_files.mix(HIC_SCAFFOLDING.out.multiqc_files)
+
+    //
+    // SUBWORKFLOW: Rule-based curation of the scaffolds, with a contact map of the layout for review
+    //
+    CURATION(
+        HIC_SCAFFOLDING.out.contigs,
+        HIC_SCAFFOLDING.out.contigs_fai,
+        HIC_SCAFFOLDING.out.contigs_sizes,
+        HIC_SCAFFOLDING.out.pairs,
+        HIC_SCAFFOLDING.out.scaffolds_agp,
+        HIC_SCAFFOLDING.out.contig_ec_agp,
+        HIC_SCAFFOLDING.out.yahs_bin,
+        HIC_SCAFFOLDING.out.jbat_assembly,
+        HIC_SCAFFOLDING.out.jbat_liftover,
+        CONTIG_ASSEMBLY.out.contigs,
+        CONTIG_QC.out.telomeres_bed,
+        params.telomere_motif,
+        params.satellite_ranges,
+        params.haplotype_fusion_check,
+    )
+
+    //
+    // SUBWORKFLOW: The final assembly: layout applied, mitochondrial scaffolds out, chromosomes named, sequence rescued
+    // from the other haplotype, final contact map and QC
+    //
+    FINALISE(
+        CURATION.out.curated_assembly,
+        CURATION.out.curated_layout,
+        HIC_SCAFFOLDING.out.jbat_liftover,
+        HIC_SCAFFOLDING.out.contigs,
+        HIC_SCAFFOLDING.out.contigs_fai,
+        HIC_SCAFFOLDING.out.yahs_bin,
+        CONTIG_ASSEMBLY.out.contigs,
+        KMER_PROFILE.out.meryl_db,
+        KMER_PROFILE.out.histogram,
+        CURATION.out.telomeres_bed,
+        CURATION.out.satellite_bed,
+        params.mito_fasta,
+        params.satellite_fasta,
+        params.min_chrom_length,
+        params.kmer_size,
+        params.telomere_motif,
+        params.busco_lineage,
+        params.busco_lineages_path,
+        params.skip_busco,
+        params.skip_merqury,
+    )
+    ch_multiqc_files = ch_multiqc_files.mix(FINALISE.out.multiqc_files)
 
     //
     // Collate and save software versions
@@ -90,7 +209,8 @@ workflow INSECTGENOMEASSEMBLY {
             ]
         }
     )
-    emit:multiqc_report = MULTIQC.out.report.map { _meta, report -> [report] }.toList() // channel: /path/to/multiqc_report.html
+    emit:
+    multiqc_report = MULTIQC.out.report.map { _meta, report -> [report] }.toList() // channel: /path/to/multiqc_report.html
     versions       = ch_versions                 // channel: [ path(versions.yml) ]
 }
 

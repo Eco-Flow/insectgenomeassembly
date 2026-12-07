@@ -1,0 +1,39 @@
+nextflow_process {
+
+    name "Test Process EXTRACT_REGIONS"
+    script "../main.nf"
+    process "EXTRACT_REGIONS"
+
+    tag "modules"
+    tag "modules_local"
+    tag "extract_regions"
+
+    // Stub only: the inputs come from earlier steps; the pipeline test runs the module on real data
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', contig_set:'hap1' ],
+                    file('fasta'),
+                    file('fai'),
+                    file('placed'),
+                    file('unplaced')
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

@@ -1,0 +1,124 @@
+{
+    "V. germanica mitogenome and chromosomes": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "primary_purged"
+                        },
+                        "test.primary_purged.fasta.gz:md5,33bd4f50504a493ff3f63fe0961f8c79"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "primary_purged"
+                        },
+                        "test.primary_purged.hap.fasta.gz:md5,8edc6298d12184e77054b0215fd7dd2b"
+                    ]
+                ],
+                "2": [
+                    [
+                        "PURGED_CONTIGS",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "primary_purged"
+                        },
+                        "test.primary_purged.fasta.gz:md5,33bd4f50504a493ff3f63fe0961f8c79"
+                    ]
+                ],
+                "haplotigs": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "primary_purged"
+                        },
+                        "test.primary_purged.hap.fasta.gz:md5,8edc6298d12184e77054b0215fd7dd2b"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "PURGED_CONTIGS",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T18:51:47.804081",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.hap1.fasta.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.hap1.hap.fasta.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "2": [
+                    [
+                        "PURGED_CONTIGS",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.hap1.fasta.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "haplotigs": [
+                    [
+                        {
+                            "id": "test",
+                            "contig_set": "hap1"
+                        },
+                        "test.hap1.hap.fasta.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "PURGED_CONTIGS",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-07T18:52:06.192404",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

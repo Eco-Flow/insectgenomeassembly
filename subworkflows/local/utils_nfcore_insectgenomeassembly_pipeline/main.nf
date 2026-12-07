@@ -83,27 +83,28 @@ workflow PIPELINE_INITIALISATION {
     )
 
     //
-    // Create channel from input file provided through params.input
+    // purge_dups needs a container: the nf-core purgedups modules refuse conda (purge_dups' conda build crashes)
     //
+    if (params.purge_dups && workflow.profile.tokenize(',').intersect(['conda', 'mamba'])) {
+        error("--purge_dups needs containers (docker, singularity, apptainer, podman): purge_dups' conda build crashes, so the nf-core purge_dups modules refuse conda. Run with a container profile, or without --purge_dups.")
+    }
+
+    //
+    // Create channel from input file provided through params.input.
+    // One row per read file (HiFi) or read pair (Hi-C); the runs of a sample and datatype
+    // are grouped into one channel entry: [ meta, [ fastq, ... ] ]
+    //
+    def samplesheet_rows = samplesheetToList(input, "${projectDir}/assets/schema_input.json")
+    validateInputSamplesheet(samplesheet_rows)
 
     channel
-        .fromList(samplesheetToList(input, "${projectDir}/assets/schema_input.json"))
-        .map {
-            meta, fastq_1, fastq_2 ->
-                if (!fastq_2) {
-                    return [ meta.id, meta + [ single_end:true ], [ fastq_1 ] ]
-                } else {
-                    return [ meta.id, meta + [ single_end:false ], [ fastq_1, fastq_2 ] ]
-                }
+        .fromList(samplesheet_rows)
+        .map { meta, fastq_1, fastq_2 ->
+            def reads = fastq_2 ? [ fastq_1, fastq_2 ] : [ fastq_1 ]
+            [ [ meta.id, meta.datatype ], meta + [ single_end: meta.datatype == 'pacbio_hifi' ], reads ]
         }
         .groupTuple()
-        .map { samplesheet ->
-            validateInputSamplesheet(samplesheet)
-        }
-        .map {
-            meta, fastqs ->
-                return [ meta, fastqs.flatten() ]
-        }
+        .map { _key, metas, fastqs -> [ metas[0], fastqs.flatten() ] }
         .set { ch_samplesheet }
 
     emit:
@@ -163,30 +164,61 @@ workflow PIPELINE_COMPLETION {
 */
 
 //
-// Validate channels from input samplesheet
+// Validate the rows of the input samplesheet as a whole (each row is [ meta, fastq_1, fastq_2 ]).
+// Per-row checks (datatype, file names, Hi-C pairs) are made by assets/schema_input.json.
 //
-def validateInputSamplesheet(input) {
-    def (metas, fastqs) = input[1..2]
-
-    // Check that multiple runs of the same sample are of the same datatype i.e. single-end / paired-end
-    def endedness_ok = metas.collect{ meta -> meta.single_end }.unique().size == 1
-    if (!endedness_ok) {
-        error("Please check input samplesheet -> Multiple runs of a sample must be of the same datatype i.e. single-end or paired-end: ${metas[0].id}")
+def validateInputSamplesheet(rows) {
+    // Every sample needs PacBio HiFi reads to assemble from
+    def samples_without_hifi = rows
+        .groupBy { row -> row[0].id }
+        .findAll { _id, sample_rows -> !sample_rows.any { row -> row[0].datatype == 'pacbio_hifi' } }
+        .keySet()
+    if (samples_without_hifi) {
+        error("Please check input samplesheet -> Each sample needs at least one 'pacbio_hifi' row. No HiFi reads for: ${samples_without_hifi.join(', ')}")
     }
 
-    return [ metas[0], fastqs ]
+    // Without Hi-C reads a sample is assembled into contigs and checked, but not scaffolded
+    def samples_without_hic = rows
+        .groupBy { row -> row[0].id }
+        .findAll { _id, sample_rows -> !sample_rows.any { row -> row[0].datatype == 'hic' } }
+        .keySet()
+    if (samples_without_hic) {
+        log.warn("No Hi-C reads for: ${samples_without_hic.join(', ')}. These samples are assembled into contigs and checked, but not scaffolded.")
+    }
+
+    // A read file listed twice would be counted twice
+    def duplicate_files = rows
+        .collectMany { row -> [ row[1], row[2] ].findAll { fastq -> fastq } }
+        .countBy { fastq -> fastq.toString() }
+        .findAll { _fastq, count -> count > 1 }
+        .keySet()
+    if (duplicate_files) {
+        error("Please check input samplesheet -> These files are listed more than once: ${duplicate_files.join(', ')}")
+    }
 }
 //
 // Generate methods description for MultiQC
 //
 def toolCitationText() {
-    // TODO nf-core: Optionally add in-text citation tools to this list.
-    // Can use ternary operators to dynamically construct based conditions, e.g. params["run_xyz"] ? "Tool (Foo et al. 2023)" : "",
-    // Uncomment function in methodsDescriptionText to render in MultiQC report
     def citation_text = [
             "Tools used in the workflow included:",
-            "FastQC (Andrews 2010),",
-            "MultiQC (Ewels et al. 2016)",
+            params.skip_nanoplot ? "" : "NanoPlot (De Coster and Rademakers 2023),",
+            params.skip_fastqc ? "" : "FastQC (Andrews 2010),",
+            "meryl (Rhie et al. 2020),",
+            "GenomeScope2 (Ranallo-Benavidez et al. 2020),",
+            "hifiasm (Cheng et al. 2021, 2022),",
+            "purge_dups (Guan et al. 2020),",
+            "SeqKit (Shen et al. 2024),",
+            params.skip_busco ? "" : "BUSCO (Manni et al. 2021),",
+            params.skip_merqury ? "" : "Merqury (Rhie et al. 2020),",
+            "bwa-mem2 (Vasimuddin et al. 2019),",
+            "pairtools (Open2C et al. 2024),",
+            "SAMtools (Danecek et al. 2021),",
+            "YaHS (Zhou et al. 2023),",
+            "Juicer Tools (Durand et al. 2016),",
+            "Tandem Repeats Finder (Benson 1999),",
+            "minimap2 (Li 2018)",
+            "and MultiQC (Ewels et al. 2016)",
             "."
         ].join(' ').trim()
 
@@ -194,11 +226,23 @@ def toolCitationText() {
 }
 
 def toolBibliographyText() {
-    // TODO nf-core: Optionally add bibliographic entries to this list.
-    // Can use ternary operators to dynamically construct based conditions, e.g. params["run_xyz"] ? "<li>Author (2023) Pub name, Journal, DOI</li>" : "",
-    // Uncomment function in methodsDescriptionText to render in MultiQC report
     def reference_text = [
-            "<li>Andrews S, (2010) FastQC, URL: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).</li>",
+            params.skip_nanoplot ? "" : "<li>De Coster, W., & Rademakers, R. (2023). NanoPack2: population-scale evaluation of long-read sequencing data. Bioinformatics, 39(5), btad311. doi: 10.1093/bioinformatics/btad311</li>",
+            params.skip_fastqc ? "" : "<li>Andrews S, (2010) FastQC, URL: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/).</li>",
+            "<li>Rhie, A., Walenz, B. P., Koren, S., & Phillippy, A. M. (2020). Merqury: reference-free quality, completeness, and phasing assessment for genome assemblies. Genome Biology, 21(1), 245. doi: 10.1186/s13059-020-02134-9</li>",
+            "<li>Ranallo-Benavidez, T. R., Jaron, K. S., & Schatz, M. C. (2020). GenomeScope 2.0 and Smudgeplot for reference-free profiling of polyploid genomes. Nature Communications, 11(1), 1432. doi: 10.1038/s41467-020-14998-3</li>",
+            "<li>Cheng, H., Concepcion, G. T., Feng, X., Zhang, H., & Li, H. (2021). Haplotype-resolved de novo assembly using phased assembly graphs with hifiasm. Nature Methods, 18(2), 170-175. doi: 10.1038/s41592-020-01056-5</li>",
+            "<li>Cheng, H., Jarvis, E. D., Fedrigo, O., Koepfli, K. P., Urban, L., Gemmell, N. J., & Li, H. (2022). Haplotype-resolved assembly of diploid genomes without parental data. Nature Biotechnology, 40(9), 1332-1335. doi: 10.1038/s41587-022-01261-x</li>",
+            "<li>Guan, D., McCarthy, S. A., Wood, J., Howe, K., Wang, Y., & Durbin, R. (2020). Identifying and removing haplotypic duplication in primary genome assemblies. Bioinformatics, 36(9), 2896-2898. doi: 10.1093/bioinformatics/btaa025</li>",
+            "<li>Shen, W., Sipos, B., & Zhao, L. (2024). SeqKit2: A Swiss army knife for sequence and alignment processing. iMeta, 3(3), e191. doi: 10.1002/imt2.191</li>",
+            params.skip_busco ? "" : "<li>Manni, M., Berkeley, M. R., Seppey, M., Simão, F. A., & Zdobnov, E. M. (2021). BUSCO update: novel and streamlined workflows along with broader and deeper phylogenetic coverage for scoring of eukaryotic, prokaryotic, and viral genomes. Molecular Biology and Evolution, 38(10), 4647-4654. doi: 10.1093/molbev/msab199</li>",
+            "<li>Vasimuddin, M., Misra, S., Li, H., & Aluru, S. (2019). Efficient architecture-aware acceleration of BWA-MEM for multicore systems. 2019 IEEE International Parallel and Distributed Processing Symposium (IPDPS), 314-324. doi: 10.1109/IPDPS.2019.00041</li>",
+            "<li>Open2C, Abdennur, N., Fudenberg, G., Flyamer, I. M., Galitsyna, A. A., Goloborodko, A., Imakaev, M., & Venev, S. V. (2024). Pairtools: from sequencing data to chromosome contacts. PLoS Computational Biology, 20(5), e1012164. doi: 10.1371/journal.pcbi.1012164</li>",
+            "<li>Danecek, P., Bonfield, J. K., Liddle, J., Marshall, J., Ohan, V., Pollard, M. O., Whitwham, A., Keane, T., McCarthy, S. A., Davies, R. M., & Li, H. (2021). Twelve years of SAMtools and BCFtools. GigaScience, 10(2), giab008. doi: 10.1093/gigascience/giab008</li>",
+            "<li>Zhou, C., McCarthy, S. A., & Durbin, R. (2023). YaHS: yet another Hi-C scaffolding tool. Bioinformatics, 39(1), btac808. doi: 10.1093/bioinformatics/btac808</li>",
+            "<li>Durand, N. C., Shamim, M. S., Machol, I., Rao, S. S., Huntley, M. H., Lander, E. S., & Aiden, E. L. (2016). Juicer provides a one-click system for analyzing loop-resolution Hi-C experiments. Cell Systems, 3(1), 95-98. doi: 10.1016/j.cels.2016.07.002</li>",
+            "<li>Benson, G. (1999). Tandem repeats finder: a program to analyze DNA sequences. Nucleic Acids Research, 27(2), 573-580. doi: 10.1093/nar/27.2.573</li>",
+            "<li>Li, H. (2018). Minimap2: pairwise alignment for nucleotide sequences. Bioinformatics, 34(18), 3094-3100. doi: 10.1093/bioinformatics/bty191</li>",
             "<li>Ewels, P., Magnusson, M., Lundin, S., & Käller, M. (2016). MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics , 32(19), 3047–3048. doi: /10.1093/bioinformatics/btw354</li>"
         ].join(' ').trim()
 
@@ -226,12 +270,8 @@ def methodsDescriptionText(mqc_methods_yaml) {
     meta["nodoi_text"] = meta.manifest_map.doi ? "" : "<li>If available, make sure to update the text to include the Zenodo DOI of version of the pipeline used. </li>"
 
     // Tool references
-    meta["tool_citations"] = ""
-    meta["tool_bibliography"] = ""
-
-    // TODO nf-core: Only uncomment below if logic in toolCitationText/toolBibliographyText has been filled!
-    // meta["tool_citations"] = toolCitationText().replaceAll(", \\.", ".").replaceAll("\\. \\.", ".").replaceAll(", \\.", ".")
-    // meta["tool_bibliography"] = toolBibliographyText()
+    meta["tool_citations"] = toolCitationText().replaceAll(", \\.", ".").replaceAll("\\. \\.", ".").replaceAll(", \\.", ".")
+    meta["tool_bibliography"] = toolBibliographyText()
 
 
     def methods_text = mqc_methods_yaml.text
