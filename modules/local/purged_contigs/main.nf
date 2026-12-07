@@ -13,17 +13,23 @@ process PURGED_CONTIGS {
     output:
     tuple val(meta), path("${prefix}.fasta.gz")    , emit: fasta
     tuple val(meta), path("${prefix}.hap.fasta.gz"), emit: haplotigs
-    tuple val("${task.process}"), val('gzip'), eval("gzip --version | sed '1!d; s/.* //'"), emit: versions_gzip, topic: versions
+    tuple val("${task.process}"), val('python'), eval("python3 --version | sed 's/Python //'"), emit: versions_python, topic: versions
 
     when:
     task.ext.when == null || task.ext.when
 
     script:
-    // The purged contigs as a contig set like the others (<sample>.<set>.fasta.gz), and the haplotigs taken out
+    // The purged contigs as a contig set like the others (<sample>.<set>.fasta.gz), and the haplotigs taken out.
+    // Python's gzip, with no name or time in the header, gives the same file and the same version report in every
+    // container and conda environment.
     prefix = task.ext.prefix ?: "${meta.id}"
     """
-    gzip -n -c ${purged} > ${prefix}.fasta.gz
-    gzip -n -c ${haplotigs} > ${prefix}.hap.fasta.gz
+    python3 - <<'PYEOF'
+    import gzip, shutil
+    for src, dst in (("${purged}", "${prefix}.fasta.gz"), ("${haplotigs}", "${prefix}.hap.fasta.gz")):
+        with open(src, "rb") as fin, open(dst, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as fout:
+            shutil.copyfileobj(fin, fout)
+    PYEOF
     """
 
     stub:

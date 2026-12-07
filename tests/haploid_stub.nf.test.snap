@@ -99,12 +99,6 @@
                 "MINIMAP2_ALIGN_MITO": {
                     "minimap2": "2.30-r1287"
                 },
-                "MINIMAP2_ALIGN_PURGE_READS": {
-                    "minimap2": "2.30-r1287"
-                },
-                "MINIMAP2_ALIGN_PURGE_SELF": {
-                    "minimap2": "2.30-r1287"
-                },
                 "MINIMAP2_ALIGN_UNPLACED": {
                     "minimap2": "2.30-r1287"
                 },
@@ -125,27 +119,6 @@
                 },
                 "PAIR_HEATMAPS": {
                     "python": "3.12.13"
-                },
-                "PURGEDUPS_CALCUTS": {
-                    "purge_dups": "1.2.6"
-                },
-                "PURGEDUPS_GETSEQS": {
-                    "purge_dups": "1.2.6"
-                },
-                "PURGEDUPS_PBCSTAT": {
-                    "purge_dups": "1.2.6"
-                },
-                "PURGEDUPS_PURGEDUPS": {
-                    "purge_dups": "1.2.6"
-                },
-                "PURGEDUPS_SPLITFA": {
-                    "purge_dups": "1.2.6"
-                },
-                "PURGED_CONTIGS": {
-                    "gzip": 1.12
-                },
-                "PURGE_KEEP_TELOMERES": {
-                    "python": "3.12.2"
                 },
                 "SAMTOOLS_FAIDX_CONTIGS": {
                     "samtools": 1.25
@@ -213,19 +186,9 @@
                 "contigs/vger_2chr",
                 "contigs/vger_2chr/hifiasm",
                 "contigs/vger_2chr/hifiasm/vger_2chr.primary.log",
-                "contigs/vger_2chr/purge_dups",
-                "contigs/vger_2chr/purge_dups/vger_2chr.PB.stat",
-                "contigs/vger_2chr/purge_dups/vger_2chr.calcuts.log",
-                "contigs/vger_2chr/purge_dups/vger_2chr.cutoffs",
-                "contigs/vger_2chr/purge_dups/vger_2chr.dups.bed.gz",
-                "contigs/vger_2chr/purge_dups/vger_2chr.dups.kept.bed",
-                "contigs/vger_2chr/purge_dups/vger_2chr.dups.overruled.tsv",
-                "contigs/vger_2chr/purge_dups/vger_2chr.primary_purged.hap.fasta.gz",
-                "contigs/vger_2chr/purge_dups/vger_2chr.purge_dups.log",
                 "contigs/vger_2chr/qc",
                 "contigs/vger_2chr/qc/busco",
                 "contigs/vger_2chr/qc/busco/vger_2chr.primary-busco.batch_summary.txt",
-                "contigs/vger_2chr/qc/busco/vger_2chr.primary_purged-busco.batch_summary.txt",
                 "contigs/vger_2chr/qc/merqury",
                 "contigs/vger_2chr/qc/merqury/primary",
                 "contigs/vger_2chr/qc/merqury/primary/vger_2chr.merqury_primary.completeness.stats",
@@ -243,34 +206,14 @@
                 "contigs/vger_2chr/qc/merqury/primary/vger_2chr.merqury_primary.vger_2chr.merqury_primary.qv",
                 "contigs/vger_2chr/qc/merqury/primary/vger_2chr.merqury_primary_only.bed",
                 "contigs/vger_2chr/qc/merqury/primary/vger_2chr.merqury_primary_only.wig",
-                "contigs/vger_2chr/qc/merqury/primary_purged",
-                "contigs/vger_2chr/qc/merqury/primary_purged/vger_2chr.merqury_primary_purged.completeness.stats",
-                "contigs/vger_2chr/qc/merqury/primary_purged/vger_2chr.merqury_primary_purged.dist_only.hist",
-                "contigs/vger_2chr/qc/merqury/primary_purged/vger_2chr.merqury_primary_purged.hist.ploidy",
-                "contigs/vger_2chr/qc/merqury/primary_purged/vger_2chr.merqury_primary_purged.qv",
-                "contigs/vger_2chr/qc/merqury/primary_purged/vger_2chr.merqury_primary_purged.spectra-asm.fl.png",
-                "contigs/vger_2chr/qc/merqury/primary_purged/vger_2chr.merqury_primary_purged.spectra-asm.hist",
-                "contigs/vger_2chr/qc/merqury/primary_purged/vger_2chr.merqury_primary_purged.spectra-asm.ln.png",
-                "contigs/vger_2chr/qc/merqury/primary_purged/vger_2chr.merqury_primary_purged.spectra-asm.st.png",
-                "contigs/vger_2chr/qc/merqury/primary_purged/vger_2chr.merqury_primary_purged.spectra-cn.fl.png",
-                "contigs/vger_2chr/qc/merqury/primary_purged/vger_2chr.merqury_primary_purged.spectra-cn.hist",
-                "contigs/vger_2chr/qc/merqury/primary_purged/vger_2chr.merqury_primary_purged.spectra-cn.ln.png",
-                "contigs/vger_2chr/qc/merqury/primary_purged/vger_2chr.merqury_primary_purged.spectra-cn.st.png",
-                "contigs/vger_2chr/qc/merqury/primary_purged/vger_2chr.merqury_primary_purged.vger_2chr.merqury_primary_purged.qv",
-                "contigs/vger_2chr/qc/merqury/primary_purged/vger_2chr.merqury_primary_purged_only.bed",
-                "contigs/vger_2chr/qc/merqury/primary_purged/vger_2chr.merqury_primary_purged_only.wig",
                 "contigs/vger_2chr/qc/seqkit",
                 "contigs/vger_2chr/qc/seqkit/vger_2chr.primary.seqkit.tsv",
-                "contigs/vger_2chr/qc/seqkit/vger_2chr.primary_purged.seqkit.tsv",
                 "contigs/vger_2chr/qc/telomeres",
                 "contigs/vger_2chr/qc/telomeres/vger_2chr.primary.telomeres.bed",
                 "contigs/vger_2chr/qc/telomeres/vger_2chr.primary.telomeres.txt",
-                "contigs/vger_2chr/qc/telomeres/vger_2chr.primary_purged.telomeres.bed",
-                "contigs/vger_2chr/qc/telomeres/vger_2chr.primary_purged.telomeres.txt",
                 "contigs/vger_2chr/vger_2chr.chosen_contig_set.txt",
                 "contigs/vger_2chr/vger_2chr.contig_qc.tsv",
                 "contigs/vger_2chr/vger_2chr.primary.fasta.gz",
-                "contigs/vger_2chr/vger_2chr.primary_purged.fasta.gz",
                 "curation",
                 "curation/vger_2chr",
                 "curation/vger_2chr/hic_evidence",
@@ -399,7 +342,7 @@
                 "scaffolds/vger_2chr/yahs_contig_ec/vger_2chr.yahs_contig_ec_scaffolds_final.agp"
             ]
         ],
-        "timestamp": "2026-12-05T21:10:33.630637",
+        "timestamp": "2026-12-07T18:56:04.360856",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

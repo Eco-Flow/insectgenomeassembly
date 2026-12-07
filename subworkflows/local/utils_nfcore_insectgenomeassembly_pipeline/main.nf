@@ -83,6 +83,13 @@ workflow PIPELINE_INITIALISATION {
     )
 
     //
+    // purge_dups needs a container: the nf-core purgedups modules refuse conda (purge_dups' conda build crashes)
+    //
+    if (params.purge_dups && workflow.profile.tokenize(',').intersect(['conda', 'mamba'])) {
+        error("--purge_dups needs containers (docker, singularity, apptainer, podman): purge_dups' conda build crashes, so the nf-core purge_dups modules refuse conda. Run with a container profile, or without --purge_dups.")
+    }
+
+    //
     // Create channel from input file provided through params.input.
     // One row per read file (HiFi) or read pair (Hi-C); the runs of a sample and datatype
     // are grouped into one channel entry: [ meta, [ fastq, ... ] ]

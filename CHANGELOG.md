@@ -27,6 +27,8 @@ Initial release of Eco-Flow/insectgenomeassembly, created with the [nf-core](htt
 
 ### `Fixed`
 
+- [#18](https://github.com/Eco-Flow/insectgenomeassembly/pull/18) - With a conda or mamba profile, `--purge_dups` stops the pipeline at the start with a clear message (the nf-core purge_dups modules refuse conda, as purge_dups' conda build crashes), and the test profile no longer turns purge_dups on, so the tests pass with conda too. `PURGED_CONTIGS` compresses with Python, so its output and version report are the same in every environment.
+
 - [#13](https://github.com/Eco-Flow/insectgenomeassembly/pull/13) - The temporary files of `pairtools sort` and Juicer Tools `pre` go to the task's work directory, not `/tmp`. On the full test (_V. germanica_, DToL reads) `pairtools sort` filled a cluster node's `/tmp`.
 
 ### `Dependencies`

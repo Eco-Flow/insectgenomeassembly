@@ -8,6 +8,31 @@ nextflow_process {
     tag "modules_local"
     tag "purged_contigs"
 
+    // Any two FASTA files stand in for get_seqs' purged contigs and haplotigs: the module only compresses them
+    test("V. germanica mitogenome and chromosomes") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test', contig_set:'primary_purged' ],
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reference/vger_mt_HG996553.1.fa', checkIfExists: true),
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reference/vger_2chr_iyVesGerm1.1.fa.gz', checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.fasta[0][1]).linesGzip[0] == '>vger_mt HG996553.1' },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
     // Stub only: the inputs come from earlier steps; the pipeline test runs the module on real data
     test("stub") {
 
