@@ -27,6 +27,8 @@ Initial release of Eco-Flow/insectgenomeassembly, created with the [nf-core](htt
 
 ### `Fixed`
 
+- [#13](https://github.com/Eco-Flow/insectgenomeassembly/pull/13) - The temporary files of `pairtools sort` and Juicer Tools `pre` go to the task's work directory, not `/tmp`. On the full test (_V. germanica_, DToL reads) `pairtools sort` filled a cluster node's `/tmp`.
+
 ### `Dependencies`
 
 | Dependency     | Old version | New version |
