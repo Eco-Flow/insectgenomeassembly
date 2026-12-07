@@ -14,7 +14,7 @@
 
 ## Introduction
 
-**Eco-Flow/insectgenomeassembly** is a bioinformatics pipeline that assembles chromosome-level genomes from PacBio HiFi and Hi-C reads, built for insect genomes. Contigs are scaffolded with Hi-C and the scaffolds are curated by explicit rules rather than by eye: a telomere-capped contig end is a chromosome end, every join needs Hi-C support, and every cut, join and refused join is logged with its evidence. The rules come from reassembling four social wasp genomes and the plant _Brassica juncea_; the original scripts are on the [`prototype`](https://github.com/Eco-Flow/insectgenomeassembly/tree/prototype) branch.
+**Eco-Flow/insectgenomeassembly** is a bioinformatics pipeline that assembles chromosome-level genomes from PacBio HiFi and Hi-C reads, built for insect genomes. Contigs are scaffolded with Hi-C and the scaffolds are curated by explicit rules rather than by eye: a telomere-capped contig end is a chromosome end, every join needs Hi-C support, and every cut, join and refused join is logged with its evidence. The original scripts are on the [`prototype`](https://github.com/Eco-Flow/insectgenomeassembly/tree/prototype) branch.
 
 ![Eco-Flow/insectgenomeassembly metro map](docs/images/metro_map.png)
 
