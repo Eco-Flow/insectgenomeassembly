@@ -121,7 +121,7 @@
                 "purge_dups": {
                     "type": "boolean",
                     "description": "Also purge haplotype duplicates from the HiFi-only primary contigs with purge_dups, as a further contig set ('primary_purged') for the contig QC to compare.",
-                    "help_text": "Read depth (minimap2, pbcstat) and the contigs aligned to each other mark sequence present twice; the copy with lower depth is taken out. Only contig ends are cut, and a telomere-capped end of a contig of 100 kb or more is never removed unless the whole contig goes and its partner has a capped end of its own. The contig QC then compares the purged set with the others, and the rule (or --contig_set primary_purged) can choose it.",
+                    "help_text": "Read depth (minimap2, pbcstat) and the contigs aligned to each other mark sequence present twice; the copy with lower depth is taken out. Only contig ends are cut, and a telomere-capped end of a contig of 100 kb or more is never removed unless the whole contig goes and its partner has a capped end of its own. The contig QC then compares the purged set with the others, and the rule (or --contig_set primary_purged) can choose it. Needs a container profile (docker, singularity, apptainer, podman): purge_dups' conda build crashes, so the pipeline stops at the start with conda or mamba.",
                     "fa_icon": "fas fa-cut"
                 },
                 "purge_dups_cutoffs": {

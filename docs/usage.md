@@ -122,6 +122,8 @@ hifiasm's HiFi-only primary contigs (`primary`) can keep both copies of a region
 
 purge_dups sets its read-depth cut-offs from the contigs, assuming one diploid individual. If the HiFi reads were pooled from several individuals, give `--purge_dups_cutoffs kmer` to set them from the homozygous peak of the k-mer spectrum instead. Check the cut-offs against the depth histogram in `contigs/<sample>/purge_dups/`.
 
+purge_dups runs only with containers (`-profile docker`, `singularity`, `apptainer` or `podman`): its conda build crashes, so the nf-core purge_dups modules refuse conda, and with a conda or mamba profile the pipeline stops at the start.
+
 ### Satellites in the curation
 
 Satellite arrays have no uniquely mapping Hi-C reads, so the curation must not read the missing contact across one as a break, and leaves satellite-only pieces unplaced. The satellites are found by rule from the contigs' own tandem repeats (Tandem Repeats Finder): the period with the most sequence in arrays of 2 kb or more, with its multiples, is kept if it holds at least 1% of the contigs, and the search repeats for further families. The telomere repeat is never a satellite. To set the satellites by hand, give their period ranges, e.g. `--satellite_ranges 164-174,328-348,492-522`.
