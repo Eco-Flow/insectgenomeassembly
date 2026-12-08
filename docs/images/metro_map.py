@@ -90,6 +90,8 @@ UP1, UP2, UP3 = Y_ASM - STEP - 30, Y_ASM - 2 * STEP - 30, Y_ASM - 3 * STEP - 50 
 # HiFi reads: joined, then to hifiasm; spur to NanoPlot; the k-mer branch leaves here too
 line([(70, Y_HIFI), (840, Y_HIFI), (900, Y_ASM)], HIFI)
 line([(210, Y_HIFI), (250, Y_HIFI + 60), (300, Y_HIFI + 60)], HIFI)
+# the telomere repeat found at the read ends (optional, --telomere_motif auto), for hifiasm and the telomere steps
+line([(560, Y_HIFI), (595, Y_HIFI + 60), (745, Y_HIFI + 60), (780, Y_HIFI)], OPT, dashed=True)
 # k-mer database: meryl, genome size, then into the contig QC at Merqury; spur to GenomeScope2
 line([(260, Y_HIFI), (300, Y_KMER), (1200, Y_KMER), (1200, Y_ASM - 2 * STEP)], KMER)
 line([(420, Y_KMER), (455, Y_KMER - 55), (540, Y_KMER - 55)], KMER)
@@ -112,6 +114,7 @@ note(130, Y_HIFI + 40, "joins a sample's files")
 station(340, Y_KMER, "meryl")
 station(540, Y_KMER - 55, "GenomeScope2", where="right")
 station(720, Y_KMER, "genome size")
+station(650, Y_HIFI + 60, "telomere repeat (auto)", optional=True, where="down")
 station(160, Y_HIC, "cat fastq", where="down")
 station(300, Y_HIC + 60, "FastQC", where="right")
 

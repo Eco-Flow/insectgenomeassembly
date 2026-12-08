@@ -14,6 +14,8 @@ nextflow_pipeline {
                 ploidy = 1
                 // the test profile scaffolds hap1, which a haploid run does not have
                 contig_set = 'auto'
+                // the repeat given, where the test profile finds it (--telomere_motif auto)
+                telomere_motif = 'TTGCGTCTGGG'
             }
         }
 
@@ -24,6 +26,7 @@ nextflow_pipeline {
                 { assert workflow.success },
                 { assert stable_path.contains('contigs/vger_2chr/vger_2chr.primary.fasta.gz') },
                 { assert !stable_path.any { path -> path.contains('hap1') } },
+                { assert !stable_path.any { path -> path.contains('telomere_motif') } },
                 { assert snapshot(
                     removeNextflowVersion("$outputDir/pipeline_info/insectgenomeassembly_software_mqc_versions.yml"),
                     stable_path

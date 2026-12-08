@@ -102,9 +102,42 @@ A haploid individual, such as a male hymenopteran, or an inbred line has no hapl
 
 hifiasm starts by allocating a bloom filter of 16 GB. For a genome under 200 Mb, give `--hifiasm_bloom_bits 0` to disable it, as hifiasm recommends; the assembly then needs far less memory.
 
-### Telomere motif
+### The telomere repeat: an important choice
 
-`--telomere_motif` is the telomere repeat unit on the G-rich strand. The default, `TTAGG`, is the ancestral insect repeat, but many Hymenoptera have lost it: the social wasps of the prototype kits have `TTGCGTCAGGG` (_Belonogaster_, _Polistes_, _Vespa_) or `TTGCGTCTGGG` (_Vespula_). Check the motif before a run: hifiasm keeps telomere-capped contig ends only for the motif it is given, and the telomere counts of the contig QC, and the curation later on, use it too.
+Telomeres, the ends of chromosomes, are long arrays of a short repeat. The pipeline uses the telomere repeat of your species throughout, and it is the most important setting to get right:
+
+- hifiasm keeps contig ends that carry the repeat, rather than trimming them;
+- the contig QC counts the telomere-capped contig ends of each contig set;
+- the curation treats a capped contig end as a chromosome end, and tests Hi-C links between capped ends as possible chromosome fusions;
+- the final QC reports which chromosomes are capped at both ends (telomere-to-telomere).
+
+With the wrong repeat the pipeline still makes an assembly, but it finds no telomeres: the curation loses its strongest evidence for where chromosomes end, and the reports show no capped chromosomes.
+
+Give the repeat with `--telomere_motif`, as one copy of the unit on the G-rich strand (for example `TTAGG`). The default, `TTAGG`, is the ancestral insect repeat, kept in most orders, but many insects have another one. Some examples from public chromosome-level assemblies:
+
+| Species                                     | Telomere repeat |
+| ------------------------------------------- | --------------- |
+| European hornet (_Vespa crabro_)            | `TTGCGTCAGGG`   |
+| German wasp (_Vespula germanica_)           | `TTGCGTCTGGG`   |
+| Buff-tailed bumblebee (_Bombus terrestris_) | `TTAGGTTGGGG`   |
+| Honeybee (_Apis mellifera_)                 | `TTAGG`         |
+
+Most flies (Diptera) have no short telomere repeat at all; for them the telomere steps find nothing, whatever the setting.
+
+If you know the repeat of your species or of a close relative, give it. A published assembly shows it: the first few hundred bases of most of its chromosomes, or the reverse complement of their last few hundred, are copies of it. If you do not know it, or want to check it, give `--telomere_motif auto`.
+
+#### Finding the repeat with `--telomere_motif auto`
+
+A HiFi read from the end of a chromosome stops where the DNA molecule stops, so the telomere array runs to one end of the read. With `--telomere_motif auto`, the pipeline searches both ends of the first 200,000 HiFi reads of each sample for tandem arrays of a 5 to 12 bp unit. A telomere array is always on the same strand when read from the end of the read inwards, while a satellite array that a read happens to end in is found on either strand, so each repeat is scored by its read ends on one strand minus those on the other, and the repeat with the best score is taken. This takes a minute or two, before the assembly starts.
+
+The result is in `reads/telomere_motif/<sample>/` (see the [output documentation](output.md#reads)), and the repeat used is printed in the pipeline's log. Check the candidates table:
+
+- the chosen repeat should be at many read ends, with nearly all of them on one strand (`share_same_strand` near 1). In our tests there was about one telomeric read end for every two to four chromosome ends at each fold of coverage searched: tens to hundreds for a typical insect genome;
+- it should score well above the next candidate.
+
+As telomeric reads are that scarce, for a large genome (over about 1 Gb) the first 200,000 reads may hold only a handful. To search more, set `--max-reads` for the `FIND_TELOMERE_MOTIF` process with `ext.args` in a custom config, for example `--max-reads 1000000`.
+
+The pipeline takes one repeat for the whole run. If the samples of a run give different repeats, it stops: run them separately, or give the repeat. If no repeat is found for a sample, the pipeline warns and uses the repeat of the other samples, or `TTAGG`.
 
 ### BUSCO lineage
 

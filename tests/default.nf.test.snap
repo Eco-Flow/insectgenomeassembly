@@ -54,6 +54,9 @@
                 "FINAL_NAMES": {
                     "python": "3.12.2"
                 },
+                "FIND_TELOMERE_MOTIF": {
+                    "python": "3.12.2"
+                },
                 "GENOMESCOPE2": {
                     "genomescope2": 2.0
                 },
@@ -479,6 +482,11 @@
                 "reads/nanoplot/vger_2chr/vger_2chr_WeightedHistogramReadlength.html",
                 "reads/nanoplot/vger_2chr/vger_2chr_WeightedLogTransformed_HistogramReadlength.html",
                 "reads/nanoplot/vger_2chr/vger_2chr_Yield_By_Length.html",
+                "reads/telomere_motif",
+                "reads/telomere_motif/vger_2chr",
+                "reads/telomere_motif/vger_2chr/vger_2chr.telomere_motif.candidates.tsv",
+                "reads/telomere_motif/vger_2chr/vger_2chr.telomere_motif.log",
+                "reads/telomere_motif/vger_2chr/vger_2chr.telomere_motif.txt",
                 "scaffolds",
                 "scaffolds/vger_2chr",
                 "scaffolds/vger_2chr/hic",
@@ -654,6 +662,9 @@
                 "pair_by_orient_cis_ranges__100bp.txt:md5,bdaa6d755655d555cfb64b5dbe7809bf",
                 "pair_by_orient_cis_ranges__20Kb.txt:md5,17944afea8ba694d4a5222a89e1d0312",
                 "pair_types.txt:md5,e70a21dbd8a8e10a74134105f7343891",
+                "vger_2chr.telomere_motif.candidates.tsv:md5,0d32ae189264ca984835c499cde025bc",
+                "vger_2chr.telomere_motif.log:md5,7259d27366dcb49e1a846a3bcff0dbe1",
+                "vger_2chr.telomere_motif.txt:md5,3cd1a1eb5a5fca0f01b8b50f01050951",
                 "vger_2chr.out_JBAT.assembly:md5,4e7044e73e428ebaa08d62c9648e420f",
                 "vger_2chr.out_JBAT.chrom.sizes:md5,d9a725dd84628745b6f84dea59cfcb5f",
                 "vger_2chr.out_JBAT.liftover.agp:md5,2c09f8163f08044668d2f1753cb441e4",
@@ -663,7 +674,7 @@
                 "vger_2chr.yahs_contig_ec_scaffolds_final.agp:md5,3cba2c619ab3033c7c88ac4c6ee27760"
             ]
         ],
-        "timestamp": "2026-12-07T19:17:34.633837",
+        "timestamp": "2026-12-08T16:31:15.845081",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

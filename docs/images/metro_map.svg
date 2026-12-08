@@ -18,6 +18,7 @@
 <text x="2802" y="136" font-size="22" fill="#333" text-anchor="start">Finalising</text>
 <path d="M 70 300 L 840 300 L 900 480" fill="none" stroke="#3F8FD2" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 210 300 L 250 360 L 300 360" fill="none" stroke="#3F8FD2" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 560 300 L 595 360 L 745 360 L 780 300" fill="none" stroke="#9E9E9E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="18 10"/>
 <path d="M 260 300 L 300 215 L 1200 215 L 1200 384" fill="none" stroke="#8E6CC2" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 420 215 L 455 160 L 540 160" fill="none" stroke="#8E6CC2" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 70 720 L 1460 720 L 1500 494 L 2570 494" fill="none" stroke="#E8853D" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
@@ -38,6 +39,8 @@
 <text x="560" y="148" font-size="17" fill="#222" text-anchor="start">GenomeScope2</text>
 <circle cx="720" cy="215" r="13" fill="white" stroke="#222" stroke-width="4"/>
 <text transform="translate(726,191) rotate(-40)" font-size="17" fill="#222">genome size</text>
+<circle cx="650" cy="360" r="13" fill="white" stroke="#666" stroke-width="4" stroke-dasharray="5 3"/>
+<text transform="translate(658,390) rotate(40)" font-size="17" fill="#666" font-style="italic">telomere repeat (auto)</text>
 <circle cx="160" cy="720" r="13" fill="white" stroke="#222" stroke-width="4"/>
 <text transform="translate(168,750) rotate(40)" font-size="17" fill="#222">cat fastq</text>
 <circle cx="300" cy="780" r="13" fill="white" stroke="#222" stroke-width="4"/>

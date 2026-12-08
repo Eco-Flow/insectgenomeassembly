@@ -30,13 +30,17 @@ The runs of a sample and datatype are concatenated before QC; the merged reads a
   - `<sample>_NanoPlot-report.html`: NanoPlot report of the HiFi reads: read lengths, read qualities and yield.
   - `<sample>_NanoStats.txt`: summary statistics, also shown in the MultiQC report.
   - `<sample>_*.html`, `<sample>_*.png`: the individual plots.
+- `reads/telomere_motif/<sample>/` (with `--telomere_motif auto`)
+  - `<sample>.telomere_motif.txt`: the telomere repeat found at the ends of the HiFi reads, G-rich strand; empty if none was found.
+  - `<sample>.telomere_motif.candidates.tsv`: every tandem repeat (5 to 12 bp unit) found running to a read end, best first: the repeat (G-rich strand of the telomere orientation), its score (read ends on its commoner strand minus those on the other), the read ends, the share of them on one strand, the share of all read ends searched, the median length of the arrays, and the reads that lie inside an array (an array at both ends; left out of the score).
+  - `<sample>.telomere_motif.log`: the number of reads searched and the result.
 - `reads/fastqc/`
   - `<sample>_hic_{1,2}_fastqc.html`: FastQC report of each read of the Hi-C pair.
   - `<sample>_hic_{1,2}_fastqc.zip`: zip archive with the FastQC report, tab-delimited data and plot images.
 
 </details>
 
-[NanoPlot](https://github.com/wdecoster/NanoPlot) summarises the length and quality of the long reads; for HiFi reads the N50 and the yield set the expected coverage. [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) gives general quality metrics about the Hi-C reads: base quality, sequence content, adapter contamination and overrepresented sequences. For further reading and documentation see the [FastQC help pages](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/).
+[NanoPlot](https://github.com/wdecoster/NanoPlot) summarises the length and quality of the long reads; for HiFi reads the N50 and the yield set the expected coverage. With `--telomere_motif auto`, the telomere repeat is the top candidate, if it is supported by enough read ends nearly all on one strand: a telomere array is always read on its C-rich strand from the end of a read inwards, while a satellite array that a read ends in is found on either strand. See [the usage documentation](usage.md#the-telomere-repeat-an-important-choice) for how to check it. [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) gives general quality metrics about the Hi-C reads: base quality, sequence content, adapter contamination and overrepresented sequences. For further reading and documentation see the [FastQC help pages](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/).
 
 ### k-mers
 
