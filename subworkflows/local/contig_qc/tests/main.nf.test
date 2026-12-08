@@ -1,0 +1,132 @@
+nextflow_function {
+
+    name "Test function telomereWarning"
+    script "../main.nf"
+    function "telomereWarning"
+    tag "subworkflows"
+    tag "contig_qc"
+
+    // contig_telomeres.py's summary lines, with the counts from the test contigs (HiFi-only primary, V. germanica)
+
+    test("right strand: no warning") {
+
+        when {
+            function {
+                """
+                input[0] = 'vger_2chr'
+                input[1] = 'vger_2chr.primary.fasta.gz\\tsequences>=100kb\\t8\\tends\\t16\\tends_capped\\t4\\tT2T\\t0\\twrong_orientation_end_arrays\\t0\\tinternal_arrays>=2kb\\t0\\tinternal_at_gap\\t0\\n'
+                input[2] = 'TTGCGTCTGGG'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == null }
+            )
+        }
+    }
+
+    test("a rotation of the right strand: no warning") {
+
+        when {
+            function {
+                """
+                input[0] = 'vger_2chr'
+                input[1] = 'vger_2chr.primary.fasta.gz\\tsequences>=100kb\\t8\\tends\\t16\\tends_capped\\t4\\tT2T\\t0\\twrong_orientation_end_arrays\\t0\\tinternal_arrays>=2kb\\t0\\tinternal_at_gap\\t0\\n'
+                input[2] = 'GCGTCTGGGTT'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == null }
+            )
+        }
+    }
+
+    test("other strand: warns, with the reverse complement") {
+
+        when {
+            function {
+                """
+                input[0] = 'vger_2chr'
+                input[1] = 'vger_2chr.primary.fasta.gz\\tsequences>=100kb\\t8\\tends\\t16\\tends_capped\\t0\\tT2T\\t0\\twrong_orientation_end_arrays\\t4\\tinternal_arrays>=2kb\\t0\\tinternal_at_gap\\t0\\n'
+                input[2] = 'CCCAGACGCAA'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result.contains('4 telomere arrays at the ends of the HiFi-only primary contigs are the wrong way round') },
+                { assert function.result.contains('give --telomere_motif TTGCGTCTGGG') }
+            )
+        }
+    }
+
+    test("one stray array the wrong way round: no strand warning") {
+
+        when {
+            function {
+                """
+                input[0] = 'vger_2chr'
+                input[1] = 'vger_2chr.primary.fasta.gz\\tsequences>=100kb\\t8\\tends\\t16\\tends_capped\\t4\\tT2T\\t0\\twrong_orientation_end_arrays\\t1\\tinternal_arrays>=2kb\\t0\\tinternal_at_gap\\t0\\n'
+                input[2] = 'TTGCGTCTGGG'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == null }
+            )
+        }
+    }
+
+    test("no capped end: warns that no telomere was found") {
+
+        when {
+            function {
+                """
+                input[0] = 'vger_2chr'
+                input[1] = 'vger_2chr.primary.fasta.gz\\tsequences>=100kb\\t8\\tends\\t16\\tends_capped\\t0\\tT2T\\t0\\twrong_orientation_end_arrays\\t0\\tinternal_arrays>=2kb\\t0\\tinternal_at_gap\\t0\\n'
+                input[2] = 'TTAGG'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result.contains('no end of the HiFi-only primary contigs is capped by the telomere repeat TTAGG') },
+                { assert !function.result.contains('wrong way round') }
+            )
+        }
+    }
+
+    test("empty summary (stub run): no warning") {
+
+        when {
+            function {
+                """
+                input[0] = 'vger_2chr'
+                input[1] = ''
+                input[2] = 'TTGCGTCTGGG'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == null }
+            )
+        }
+    }
+}

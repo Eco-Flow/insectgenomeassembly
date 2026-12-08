@@ -15,7 +15,7 @@ workflow CONTIG_QC {
     ch_hifi             // channel: [ val(meta), path(fastq) ]
     ch_meryl_db         // channel: [ val(meta), path(meryl_db) ]
     ch_genome_size      // channel: [ val(meta), path(genome_size_report) ]
-    telomere_motif      // string: telomere repeat unit, G-rich strand
+    telomere_motif      // value channel: telomere repeat unit, G-rich strand
     satellite_fasta     // path or null: satellite monomer
     busco_lineage       // string: BUSCO lineage
     busco_lineages_path // path or null: BUSCO lineages for offline runs
@@ -38,6 +38,17 @@ workflow CONTIG_QC {
     //
     CONTIG_TELOMERES(ch_contigs, telomere_motif)
     ch_qc_files = ch_qc_files.mix(CONTIG_TELOMERES.out.summary)
+
+    // a warning when the repeat looks wrong, from the HiFi-only primary contigs (made for every sample)
+    CONTIG_TELOMERES.out.summary
+        .filter { meta, _summary -> meta.contig_set == 'primary' }
+        .combine(telomere_motif)
+        .subscribe { meta, summary, motif ->
+            def warning = telomereWarning(meta.id, summary.text, motif)
+            if (warning) {
+                log.warn(warning)
+            }
+        }
 
     //
     // MODULE: satellite k-mer fraction of each set and of a sample of the reads (the target)
@@ -122,4 +133,33 @@ workflow CONTIG_QC {
     table          = CONTIG_QC_TABLE.out.table     // channel: [ val(meta), path(tsv) ]
     telomeres_bed  = CONTIG_TELOMERES.out.bed      // channel: [ val(meta), path(bed) ]
     multiqc_files  = ch_multiqc_files              // channel: [ path(file) ]
+}
+
+//
+// A warning when the telomere repeat looks wrong, from contig_telomeres.py's summary line of a contig set: null if
+// it looks right (or the summary is empty, as in a stub run).
+//  - More arrays at contig ends the wrong way round than capped ends (at least 2): the repeat was given on the
+//    C-rich strand, so every end array reads as the wrong way round and no end counts as capped.
+//  - No capped end at all: another repeat, or none (most flies have no short telomere repeat).
+//
+def telomereWarning(sample, summary, motif) {
+    def fields = summary.trim().tokenize('\t')
+    if (fields.size() < 3) {
+        return null
+    }
+    def counts = fields.drop(1).collate(2).collectEntries { pair -> [ (pair[0]): pair[1] as int ] }
+    def ends = counts['ends'] ?: 0
+    def capped = counts['ends_capped'] ?: 0
+    def wrong = counts['wrong_orientation_end_arrays'] ?: 0
+    def revcomp = motif.toUpperCase().reverse().tr('ACGT', 'TGCA')
+    if (wrong >= 2 && wrong > capped) {
+        return "${sample}: ${wrong} telomere arrays at the ends of the HiFi-only primary contigs are the wrong way round for the telomere repeat ${motif}, and ${capped} of ${ends} contig ends are capped. " +
+            "The repeat was probably given on the other strand: give --telomere_motif ${revcomp}, its reverse complement (the G-rich strand, found at the right-hand end of chromosomes). " +
+            "As it is, the curation cannot use telomeres to find chromosome ends. See contigs/${sample}/qc/telomeres/ and the usage documentation."
+    }
+    if (ends > 0 && capped == 0) {
+        return "${sample}: no end of the HiFi-only primary contigs is capped by the telomere repeat ${motif}, so the curation cannot use telomeres to find chromosome ends. " +
+            "If your species has another telomere repeat, give it with --telomere_motif, or find it with --telomere_motif auto. Most flies have no short telomere repeat: for them this is expected. See the usage documentation."
+    }
+    return null
 }
