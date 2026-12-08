@@ -21,6 +21,8 @@ nextflow_pipeline {
             def stable_content = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
             assert workflow.success
             assertAll(
+                // --telomere_motif auto finds the V. germanica repeat in the test reads
+                { assert path("$outputDir/reads/telomere_motif/vger_2chr/vger_2chr.telomere_motif.txt").text.trim() == 'TTGCGTCTGGG' },
                 { assert snapshot(
                     // pipeline versions.yml file for multiqc from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
                     removeNextflowVersion("$outputDir/pipeline_info/insectgenomeassembly_software_mqc_versions.yml"),

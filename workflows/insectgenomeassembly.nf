@@ -5,6 +5,7 @@
 */
 include { PREPARE_READS          } from '../subworkflows/local/prepare_reads'
 include { KMER_PROFILE           } from '../subworkflows/local/kmer_profile'
+include { TELOMERE_MOTIF         } from '../subworkflows/local/telomere_motif'
 include { CONTIG_ASSEMBLY        } from '../subworkflows/local/contig_assembly'
 include { PURGE_DUPS             } from '../subworkflows/local/purge_dups'
 include { CONTIG_QC              } from '../subworkflows/local/contig_qc'
@@ -55,12 +56,23 @@ workflow INSECTGENOMEASSEMBLY {
     )
 
     //
+    // SUBWORKFLOW: The telomere repeat: --telomere_motif, or with --telomere_motif auto the one found at the ends of
+    // the HiFi reads
+    //
+    TELOMERE_MOTIF(
+        PREPARE_READS.out.hifi,
+        params.telomere_motif,
+    )
+    def ch_telomere_motif = TELOMERE_MOTIF.out.motif
+
+    //
     // SUBWORKFLOW: Contig assembly with hifiasm, phased with the Hi-C reads
     //
     CONTIG_ASSEMBLY(
         PREPARE_READS.out.hifi,
         PREPARE_READS.out.hic,
         params.ploidy,
+        ch_telomere_motif,
     )
 
     //
@@ -73,7 +85,7 @@ workflow INSECTGENOMEASSEMBLY {
             CONTIG_ASSEMBLY.out.contigs,
             PREPARE_READS.out.hifi,
             KMER_PROFILE.out.genome_size,
-            params.telomere_motif,
+            ch_telomere_motif,
             params.purge_dups_cutoffs,
         )
         ch_contig_sets = ch_contig_sets.mix(PURGE_DUPS.out.contigs)
@@ -87,7 +99,7 @@ workflow INSECTGENOMEASSEMBLY {
         PREPARE_READS.out.hifi,
         KMER_PROFILE.out.meryl_db,
         KMER_PROFILE.out.genome_size,
-        params.telomere_motif,
+        ch_telomere_motif,
         params.satellite_fasta,
         params.busco_lineage,
         params.busco_lineages_path,
@@ -121,7 +133,7 @@ workflow INSECTGENOMEASSEMBLY {
         HIC_SCAFFOLDING.out.jbat_liftover,
         CONTIG_ASSEMBLY.out.contigs,
         CONTIG_QC.out.telomeres_bed,
-        params.telomere_motif,
+        ch_telomere_motif,
         params.satellite_ranges,
         params.haplotype_fusion_check,
     )
@@ -146,7 +158,7 @@ workflow INSECTGENOMEASSEMBLY {
         params.satellite_fasta,
         params.min_chrom_length,
         params.kmer_size,
-        params.telomere_motif,
+        ch_telomere_motif,
         params.busco_lineage,
         params.busco_lineages_path,
         params.skip_busco,

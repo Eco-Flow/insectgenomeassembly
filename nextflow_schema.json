@@ -96,9 +96,9 @@
                 "telomere_motif": {
                     "type": "string",
                     "default": "TTAGG",
-                    "pattern": "^[ACGTacgt]+$",
-                    "description": "Telomere repeat unit, G-rich strand (the 3' overhang), e.g. TTAGG for most insects.",
-                    "help_text": "hifiasm gets its reverse complement through `--telo-m`, which keeps telomere-capped contig ends; the contig QC counts arrays of at least three tandem copies. Many Hymenoptera lack TTAGG: the social wasps in the prototype kits use TTGCGTCAGGG (*Belonogaster*, *Polistes*, *Vespa*) or TTGCGTCTGGG (*Vespula*).",
+                    "pattern": "^([ACGTacgt]+|auto)$",
+                    "description": "Telomere repeat unit, G-rich strand (the 3' overhang), e.g. TTAGG; or `auto` to find it at the ends of the HiFi reads.",
+                    "help_text": "An important choice: hifiasm keeps contig ends that carry the repeat (it gets the reverse complement through `--telo-m`), the contig QC counts telomere-capped ends, and the curation takes a capped contig end as a chromosome end. With the wrong repeat no telomeres are found. TTAGG is the ancestral insect repeat, but many insects have another: e.g. TTGCGTCAGGG in *Vespa crabro*, TTGCGTCTGGG in *Vespula germanica*, TTAGGTTGGGG in *Bombus terrestris*. With `auto`, the repeat at the most ends of the first 200,000 HiFi reads, on a consistent strand, is used, and the candidates are saved in `reads/telomere_motif/<sample>/`; see the usage documentation.",
                     "fa_icon": "fas fa-dna"
                 },
                 "hifiasm_bloom_bits": {

@@ -1,0 +1,148 @@
+{
+    "V. germanica HiFi reads": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_motif.txt:md5,3cd1a1eb5a5fca0f01b8b50f01050951"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_motif.candidates.tsv:md5,4220a51d749c584c19cb23d06d4538fe"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_motif.log:md5,49c174afcc9404e97f9dbed5bc76344d"
+                    ]
+                ],
+                "3": [
+                    [
+                        "FIND_TELOMERE_MOTIF",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "candidates": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_motif.candidates.tsv:md5,4220a51d749c584c19cb23d06d4538fe"
+                    ]
+                ],
+                "log": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_motif.log:md5,49c174afcc9404e97f9dbed5bc76344d"
+                    ]
+                ],
+                "motif": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_motif.txt:md5,3cd1a1eb5a5fca0f01b8b50f01050951"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "FIND_TELOMERE_MOTIF",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-08T16:01:14.88687",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_motif.txt:md5,ba215725e31af3d560576c2d4e05bfc9"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_motif.candidates.tsv:md5,653908223d32f5003657b7bc89935ce6"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_motif.log:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        "FIND_TELOMERE_MOTIF",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "candidates": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_motif.candidates.tsv:md5,653908223d32f5003657b7bc89935ce6"
+                    ]
+                ],
+                "log": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_motif.log:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "motif": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_motif.txt:md5,ba215725e31af3d560576c2d4e05bfc9"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "FIND_TELOMERE_MOTIF",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-08T16:01:43.428139",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

@@ -1,0 +1,59 @@
+nextflow_process {
+
+    name "Test Process FIND_TELOMERE_MOTIF"
+    script "../main.nf"
+    process "FIND_TELOMERE_MOTIF"
+
+    tag "modules"
+    tag "modules_local"
+    tag "find_telomere_motif"
+
+    // The test reads come from two V. germanica chromosomes, whose telomere repeat is TTGCGTCTGGG, not TTAGG
+    test("V. germanica HiFi reads") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test' ],
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reads/vger_2chr_hifi_run1.fastq.gz', checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.motif[0][1]).text.trim() == 'TTGCGTCTGGG' },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test' ],
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reads/vger_2chr_hifi_run1.fastq.gz', checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}
