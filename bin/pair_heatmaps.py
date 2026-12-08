@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Hi-C contact maps of two-contig panels, so the shape of a link can be seen rather than summarised: the telomere-capped
 pairs from telomere_pairs.py, with known adjacent contigs and between-chromosome telomere pairs for comparison.
 Each panel puts contig A with its tested end on the right and contig B with its tested end on the left, so the tested

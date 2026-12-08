@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Satellite arrays from Tandem Repeats Finder output (-ngs format), as BED (merged within 1 kb, >= 2 kb).
 Default: the B. juncea 296-bp satellite, periods 285-305 bp or two or three times that, as in the paper's Methods.
 Another satellite: --ranges with its period ranges and --name (P. dominula, 10 Nov 2026: the top period in

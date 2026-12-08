@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Fraction of bases covered by k-mers of a satellite monomer (both strands), for an assembly or for reads.
 
 Run the same script on an assembly and on a sample of the reads: because the metric is identical, the two fractions

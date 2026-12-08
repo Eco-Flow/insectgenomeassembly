@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Hi-C test of joins between telomere-capped contig ends: fusion (the two ends adjacent, with internal telomere arrays)
 or the two pieces related some other way (e.g. a chromosome folded so that its arms lie side by side).
 For each pair, all four end orientations are fitted with obs(s) = h x P(s + g), where P is the genome's intra-contig

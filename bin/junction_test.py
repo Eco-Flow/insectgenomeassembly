@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Test proposed joins and cuts against the genome's own Hi-C contact-vs-distance curve.
 For a join of two contig ends (or a cut inside a contig), the contacts across the junction are counted by implied
 distance (distance of each read from the junction, summed) and compared with what the intra-contig curve P(s) predicts

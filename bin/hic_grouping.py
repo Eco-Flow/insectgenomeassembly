@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Group contigs into chromosomes from Omni-C contacts alone, and score every possible contig-end join.
 Only pairs unique on both sides (UU/UR/RU) are used.
 Score = contacts between two pieces / contacts expected if they were on different chromosomes, i.e. a multiple of the

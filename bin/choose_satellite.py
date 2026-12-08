@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Step 6 rule: the genome's satellites, from the contigs' own tandem repeats (no reference, no earlier assembly).
 Input: contigs.trf_periods.tsv (step 6: period, arrays >= 2 kb, total bp in them, from TRF) and the contig lengths.
 Rule (16 Nov 2026, several families allowed):

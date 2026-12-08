@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [#23](https://github.com/Eco-Flow/insectgenomeassembly/pull/23) - `--telomere_motif auto`: the telomere repeat found at the ends of the HiFi reads of each sample before the assembly (`find_telomere_motif.py`; output in `reads/telomere_motif/<sample>/`), and used by hifiasm and every telomere step. The default stays `TTAGG`. The test profile now finds the _Vespula germanica_ repeat this way. The usage documentation explains why the repeat matters and how to choose or check it, and the metro map shows the new step.
 
+- [#25](https://github.com/Eco-Flow/insectgenomeassembly/pull/25) - A note at the top of every Python script that it was generated with the help of Claude (Anthropic).
 - [#24](https://github.com/Eco-Flow/insectgenomeassembly/pull/24) - `--telomere_reads auto|always|never`: the HiFi reads with three or more tandem copies of the telomere repeat, classed as head-to-head junctions (what a real fusion looks like), interstitial candidates, satellite next to the telomere or telomere only, with the telomere length per chromosome end (`telomere_satellite_reads.py`, step 1b of the prototype kits); then mapped to the final assembly (minimap2), with each telomere array of the final assembly listed with the reads that land at it (`telomere_read_anchors.py`). `auto` runs it when the final assembly has a telomere array of 2 kb or more inside a sequence. Output in `final/<sample>/qc/telomere_reads/`; the test profile runs it.
 
 ### `Fixed`

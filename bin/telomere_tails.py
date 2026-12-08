@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Telomere arrays a little way in from a contig end (step 6b of the P. dominula and L. flavolineata kits).
 
 Rule (10 Nov 2026): a telomere array of >= 2 kb that faces a contig end (C-rich strand toward the left end, G-rich toward

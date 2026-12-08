@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Final assembly: drop excluded sequences (e.g. mitochondrial), sort by length, name chromosomes chr01.. (>= --min-chrom)
 and the rest unplaced_001.., and rename the AGP to match. Writes <out>.fa, <out>.agp and <out>.names.tsv (old -> new).
 With --layout (curated.layout.tsv from auto_curate.py) the roles come from the layout instead of the size cut-off:

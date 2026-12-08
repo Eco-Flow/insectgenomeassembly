@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Rescue sequence that hap1 lacks but hap2 has (step 7), so that genes in the old assembly are not lost.
 hifiasm sometimes leaves a block out of hap1 although both chromosome copies carry it. hap1 then has contig ends on both
 sides of the block, and hap2 has the block and both flanks in one contig (28 Oct 2026: 263 kb with 33 V2 genes in chr37).

@@ -1,3 +1,4 @@
+# Generated with the help of Claude (Anthropic).
 """Metro map of Eco-Flow/insectgenomeassembly, written as SVG: python3 metro_map.py metro_map.svg
 
 Lines carry data: PacBio HiFi reads (blue), the k-mer database made from them (purple), Hi-C reads (orange) and the

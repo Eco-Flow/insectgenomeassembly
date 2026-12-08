@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Overrule purge_dups where it would remove a chromosome end (step 2b of the P. dominula and L. flavolineata kits).
 
 Rule: purging may not remove a telomere-capped end of a contig of >= 100 kb (the size step 3 counts), unless the whole

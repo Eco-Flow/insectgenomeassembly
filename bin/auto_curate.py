@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Build the curated chromosome layout from the step 6b/6d evidence, by rule rather than by hand.
 Rules (README, "Manual curation"):
   cuts       6b's cuts.tsv: the verified YaHS breaks (junctions_yahs.cuts.tsv: contact across at background within 1 Mb

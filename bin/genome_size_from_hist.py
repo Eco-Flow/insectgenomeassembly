@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Genome size from a k-mer histogram, keeping every k-mer.
 
 Model-based estimates (GenomeScope2) tend to drop very high-copy sequence such as satellite
