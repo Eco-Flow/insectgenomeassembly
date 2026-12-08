@@ -69,6 +69,9 @@
                 "HIFIASM_PRIMARY": {
                     "hifiasm": "0.25.0-r726"
                 },
+                "JOIN_UNLOCALIZED": {
+                    "python": "3.12.2"
+                },
                 "JUICERTOOLS_PRE_CURATED": {
                     "juicer_tools": "2.20.00"
                 },
@@ -396,6 +399,8 @@
                 "curation/vger_2chr/tracks/vger_2chr.contigs.trf_periods.tsv",
                 "final",
                 "final/vger_2chr",
+                "final/vger_2chr/joined",
+                "final/vger_2chr/joined/vger_2chr.joins.tsv",
                 "final/vger_2chr/naming",
                 "final/vger_2chr/naming/mito_scaffolds.txt",
                 "final/vger_2chr/naming/vger_2chr.named.names.tsv",
@@ -613,6 +618,7 @@
                 "vger_2chr.contigs.telomeres.bed:md5,210acaa3fe6041b2b220488854bcfa24",
                 "vger_2chr.contigs.telomeres.txt:md5,1cae68d451f9ec56cf473460039fa0a1",
                 "vger_2chr.contigs.trf_periods.tsv:md5,d683642cbb46ee8d065709f76600db46",
+                "vger_2chr.joins.tsv:md5,1949a1372732bd879a3b48fcbce30b5b",
                 "mito_scaffolds.txt:md5,00ac7db2c2a31810fdfa24edd16e6138",
                 "vger_2chr.named.names.tsv:md5,04dd5eeb295532076dfc04ba2561476d",
                 "vger_2chr.final.merqury.completeness.stats:md5,e7bd8be85688276605eff82dbfed08f8",
@@ -667,7 +673,7 @@
                 "vger_2chr.yahs_contig_ec_scaffolds_final.agp:md5,fbd7882b7ea50e6c84aa273b483a3f05"
             ]
         ],
-        "timestamp": "2026-12-08T20:12:16.943747",
+        "timestamp": "2026-12-08T22:26:28.019994",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

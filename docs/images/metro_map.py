@@ -4,7 +4,9 @@
 Lines carry data: PacBio HiFi reads (blue), the k-mer database made from them (purple), Hi-C reads (orange) and the
 assembly (green). Where the Hi-C contacts are used beside the assembly, the two lines run side by side and the stations
 on both are pills. Steps that run at the same time are drawn as a fan: the line splits into parallel tracks, one station
-each, and joins again. Steps whose output only goes into the reports end a short spur.
+each, and joins again. Steps whose output only goes into the reports end a short spur. Input files stand at the
+start of their line (or, if optional, beside the step they go into); the one setting drawn, the telomere repeat, is a
+tag.
 """
 import sys
 
@@ -71,6 +73,23 @@ def fan(x0, x1, tracks, colour=ASM, xs=None):
         station(xs, Y_ASM + dy, label, optional=optional, where="right")
 
 
+def file_icon(x, y, fmt, colour, optional=False):
+    """An input file: a page with a folded corner, centred on (x, y), its format written on it"""
+    w, h, f = 40, 52, 12
+    x0, y0 = x - w / 2, y - h / 2
+    dash = ' stroke-dasharray="5 3"' if optional else ""
+    add(f'<path d="M {x0} {y0} h {w - f} l {f} {f} v {h - f} h {-w} z" fill="white" stroke="{colour}" stroke-width="3" stroke-linejoin="round"{dash}/>')
+    add(f'<path d="M {x0 + w - f} {y0} v {f} h {f}" fill="none" stroke="{colour}" stroke-width="3" stroke-linejoin="round"/>')
+    add(f'<text x="{x}" y="{y + 10}" font-size="12" font-weight="bold" fill="{colour}" text-anchor="middle">{fmt}</text>')
+
+
+def setting(x, y, s):
+    """A setting the user gives, as a tag centred on (x, y)"""
+    w = 9 * len(s) + 20
+    add(f'<rect x="{x - w / 2}" y="{y - 15}" width="{w}" height="30" rx="6" fill="white" stroke="#555" stroke-width="2.5"/>')
+    add(f'<text x="{x}" y="{y + 5}" font-size="15" font-family="Menlo, Consolas, monospace" fill="#333" text-anchor="middle">{s}</text>')
+
+
 def note(x, y, s, anchor="middle"):
     text(x, y, s, size=15, colour="#555", anchor=anchor)
 
@@ -118,6 +137,15 @@ station(720, Y_KMER, "genome size")
 station(650, Y_HIFI + 60, "telomere repeat (auto)", optional=True, where="down")
 station(160, Y_HIC, "cat fastq", where="down")
 station(300, Y_HIC + 60, "FastQC", where="right")
+# inputs: the reads (from the samplesheet) at the start of their lines; the telomere repeat, given or found, where it
+# joins the HiFi line on its way to hifiasm and the telomere steps
+file_icon(48, Y_HIFI, "fastq", HIFI)
+text(48, Y_HIFI - 38, "HiFi", size=15, colour="#333", anchor="middle")
+file_icon(42, Y_HIC - 6, "", HIC)
+file_icon(52, Y_HIC + 4, "fastq", HIC)
+text(48, Y_HIC + 52, "Hi-C R1, R2", size=15, colour="#333", anchor="middle")
+add(f'<path d="M 830 {Y_HIFI - 35} V {Y_HIFI - 4}" stroke="#555" stroke-width="2.5"/>')
+setting(830, Y_HIFI - 50, "--telomere_motif")
 
 # --- 2. contigs ---
 station(900, Y_ASM, "hifiasm", big=True)
@@ -155,10 +183,15 @@ station(2790, Y_ASM, "layout applied")
 station(2860, Y_ASM, "mitogenome out")
 station(2930, Y_ASM, "names by size")
 station(3000, Y_ASM, "rescue from hap2", optional=True)
-note(3050, Y_ASM + 44, "rescue: when hap1 or hap2 is scaffolded", anchor="end")
-# the final QC; the telomeric HiFi reads mapped to the final assembly (optional, --telomere_reads)
-fan(3080, 3400, [(-2 * STEP, "final map", False), (-STEP, "BUSCO", False), (0, "seqkit, telomeres", False), (STEP, "Merqury", False), (2 * STEP, "ideogram", False),
-                 (3 * STEP, "telomere reads (auto)", True)], xs=3160)
+note(3060, Y_ASM + 44, "rescue: when hap1", anchor="end")
+note(3060, Y_ASM + 64, "or hap2 is scaffolded", anchor="end")
+add(f'<path d="M 2860 {Y_ASM + 16} V {Y_ASM + 124}" stroke="#888" stroke-width="2.5" stroke-dasharray="5 3"/>')
+file_icon(2860, Y_ASM + 152, "fasta", "#888", optional=True)
+text(2860, Y_ASM + 200, "--mito_fasta", size=14, colour="#555", anchor="middle")
+# the final QC; the joined version (when there are unlocalized pieces); the telomeric HiFi reads mapped to the final
+# assembly (optional, --telomere_reads)
+fan(3120, 3445, [(-3 * STEP, "joined version", True), (-2 * STEP, "final map", False), (-STEP, "BUSCO", False), (0, "seqkit, telomeres", False),
+                 (STEP, "Merqury", False), (2 * STEP, "ideogram", False), (3 * STEP, "telomere reads (auto)", True)], xs=3200)
 station(3470, Y_ASM, "MultiQC", big=True)
 
 # --- legend ---
@@ -173,6 +206,10 @@ for colour, dashed, label in items:
     x += 330
 add(f'<circle cx="{x + 10}" cy="{ly}" r="12" fill="white" stroke="#666" stroke-width="4" stroke-dasharray="5 3"/>')
 text(x + 32, ly + 6, "optional or conditional step", size=18, colour="#333")
+file_icon(x + 330, ly, "", "#666")
+text(x + 360, ly + 6, "input file", size=18, colour="#333")
+setting(x + 560, ly, "--setting")
+text(x + 625, ly + 6, "a setting the user gives", size=18, colour="#333")
 text(60, ly + 44, "Stations stacked across a split line run at the same time. A short branch that ends in a station is a report: its results go to the output folders and MultiQC, not to the next step.", size=16, colour="#555")
 add("</svg>")
 open(sys.argv[1], "w").write("\n".join(out) + "\n")

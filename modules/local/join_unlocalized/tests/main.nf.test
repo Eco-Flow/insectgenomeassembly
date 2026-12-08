@@ -1,0 +1,40 @@
+nextflow_process {
+
+    name "Test Process JOIN_UNLOCALIZED"
+    script "../main.nf"
+    process "JOIN_UNLOCALIZED"
+
+    tag "modules"
+    tag "modules_local"
+    tag "join_unlocalized"
+
+    // The joins themselves are tested in the pipeline test (tests/default.nf.test), on a final assembly with an
+    // unlocalized piece and its Hi-C contacts, which no test dataset has on its own
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                // empty files will do for a stub run
+                def dir = file('${outputDir}/stub_inputs')
+                dir.mkdirs()
+                def inputs = [ 'final.fa', 'final.agp', 'final.names.tsv', 'final.telomeres.bed', 'final.txt' ].collect { name ->
+                    def input_file = dir.resolve(name)
+                    input_file.text = ''
+                    input_file
+                }
+                input[0] = channel.of([ [ id:'test' ] ] + inputs)
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

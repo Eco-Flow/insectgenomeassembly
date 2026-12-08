@@ -193,6 +193,18 @@ Give the mitogenome of the species, or of a close relative, with `--mito_fasta`:
 
 The pipeline builds the layout by rule and applies it without stopping for review. Review it afterwards in Juicebox with the map of the curated layout (`curation/<sample>/maps/`), and with the final contact map (`final/<sample>/<sample>.hic`).
 
+### Unlocalized pieces and the joined version
+
+The curation joins two pieces only when the Hi-C contacts pass its tests. A piece that Hi-C puts on a chromosome, but cannot place or orient in it, stays apart as an unlocalized piece (`chrNN_unloc_N`). That is the safe choice. But a piece can fail the tests for lack of evidence rather than because of contrary evidence: for example, a small piece that carries the chromosome's other telomere, or a large one with a stretch of unmappable sequence at its join.
+
+So beside the final assembly, the pipeline makes a joined version (`final/<sample>/joined/`). In it, each unlocalized piece of 50 kb or more is joined to its chromosome where the Hi-C contacts point:
+
+- **Telomeres stay at chromosome ends.** Nothing is joined at an end that has a telomere. A piece with a telomere goes in with the telomere facing out, at the free chromosome end its Hi-C contacts favour.
+- **A piece without a telomere** goes at the chromosome end, and in the orientation, with the most Hi-C contacts between the two ends. These are counted in the last 1 Mb of each, or half the sequence if it is shorter. Pieces without a telomere go in before pieces with one, as they can sit between the chromosome and a telomere.
+- **A piece of a chromosome with telomeres at both ends is not joined.** It belongs inside the chromosome, which the joined version does not try.
+
+These joins did not pass the curation's tests, so the order or orientation of a joined piece may be wrong, and the pipeline prints a warning when it makes a joined version. `<sample>.joins.tsv` gives the evidence for each join, and the joined contact map shows it; the [output documentation](output.md#final-assembly) explains how to check them. The final assembly itself does not change. To skip the joined version, give `--skip_joined_assembly`.
+
 ## Running the pipeline
 
 The typical command for running the pipeline is as follows:

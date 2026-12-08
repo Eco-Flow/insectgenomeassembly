@@ -226,6 +226,12 @@
                     "description": "Map the HiFi reads that carry the telomere repeat to the final assembly: 'auto' when the final assembly has a telomere array inside a sequence, 'always', or 'never'.",
                     "help_text": "Every HiFi read with three or more tandem copies of the telomere repeat (`--telomere_motif`) is classed: a head-to-head junction (a G-rich array then a C-rich one, what a real fusion of two chromosome ends looks like), an interstitial candidate (an array with 2 kb or more of other sequence on both sides), satellite next to the telomere (with `--satellite_fasta`), or telomere only. The reads are mapped to the final assembly, and each telomere array of the assembly is listed with the reads that land at it. The telomere length per chromosome end is estimated from the reads too. 'auto' runs it when the final assembly has a telomere array of 2 kb or more inside a sequence, which these reads can confirm or not; 'always' also gives the telomere lengths of an assembly with none.",
                     "fa_icon": "fas fa-search-location"
+                },
+                "skip_joined_assembly": {
+                    "type": "boolean",
+                    "description": "Do not make the joined version of the final assembly, in which each unlocalized piece is joined to its chromosome where the Hi-C contacts point.",
+                    "help_text": "The curation leaves a piece of a chromosome's Hi-C group unlocalized (`chrNN_unloc_N`) when its join does not pass the curation's tests, and the final assembly keeps it so. Beside it, the pipeline makes a joined version (`final/<sample>/joined/`) in which each unlocalized piece of 50 kb or more is joined to its chromosome at the place with the most Hi-C contacts, with its telomere, if it has one, facing out. These joins are a best guess: `<sample>.joins.tsv` gives the evidence for each, and the joined contact map shows them. The final assembly does not change.",
+                    "fa_icon": "fas fa-link"
                 }
             }
         },

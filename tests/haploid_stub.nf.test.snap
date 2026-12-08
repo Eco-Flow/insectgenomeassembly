@@ -36,6 +36,9 @@
                 "CONTIG_TELOMERES_FINAL": {
                     "python": "3.12.2"
                 },
+                "CONTIG_TELOMERES_JOINED": {
+                    "python": "3.12.2"
+                },
                 "CURATED_TRACKS": {
                     "python": "3.12.2"
                 },
@@ -49,6 +52,9 @@
                     "python": "3.12.2"
                 },
                 "FINAL_MAP_AGP": {
+                    "python": "3.12.2"
+                },
+                "FINAL_MAP_AGP_JOINED": {
                     "python": "3.12.2"
                 },
                 "FINAL_NAMES": {
@@ -72,6 +78,9 @@
                 "HIFIASM_PRIMARY": {
                     "hifiasm": "0.25.0-r726"
                 },
+                "JOIN_UNLOCALIZED": {
+                    "python": "3.12.2"
+                },
                 "JUICERTOOLS_PRE_CURATED": {
                     "juicer_tools": "2.20.00"
                 },
@@ -79,6 +88,9 @@
                     "juicer_tools": "2.20.00"
                 },
                 "JUICERTOOLS_PRE_JBAT": {
+                    "juicer_tools": "2.20.00"
+                },
+                "JUICERTOOLS_PRE_JOINED": {
                     "juicer_tools": "2.20.00"
                 },
                 "JUICERTOOLS_PRE_SCAFFOLDS": {
@@ -177,6 +189,9 @@
                 "YAHS_JUICERPRE_JBAT": {
                     "yahs": "1.2.2"
                 },
+                "YAHS_JUICERPRE_JOINED": {
+                    "yahs": "1.2.2"
+                },
                 "YAHS_JUICERPRE_SCAFFOLDS": {
                     "yahs": "1.2.2"
                 }
@@ -256,6 +271,14 @@
                 "curation/vger_2chr/tracks/vger_2chr.contigs.trf_periods.tsv",
                 "final",
                 "final/vger_2chr",
+                "final/vger_2chr/joined",
+                "final/vger_2chr/joined/qc",
+                "final/vger_2chr/joined/qc/vger_2chr.joined.telomeres.bed",
+                "final/vger_2chr/joined/qc/vger_2chr.joined.telomeres.txt",
+                "final/vger_2chr/joined/vger_2chr.joined.agp",
+                "final/vger_2chr/joined/vger_2chr.joined.fa.gz",
+                "final/vger_2chr/joined/vger_2chr.joined.hic",
+                "final/vger_2chr/joined/vger_2chr.joins.tsv",
                 "final/vger_2chr/naming",
                 "final/vger_2chr/naming/mito_scaffolds.txt",
                 "final/vger_2chr/naming/vger_2chr.named.names.tsv",
@@ -342,7 +365,7 @@
                 "scaffolds/vger_2chr/yahs_contig_ec/vger_2chr.yahs_contig_ec_scaffolds_final.agp"
             ]
         ],
-        "timestamp": "2026-12-07T18:56:04.360856",
+        "timestamp": "2026-12-08T22:10:27.739698",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

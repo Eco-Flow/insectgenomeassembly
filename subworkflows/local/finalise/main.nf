@@ -190,6 +190,7 @@ workflow FINALISE {
     agp           = FINAL_ASSEMBLY.out.agp            // channel: [ val(meta), path(agp) ]
     names         = FINAL_ASSEMBLY.out.names          // channel: [ val(meta), path(tsv) ]
     telomeres     = CONTIG_TELOMERES_FINAL.out.bed    // channel: [ val(meta), path(bed) ]; telomere arrays
+    map_links     = YAHS_JUICERPRE_FINAL.out.links    // channel: [ val(meta), path(txt) ]; Hi-C contacts on the final assembly
     summary       = ASSEMBLY_COMPARE.out.summary      // channel: [ val(meta), path(tsv) ]
     multiqc_files = ch_multiqc_files                  // channel: [ path(file) ]
 }
