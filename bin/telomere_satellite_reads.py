@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Read-level test: are telomere arrays (TTGCGTCAGGG) ever physically next to the 296-bp satellite in B. juncea?
 
 Scans HiFi reads (FASTQ or FASTA, gzipped or not). Standard library only.

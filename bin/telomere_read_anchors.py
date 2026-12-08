@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Where the telomeric reads land on an assembly, and which of its telomere arrays they support.
 
 Joins three files:
