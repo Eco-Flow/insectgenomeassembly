@@ -165,6 +165,19 @@ Satellite arrays have no uniquely mapping Hi-C reads, so the curation must not r
 
 The curation asks whether telomere-capped contig ends that Hi-C links are chromosome fusions. For a Hi-C-phased sample it can also look in the other haplotype (hap2, or hap1 when hap2 is scaffolded): a telomere array inside one of its contigs whose two flanks align to two capped ends of the scaffolded contigs is a fusion assembled through on one homologue, with the other homologue unfused. `--haplotype_fusion_check` sets when it runs: `auto` (the default) when Hi-C links a pair of capped ends or a contig of either haplotype carries a telomere array of 2 kb or more inside it, `always`, or `never`. The results are in `curation/<sample>/telomere_pairs/haplotype_telomeres.*`.
 
+### Telomeres in the reads
+
+The telomere steps above look at the assembly. `--telomere_reads` looks at the HiFi reads themselves, the most direct evidence for or against what the assembly shows. Every read with three or more tandem copies of the telomere repeat is put in a class:
+
+- **telomere only**: the usual case, a read from a chromosome end;
+- **head-to-head junction**: an array on one strand followed by an array on the other in the same read (G-rich, then C-rich). This is what a real fusion of two chromosome ends looks like. When the sequence on the two sides is a mirror copy, the read is classed instead as a likely sequencing artefact (a PacBio palindrome);
+- **interstitial candidate**: an array with 2 kb or more of other sequence on both sides, a telomere repeat inside a chromosome;
+- **satellite next to the telomere**: with `--satellite_fasta`, the satellite lies beyond the array, before it (subtelomeric) or on both sides.
+
+The telomeric reads are then mapped to the final assembly, and every telomere array of the final assembly is listed with the reads that land at it. The pipeline also estimates the mean telomere length per chromosome end, from the telomeric bases in the reads, the read coverage (read bases over the k-mer genome size) and the number of chromosome ends (two per chromosome of the final assembly). It counts runs of exact copies only, so take it as a rough figure.
+
+`--telomere_reads` sets when it runs: `auto` (the default) when the final assembly has a telomere array of 2 kb or more inside a sequence, which the reads can confirm or not; `always`, which also gives the telomere lengths of an assembly with no such array; or `never`. Each HiFi read is read once, on one CPU: a few minutes for a typical insect genome. The results are in `final/<sample>/qc/telomere_reads/`; the [output documentation](output.md#final-assembly) explains how to read them.
+
 ### Mitogenome
 
 Give the mitogenome of the species, or of a close relative, with `--mito_fasta`: hifiasm assembles it as several concatenated copies, and scaffolds with over half their length aligned to it are removed from the final assembly.

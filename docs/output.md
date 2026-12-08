@@ -167,10 +167,26 @@ To review the layout, open `curation/<sample>/maps/<sample>.curated_JBAT.hic` in
   - `<sample>.final.summary.tsv`, `.chromosomes.tsv`: size, scaffold and contig N50, gaps, chromosomes and their sizes, the share of the assembly in chromosomes, telomere-capped ends and T2T chromosomes, internal telomere arrays, where the satellite sits, and on which sequences the complete BUSCO genes lie; then one row per chromosome.
   - `<sample>.final.telomeres.txt`, `.bed`, `<sample>.final.seqkit.tsv`, `busco/`, `merqury/`: the contig QC, on the final assembly.
   - `<sample>.final.ideogram.png` (and `.pdf`): one bar per chromosome, with telomere caps, internal arrays, satellite and gaps; sequence from the other haplotype in green.
+- `final/<sample>/qc/telomere_reads/`: with `--telomere_reads`, when it runs (by default, when the final assembly has a telomere array inside a sequence).
+  - `<sample>.telomere_reads.summary.txt`: the reads and their coverage, the telomeric reads of each class, and the telomere length per haploid genome and per chromosome end.
+  - `<sample>.telomere_reads.reads.tsv`: one line per telomeric read: its length, telomere bases, strand, the bases before and after its arrays, satellite bases on each side and its class. `<sample>.telomere_reads.telo_reads.fa.gz`: the reads themselves.
+  - `<sample>.telomere_reads.classes.tsv`: the reads of each class by where they land on the final assembly: at a telomere array at a sequence end (`end_array`), at an array inside a sequence (`internal_array`), at a sequence end with no array (`sequence_end`), inside a sequence with no array (`inside`), or not aligned (`unaligned`).
+  - `<sample>.telomere_reads.arrays.tsv`: one line per telomere array of the final assembly, with the telomeric reads that land at it, by class.
+  - `<sample>.telomere_reads.anchors.tsv`: one line per telomeric read: where its telomere lands, the nearest array of the final assembly, and the read's other alignments.
 
 </details>
 
 **Rescue from the other haplotype.** hifiasm's phasing can leave a block out of one haplotype although both chromosome copies carry it. A stretch of the other haplotype of 10 kb or more between two unique anchors (or an anchor and the contig end), at least half of it unaligned to the assembly, is taken in when the median read count of its 21-mers lies at the homozygous peak (0.75-1.5 times it: on both chromosome copies), less than half of it is satellite (with `--satellite_fasta`), and it is not a copy of a stretch already taken. It fills a gap between collinear anchors in one chromosome, or becomes a new unlocalized or unplaced piece.
+
+**Telomeres in the reads.** Most telomeric reads should be `telomere only` and land at an `end_array`: reads from chromosome ends, at the ends the assembly caps. Then look at what is left:
+
+- **A telomere array inside a chromosome** (an `internal` or `internal_at_gap` line of `arrays.tsv`). Head-to-head junction reads that land there show a fusion of two chromosome ends in the sequenced genome; interstitial-candidate reads show a telomere repeat that really sits inside the chromosome. An internal array with no reads at all, in a sample whose chromosome ends have reads, has no read support: check it in the contact map.
+- **Head-to-head junction reads at an end array**, whose other alignment (in `anchors.tsv`) is another chromosome end: the two ends are fused in at least one of the sequenced chromosome copies, but the assembly keeps them apart.
+- **Reads at a `sequence_end`**: the chromosome end has telomere in the reads but none in the assembly, which lost or trimmed the array there.
+- **Reads `inside` a chromosome with no array**: a telomere repeat the assembly lacks, or reads that align badly. Short runs of a short repeat such as `TTAGG` also turn up by chance: a read from a real array carries hundreds of telomere bases or more (`telomere_bp` in `anchors.tsv`).
+- **Palindromic head-to-head reads** are a known PacBio artefact, not evidence of a fusion.
+
+The telomere length per chromosome end is a rough mean: it counts runs of exact copies only, and relies on the k-mer genome size and on the number of chromosomes of the final assembly.
 
 ### MultiQC
 

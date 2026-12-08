@@ -105,7 +105,8 @@
 <text transform="translate(2936,456) rotate(-40)" font-size="17" fill="#222">names by size</text>
 <circle cx="3000" cy="480" r="13" fill="white" stroke="#666" stroke-width="4" stroke-dasharray="5 3"/>
 <text transform="translate(3006,456) rotate(-40)" font-size="17" fill="#666" font-style="italic">rescue from hap2</text>
-<text x="3000" y="608" font-size="15" fill="#555" text-anchor="middle">rescue: when hap1 or hap2 is scaffolded</text>
+<text x="3050" y="524" font-size="15" fill="#555" text-anchor="end">rescue: when hap1 or hap2 is scaffolded</text>
+<path d="M 3080 480 L 3116 624 L 3364 624 L 3400 480" fill="none" stroke="#9E9E9E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="18 10"/>
 <path d="M 3080 480 L 3116 384 L 3364 384 L 3400 480" fill="none" stroke="#24B064" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 3080 480 L 3116 432 L 3364 432 L 3400 480" fill="none" stroke="#24B064" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 3080 480 L 3116 528 L 3364 528 L 3400 480" fill="none" stroke="#24B064" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
@@ -120,6 +121,8 @@
 <text x="3180" y="516" font-size="17" fill="#222" text-anchor="start">Merqury</text>
 <circle cx="3160" cy="576" r="13" fill="white" stroke="#222" stroke-width="4"/>
 <text x="3180" y="564" font-size="17" fill="#222" text-anchor="start">ideogram</text>
+<circle cx="3160" cy="624" r="13" fill="white" stroke="#666" stroke-width="4" stroke-dasharray="5 3"/>
+<text x="3180" y="612" font-size="17" fill="#666" text-anchor="start" font-style="italic">telomere reads (auto)</text>
 <circle cx="3470" cy="480" r="17" fill="white" stroke="#222" stroke-width="4"/>
 <text transform="translate(3476,456) rotate(-40)" font-size="17" fill="#222">MultiQC</text>
 <line x1="60" y1="870" x2="120" y2="870" stroke="#3F8FD2" stroke-width="14" stroke-linecap="round"/>
