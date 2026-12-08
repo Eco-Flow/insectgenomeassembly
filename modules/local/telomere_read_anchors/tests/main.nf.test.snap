@@ -1,0 +1,148 @@
+{
+    "V. germanica telomeric reads on the reference": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.anchors.tsv:md5,44474c9e5e412985876f874db20e63ef"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.arrays.tsv:md5,06284db8003877abe6021280fbf28f97"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.classes.tsv:md5,8e30fd4ca69834ddd66fab80a764ae2a"
+                    ]
+                ],
+                "3": [
+                    [
+                        "TELOMERE_READ_ANCHORS",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "anchors": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.anchors.tsv:md5,44474c9e5e412985876f874db20e63ef"
+                    ]
+                ],
+                "arrays": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.arrays.tsv:md5,06284db8003877abe6021280fbf28f97"
+                    ]
+                ],
+                "classes": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.classes.tsv:md5,8e30fd4ca69834ddd66fab80a764ae2a"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "TELOMERE_READ_ANCHORS",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-08T17:45:52.682697",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.anchors.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.arrays.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.classes.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        "TELOMERE_READ_ANCHORS",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "anchors": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.anchors.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "arrays": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.arrays.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "classes": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.classes.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "TELOMERE_READ_ANCHORS",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-08T17:46:21.399682",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}

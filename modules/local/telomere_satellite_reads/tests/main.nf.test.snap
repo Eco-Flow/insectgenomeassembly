@@ -1,0 +1,148 @@
+{
+    "V. germanica HiFi reads": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.summary.txt:md5,7799fb0623da4cc93b17478f96968702"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.reads.tsv:md5,016a925372530449ab02c77669716053"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.telo_reads.fa.gz:md5,9b46d7b3683de82c91176768afb2d91a"
+                    ]
+                ],
+                "3": [
+                    [
+                        "TELOMERE_SATELLITE_READS",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.telo_reads.fa.gz:md5,9b46d7b3683de82c91176768afb2d91a"
+                    ]
+                ],
+                "reads_tsv": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.reads.tsv:md5,016a925372530449ab02c77669716053"
+                    ]
+                ],
+                "summary": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.summary.txt:md5,7799fb0623da4cc93b17478f96968702"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "TELOMERE_SATELLITE_READS",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-08T17:44:36.537746",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    },
+    "stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.summary.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.reads.tsv:md5,6bd3f79e68e24b7920607e96e416a68f"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.telo_reads.fa.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "3": [
+                    [
+                        "TELOMERE_SATELLITE_READS",
+                        "python",
+                        "3.12.2"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.telo_reads.fa.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                    ]
+                ],
+                "reads_tsv": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.reads.tsv:md5,6bd3f79e68e24b7920607e96e416a68f"
+                    ]
+                ],
+                "summary": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.telomere_reads.summary.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "TELOMERE_SATELLITE_READS",
+                        "python",
+                        "3.12.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-08T17:44:59.839467",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.6"
+        }
+    }
+}
