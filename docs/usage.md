@@ -126,6 +126,13 @@ Most flies (Diptera) have no short telomere repeat at all; for them the telomere
 
 If you know the repeat of your species or of a close relative, give it. A published assembly shows it: the last few hundred bases of most of its chromosomes are copies of it (the G-rich strand), and the first few hundred are copies of its reverse complement (the C-rich strand). If you do not know it, or want to check it, give `--telomere_motif auto`.
 
+After the contig assembly, the pipeline checks the repeat on the HiFi-only primary contigs (`contigs/<sample>/qc/telomeres/`) and prints a warning in two cases:
+
+- **more arrays at contig ends are the wrong way round than contig ends are capped**: the repeat was probably given on the C-rich strand. The warning gives its reverse complement, the repeat to give instead;
+- **no contig end is capped**: the repeat is probably not your species' one. Most flies have no short telomere repeat, so for them this is expected.
+
+The run carries on either way: the assembly is still made, but the curation cannot use telomeres to find chromosome ends. To run again with the right repeat, add `-resume`: the read and k-mer steps are reused, while hifiasm and everything after it run again, as they use the repeat.
+
 #### Finding the repeat with `--telomere_motif auto`
 
 A HiFi read from the end of a chromosome stops where the DNA molecule stops, so the telomere array runs to one end of the read. With `--telomere_motif auto`, the pipeline searches both ends of the first 200,000 HiFi reads of each sample for tandem arrays of a 5 to 12 bp unit. A telomere array is always on the same strand when read from the end of the read inwards, while a satellite array that a read happens to end in is found on either strand, so each repeat is scored by its read ends on one strand minus those on the other, and the repeat with the best score is taken. This takes a minute or two, before the assembly starts.
