@@ -113,7 +113,7 @@ Telomeres, the ends of chromosomes, are long arrays of a short repeat. The pipel
 
 With the wrong repeat the pipeline still makes an assembly, but it finds no telomeres: the curation loses its strongest evidence for where chromosomes end, and the reports show no capped chromosomes.
 
-Give the repeat with `--telomere_motif`, as one copy of the unit on the G-rich strand (for example `TTAGG`). The default, `TTAGG`, is the ancestral insect repeat, kept in most orders, but many insects have another one. Some examples from public chromosome-level assemblies:
+Give the repeat with `--telomere_motif`, as one copy of the unit on the G-rich strand (for example `TTAGG`). Where the unit starts does not matter (`TTAGG`, `TAGGT` and `AGGTT` find the same arrays), but the strand does: the pipeline tells the start of a chromosome from its end by the strand the repeat is on, so with the other strand (`CCTAA` for `TTAGG`) every array at a sequence end is counted as the wrong way round (`wrong_orientation_end_arrays` in the contig QC) and no end is taken as capped. The default, `TTAGG`, is the ancestral insect repeat, kept in most orders, but many insects have another one. Some examples from public chromosome-level assemblies:
 
 | Species                                     | Telomere repeat |
 | ------------------------------------------- | --------------- |
@@ -124,7 +124,7 @@ Give the repeat with `--telomere_motif`, as one copy of the unit on the G-rich s
 
 Most flies (Diptera) have no short telomere repeat at all; for them the telomere steps find nothing, whatever the setting.
 
-If you know the repeat of your species or of a close relative, give it. A published assembly shows it: the first few hundred bases of most of its chromosomes, or the reverse complement of their last few hundred, are copies of it. If you do not know it, or want to check it, give `--telomere_motif auto`.
+If you know the repeat of your species or of a close relative, give it. A published assembly shows it: the last few hundred bases of most of its chromosomes are copies of it (the G-rich strand), and the first few hundred are copies of its reverse complement (the C-rich strand). If you do not know it, or want to check it, give `--telomere_motif auto`.
 
 #### Finding the repeat with `--telomere_motif auto`
 
@@ -167,7 +167,7 @@ The curation asks whether telomere-capped contig ends that Hi-C links are chromo
 
 ### Telomeres in the reads
 
-The telomere steps above look at the assembly. `--telomere_reads` looks at the HiFi reads themselves, the most direct evidence for or against what the assembly shows. Every read with three or more tandem copies of the telomere repeat is put in a class:
+The telomere steps above look at the assembly. `--telomere_reads` looks at the HiFi reads themselves, the most direct evidence for or against what the assembly shows. Every read with three or more tandem copies of the telomere repeat (the one set by `--telomere_motif`, or found with `--telomere_motif auto`; `--telomere_reads` only sets when this check runs) is put in a class:
 
 - **telomere only**: the usual case, a read from a chromosome end;
 - **head-to-head junction**: an array on one strand followed by an array on the other in the same read (G-rich, then C-rich). This is what a real fusion of two chromosome ends looks like. When the sequence on the two sides is a mirror copy, the read is classed instead as a likely sequencing artefact (a PacBio palindrome);
