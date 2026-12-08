@@ -185,8 +185,11 @@ workflow FINALISE {
     TELOMERE_IDEOGRAM(ch_final.agp.join(ch_telomeres).join(ch_satellite))
 
     emit:
-    fasta         = FINAL_ASSEMBLY.out.fasta      // channel: [ val(meta), path(fasta.gz) ]
-    agp           = FINAL_ASSEMBLY.out.agp        // channel: [ val(meta), path(agp) ]
-    summary       = ASSEMBLY_COMPARE.out.summary  // channel: [ val(meta), path(tsv) ]
-    multiqc_files = ch_multiqc_files              // channel: [ path(file) ]
+    fasta         = FINAL_ASSEMBLY.out.fasta          // channel: [ val(meta), path(fasta.gz) ]
+    uncompressed  = ch_final_fasta                    // channel: [ val(meta), path(fasta) ]
+    agp           = FINAL_ASSEMBLY.out.agp            // channel: [ val(meta), path(agp) ]
+    names         = FINAL_ASSEMBLY.out.names          // channel: [ val(meta), path(tsv) ]
+    telomeres     = CONTIG_TELOMERES_FINAL.out.bed    // channel: [ val(meta), path(bed) ]; telomere arrays
+    summary       = ASSEMBLY_COMPARE.out.summary      // channel: [ val(meta), path(tsv) ]
+    multiqc_files = ch_multiqc_files                  // channel: [ path(file) ]
 }

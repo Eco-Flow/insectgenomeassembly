@@ -1,0 +1,67 @@
+nextflow_process {
+
+    name "Test Process TELOMERE_SATELLITE_READS"
+    script "../main.nf"
+    process "TELOMERE_SATELLITE_READS"
+
+    tag "modules"
+    tag "modules_local"
+    tag "telomere_satellite_reads"
+
+    // The test reads come from two V. germanica chromosomes (7.1 Mb, 4 ends), whose telomere repeat is TTGCGTCTGGG
+    test("V. germanica HiFi reads") {
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test' ],
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reads/vger_2chr_hifi_run1.fastq.gz', checkIfExists: true),
+                    'TTGCGTCTGGG',
+                    7142344,
+                    4
+                ])
+                input[1] = []
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.summary[0][1]).readLines().any { line -> line ==~ /reads with >= 3 tandem TTGCGTCTGGG: [1-9]\d*/ } },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test' ],
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reads/vger_2chr_hifi_run1.fastq.gz', checkIfExists: true),
+                    'TTGCGTCTGGG',
+                    7142344,
+                    4
+                ])
+                input[1] = []
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

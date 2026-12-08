@@ -23,6 +23,8 @@ nextflow_pipeline {
             assertAll(
                 // --telomere_motif auto finds the V. germanica repeat in the test reads
                 { assert path("$outputDir/reads/telomere_motif/vger_2chr/vger_2chr.telomere_motif.txt").text.trim() == 'TTGCGTCTGGG' },
+                // --telomere_reads always: telomeric reads found and mapped to the final assembly
+                { assert path("$outputDir/final/vger_2chr/qc/telomere_reads/vger_2chr.telomere_reads.classes.tsv").readLines().any { line -> line ==~ /telomere_only\t[1-9].*/ } },
                 { assert snapshot(
                     // pipeline versions.yml file for multiqc from which Nextflow version is removed because we test pipelines on multiple Nextflow versions
                     removeNextflowVersion("$outputDir/pipeline_info/insectgenomeassembly_software_mqc_versions.yml"),

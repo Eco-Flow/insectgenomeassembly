@@ -12,6 +12,7 @@ include { CONTIG_QC              } from '../subworkflows/local/contig_qc'
 include { HIC_SCAFFOLDING        } from '../subworkflows/local/hic_scaffolding'
 include { CURATION               } from '../subworkflows/local/curation'
 include { FINALISE               } from '../subworkflows/local/finalise'
+include { TELOMERE_READS         } from '../subworkflows/local/telomere_reads'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
@@ -165,6 +166,23 @@ workflow INSECTGENOMEASSEMBLY {
         params.skip_merqury,
     )
     ch_multiqc_files = ch_multiqc_files.mix(FINALISE.out.multiqc_files)
+
+    //
+    // SUBWORKFLOW: optionally, the HiFi reads that carry the telomere repeat, mapped to the final assembly: fusions and
+    // interstitial telomeres seen in single reads, and the telomere length per chromosome end
+    //
+    if (params.telomere_reads != 'never') {
+        TELOMERE_READS(
+            PREPARE_READS.out.hifi,
+            FINALISE.out.uncompressed,
+            FINALISE.out.names,
+            FINALISE.out.telomeres,
+            KMER_PROFILE.out.genome_size,
+            ch_telomere_motif,
+            params.satellite_fasta,
+            params.telomere_reads,
+        )
+    }
 
     //
     // Collate and save software versions
