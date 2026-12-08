@@ -167,6 +167,12 @@ To review the layout, open `curation/<sample>/maps/<sample>.curated_JBAT.hic` in
   - `<sample>.final.summary.tsv`, `.chromosomes.tsv`: size, scaffold and contig N50, gaps, chromosomes and their sizes, the share of the assembly in chromosomes, telomere-capped ends and T2T chromosomes, internal telomere arrays, where the satellite sits, and on which sequences the complete BUSCO genes lie; then one row per chromosome.
   - `<sample>.final.telomeres.txt`, `.bed`, `<sample>.final.seqkit.tsv`, `busco/`, `merqury/`: the contig QC, on the final assembly.
   - `<sample>.final.ideogram.png` (and `.pdf`): one bar per chromosome, with telomere caps, internal arrays, satellite and gaps; sequence from the other haplotype in green.
+- `final/<sample>/joined/`: the joined version, when the final assembly has an unlocalized piece of 50 kb or more (not with `--skip_joined_assembly`).
+  - `<sample>.joins.tsv`: every unlocalized piece considered, joined or not. For a joined piece: where it went (the `start` or `end` of its chromosome) and its orientation, its Hi-C contacts there, those of the best other place for it, and a note. For a piece not joined: why.
+  - `<sample>.joined.fa.gz`: the final assembly with those pieces joined to their chromosomes, with 100-bp gaps. The names are those of the final assembly: a chromosome keeps its name and holds the pieces joined to it, which no longer appear on their own. Only written when a piece is joined.
+  - `<sample>.joined.agp`: how it is built from the contigs, as `<sample>.agp`.
+  - `<sample>.joined.hic`: its contact map, for Juicebox.
+  - `qc/<sample>.joined.telomeres.txt`, `.bed`: its telomere-capped ends and telomere-to-telomere chromosomes.
 - `final/<sample>/qc/telomere_reads/`: with `--telomere_reads`, when it runs (by default, when the final assembly has a telomere array inside a sequence).
   - `<sample>.telomere_reads.summary.txt`: the reads and their coverage, the telomeric reads of each class, and the telomere length per haploid genome and per chromosome end.
   - `<sample>.telomere_reads.reads.tsv`: one line per telomeric read: its length, telomere bases, strand, the bases before and after its arrays, satellite bases on each side and its class. `<sample>.telomere_reads.telo_reads.fa.gz`: the reads themselves.
@@ -177,6 +183,14 @@ To review the layout, open `curation/<sample>/maps/<sample>.curated_JBAT.hic` in
 </details>
 
 **Rescue from the other haplotype.** hifiasm's phasing can leave a block out of one haplotype although both chromosome copies carry it. A stretch of the other haplotype of 10 kb or more between two unique anchors (or an anchor and the contig end), at least half of it unaligned to the assembly, is taken in when the median read count of its 21-mers lies at the homozygous peak (0.75-1.5 times it: on both chromosome copies), less than half of it is satellite (with `--satellite_fasta`), and it is not a copy of a stretch already taken. It fills a gap between collinear anchors in one chromosome, or becomes a new unlocalized or unplaced piece.
+
+**The joined version.** Use the final assembly unless you have checked a join. A join is better supported when:
+
+- it rests on many contacts;
+- the next best place for the piece has far fewer, for example under half;
+- on the joined contact map, the piece's contact with its chromosome is strongest next to the join and fades with distance from it, as along the rest of the chromosome.
+
+A piece that lights up evenly across the whole chromosome, or most strongly away from the join, may belong elsewhere in it, or the other way round. For a piece with a telomere, the telomere sets the orientation, and the note says when the Hi-C contacts favour the other one. That can happen when the piece repeats sequence already at the chromosome's end, where no Hi-C read maps uniquely. In the test data, for example, the piece that carries chr02's second telomere starts with 27 kb that chr02 also ends with.
 
 **Telomeres in the reads.** Most telomeric reads should be `telomere only` and land at an `end_array`: reads from chromosome ends, at the ends the assembly caps. Then look at what is left:
 

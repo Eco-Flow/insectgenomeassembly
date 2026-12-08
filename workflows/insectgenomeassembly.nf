@@ -12,6 +12,7 @@ include { CONTIG_QC              } from '../subworkflows/local/contig_qc'
 include { HIC_SCAFFOLDING        } from '../subworkflows/local/hic_scaffolding'
 include { CURATION               } from '../subworkflows/local/curation'
 include { FINALISE               } from '../subworkflows/local/finalise'
+include { JOINED_ASSEMBLY        } from '../subworkflows/local/joined_assembly'
 include { TELOMERE_READS         } from '../subworkflows/local/telomere_reads'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
@@ -166,6 +167,23 @@ workflow INSECTGENOMEASSEMBLY {
         params.skip_merqury,
     )
     ch_multiqc_files = ch_multiqc_files.mix(FINALISE.out.multiqc_files)
+
+    //
+    // SUBWORKFLOW: a second version of the final assembly, with each unlocalized piece joined to its chromosome where
+    // the Hi-C contacts point, for review
+    //
+    if (!params.skip_joined_assembly) {
+        JOINED_ASSEMBLY(
+            FINALISE.out.uncompressed,
+            FINALISE.out.agp,
+            FINALISE.out.names,
+            FINALISE.out.telomeres,
+            FINALISE.out.map_links,
+            HIC_SCAFFOLDING.out.contigs_fai,
+            HIC_SCAFFOLDING.out.yahs_bin,
+            ch_telomere_motif,
+        )
+    }
 
     //
     // SUBWORKFLOW: optionally, the HiFi reads that carry the telomere repeat, mapped to the final assembly: fusions and

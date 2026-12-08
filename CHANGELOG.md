@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [#27](https://github.com/Eco-Flow/insectgenomeassembly/pull/27) - A warning when the telomere repeat looks wrong, from the HiFi-only primary contigs: when more arrays at contig ends are the wrong way round than ends are capped (the repeat given on the C-rich strand; the warning gives its reverse complement), or when no contig end is capped.
 
+- [#29](https://github.com/Eco-Flow/insectgenomeassembly/pull/29) - A joined version of the final assembly (`final/<sample>/joined/`, #14), for review beside the final assembly, which does not change: each unlocalized piece of 50 kb or more joined to its chromosome where the Hi-C contacts point, telomeres facing out (`joined_assembly.py`), with the evidence for each join (`<sample>.joins.tsv`), a contact map, telomere QC and a warning. `--skip_joined_assembly` turns it off.
+
 ### `Fixed`
 
 ### `Dependencies`
