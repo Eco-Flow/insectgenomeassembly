@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [#25](https://github.com/Eco-Flow/insectgenomeassembly/pull/25) - A note at the top of every Python script that it was generated with the help of Claude (Anthropic).
 
+- [#26](https://github.com/Eco-Flow/insectgenomeassembly/pull/26) - A pipeline test of `--purge_dups` (`tests/purge_dups.nf.test`, #17), which scaffolds the purged contigs and runs only with containers; with conda it checks instead that the pipeline stops at the start. The CI tells the tests their profile in `NFT_PROFILE`.
+
 - [#27](https://github.com/Eco-Flow/insectgenomeassembly/pull/27) - A warning when the telomere repeat looks wrong, from the HiFi-only primary contigs: when more arrays at contig ends are the wrong way round than ends are capped (the repeat given on the C-rich strand; the warning gives its reverse complement), or when no contig end is capped.
 
 ### `Fixed`
