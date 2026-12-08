@@ -128,14 +128,14 @@ If you know the repeat of your species or of a close relative, give it. A publis
 
 #### Finding the repeat with `--telomere_motif auto`
 
-A HiFi read from the end of a chromosome stops where the DNA molecule stops, so the telomere array runs to one end of the read. With `--telomere_motif auto`, the pipeline searches both ends of the first 200,000 HiFi reads of each sample for tandem arrays of a 5 to 12 bp unit, and takes the repeat found at the most read ends. A telomere array is always on the same strand when read from the end of the read inwards, while a satellite array that a read happens to end in is found on either strand, so the score counts the read ends on one strand minus those on the other. This takes a few minutes, before the assembly starts.
+A HiFi read from the end of a chromosome stops where the DNA molecule stops, so the telomere array runs to one end of the read. With `--telomere_motif auto`, the pipeline searches both ends of the first 200,000 HiFi reads of each sample for tandem arrays of a 5 to 12 bp unit. A telomere array is always on the same strand when read from the end of the read inwards, while a satellite array that a read happens to end in is found on either strand, so each repeat is scored by its read ends on one strand minus those on the other, and the repeat with the best score is taken. This takes a minute or two, before the assembly starts.
 
 The result is in `reads/telomere_motif/<sample>/` (see the [output documentation](output.md#reads)), and the repeat used is printed in the pipeline's log. Check the candidates table:
 
-- the chosen repeat should be at many read ends (tens to hundreds; roughly the number of chromosome ends times the coverage of the reads searched), with nearly all of them on one strand (`share_same_strand` near 1);
+- the chosen repeat should be at many read ends, with nearly all of them on one strand (`share_same_strand` near 1). In our tests there was about one telomeric read end for every two to four chromosome ends at each fold of coverage searched: tens to hundreds for a typical insect genome;
 - it should score well above the next candidate.
 
-Telomeric reads are scarce in HiFi data, at most a few per chromosome end for each fold of coverage, so for a large genome (over about 1 Gb) the first 200,000 reads may hold only a handful. To search more, set `--max-reads` for the `FIND_TELOMERE_MOTIF` process with `ext.args` in a custom config, for example `--max-reads 1000000`.
+As telomeric reads are that scarce, for a large genome (over about 1 Gb) the first 200,000 reads may hold only a handful. To search more, set `--max-reads` for the `FIND_TELOMERE_MOTIF` process with `ext.args` in a custom config, for example `--max-reads 1000000`.
 
 The pipeline takes one repeat for the whole run. If the samples of a run give different repeats, it stops: run them separately, or give the repeat. If no repeat is found for a sample, the pipeline warns and uses the repeat of the other samples, or `TTAGG`.
 
