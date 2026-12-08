@@ -1,0 +1,72 @@
+nextflow_pipeline {
+
+    name "Test pipeline: purge_dups"
+    script "../main.nf"
+    tag "pipeline"
+    tag "purge_dups"
+
+    // purge_dups runs only with containers: its conda build crashes, so the nf-core purge_dups modules refuse conda,
+    // and with a conda or mamba profile the pipeline stops at the start. nf-test cannot tell which profile it runs
+    // under, so the CI gives it in NFT_PROFILE (.github/workflows/nf-test.yml). Locally, with conda, set it too:
+    //     NFT_PROFILE=conda nf-test test tests/purge_dups.nf.test --profile +conda
+    def conda = (System.getenv('NFT_PROFILE') ?: '').tokenize(',+').intersect(['conda', 'mamba'])
+
+    if (!conda) {
+
+        test("-profile test --purge_dups --contig_set primary_purged") {
+
+            when {
+                params {
+                    outdir = "$outputDir"
+                    purge_dups = true
+                    // scaffold and curate the purged contigs, so that they go through the rest of the pipeline
+                    contig_set = 'primary_purged'
+                    // the default test covers these: left out here to keep this one quick
+                    telomere_motif = 'TTGCGTCTGGG'
+                    skip_fastqc = true
+                    skip_nanoplot = true
+                    skip_busco = true
+                }
+            }
+
+            then {
+                // as in default.nf.test
+                def stable_path = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}', 'multiqc/multiqc_plots', 'multiqc/multiqc_plots/**'])
+                def stable_content = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+                // the contig QC table: one row per contig set
+                def qc_table = path("$outputDir/contigs/vger_2chr/vger_2chr.contig_qc.tsv").readLines()
+                assert workflow.success
+                assertAll(
+                    { assert stable_path.contains('contigs/vger_2chr/vger_2chr.primary_purged.fasta.gz') },
+                    { assert qc_table.any { line -> line.startsWith('primary_purged\t') } },
+                    { assert path("$outputDir/contigs/vger_2chr/vger_2chr.chosen_contig_set.txt").text.startsWith('primary_purged\t') },
+                    { assert snapshot(
+                        removeNextflowVersion("$outputDir/pipeline_info/insectgenomeassembly_software_mqc_versions.yml"),
+                        stable_path,
+                        stable_content
+                    ).match() }
+                )
+            }
+        }
+
+    } else {
+
+        test("-profile test,conda --purge_dups stops at the start") {
+
+            when {
+                params {
+                    outdir = "$outputDir"
+                    purge_dups = true
+                }
+            }
+
+            then {
+                assertAll(
+                    { assert workflow.failed },
+                    { assert workflow.trace.tasks().size() == 0 },
+                    { assert (workflow.stdout + workflow.stderr).any { line -> line.contains('--purge_dups needs containers') } }
+                )
+            }
+        }
+    }
+}
