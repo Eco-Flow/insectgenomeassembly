@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Find the telomere repeat of a genome from its long reads (PacBio HiFi), before any assembly.
 
 A read from a chromosome end stops where the DNA molecule stops, so its telomere array runs to one end of the read.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """One bar per chromosome (or scaffold) showing where the telomere arrays and the 296-bp satellite sit, with the
 assembly gaps or contig joins. Works on the old assembly, on YaHS scaffolds before curation and on the final chromosomes,
 so the three can be compared at the same scale.

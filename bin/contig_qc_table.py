@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Collect the QC of a sample's contig sets into one table, and choose the set to scaffold.
 
 Reads, from --dir, the files named after each contig set (<sample>.<set>.*):

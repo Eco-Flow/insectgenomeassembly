@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Are the unplaced contigs copies of sequence already in the chromosomes (a duplicated chromosome end, or a haplotig left
 in hap1), or sequence the chromosomes lack? For each unplaced contig (or cut piece): the share of its non-satellite
 sequence covered by alignments of >= --min-id identity to the placed contigs, their bp-weighted identity, and the placed

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Old vs new assembly side by side: size, scaffold and contig N50/L50/N90, gaps, chromosomes (count, sizes, share of the
 assembly), telomere caps and complete (T2T) chromosomes, internal telomere arrays, and where the 296-bp satellite sits.
 Each assembly is one argument, name=...,layout=...[,key=value...]:

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Chain rule (step 6e; added 11 Nov 2026, revised the same day after the first L. flavolineata run): put the chains of
 each Hi-C group in order by the contacts between their ends.
 

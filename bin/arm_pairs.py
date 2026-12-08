@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Step 6e, after pass 2: chromosome lines in different Hi-C groups that are the two arms of one chromosome.
 The grouping (6b) merges groups only while their contact score is >= 3. Two arms separated by a long centromeric satellite,
 which has no uniquely mapping reads, can score less and stay apart (V. crabro, 17 Nov 2026: the published chromosomes 1

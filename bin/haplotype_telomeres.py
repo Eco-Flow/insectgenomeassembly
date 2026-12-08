@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """HiFi-resolved evidence for fusions: telomere arrays inside contigs of either haplotype, and the capped hap1 ends that
 Hi-C links, looked up in hap2. An array inside a hap2 contig whose two flanks align to two different capped hap1 ends is a
 fusion assembled through on one homologue, with the other homologue unfused (hap1).
