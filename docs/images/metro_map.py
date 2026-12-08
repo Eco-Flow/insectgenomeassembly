@@ -63,7 +63,7 @@ def fan(x0, x1, tracks, colour=ASM, xs=None):
     """Steps that run at the same time: tracks at y offsets from the assembly line, split at x0 and joined at x1;
     tracks is a list of (offset, label, optional); the stations stand at xs"""
     xs = xs or x0 + 80
-    for dy, label, optional in tracks:
+    for dy, label, optional in sorted(tracks, key=lambda t: not t[2]):   # optional tracks first, under the others
         if dy:
             line([(x0, Y_ASM), (x0 + 36, Y_ASM + dy), (x1 - 36, Y_ASM + dy), (x1, Y_ASM)], OPT if optional else colour, dashed=optional)
     for dy, label, optional in tracks:
@@ -154,8 +154,10 @@ station(2790, Y_ASM, "layout applied")
 station(2860, Y_ASM, "mitogenome out")
 station(2930, Y_ASM, "names by size")
 station(3000, Y_ASM, "rescue from hap2", optional=True)
-note(3000, Y_ASM + 2 * STEP + 32, "rescue: when hap1 or hap2 is scaffolded")
-fan(3080, 3400, [(-2 * STEP, "final map", False), (-STEP, "BUSCO", False), (0, "seqkit, telomeres", False), (STEP, "Merqury", False), (2 * STEP, "ideogram", False)], xs=3160)
+note(3050, Y_ASM + 44, "rescue: when hap1 or hap2 is scaffolded", anchor="end")
+# the final QC; the telomeric HiFi reads mapped to the final assembly (optional, --telomere_reads)
+fan(3080, 3400, [(-2 * STEP, "final map", False), (-STEP, "BUSCO", False), (0, "seqkit, telomeres", False), (STEP, "Merqury", False), (2 * STEP, "ideogram", False),
+                 (3 * STEP, "telomere reads (auto)", True)], xs=3160)
 station(3470, Y_ASM, "MultiQC", big=True)
 
 # --- legend ---

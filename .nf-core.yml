@@ -19,6 +19,9 @@ lint:
     - manifest.homePage
   multiqc_config:
     - report_comment
+  # a regular expression's repeat count in a prototype helper (f-string braces), not a Jinja template string
+  template_strings:
+    - bin/telomere_satellite_reads.py
   files_exist:
     - CODE_OF_CONDUCT.md
     - assets/nf-core-insectgenomeassembly_logo_light.png

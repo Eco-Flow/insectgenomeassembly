@@ -1,0 +1,113 @@
+nextflow_process {
+
+    name "Test Process TELOMERE_READ_ANCHORS"
+    script "../main.nf"
+    process "TELOMERE_READ_ANCHORS"
+    config "./nextflow.config"
+
+    tag "modules"
+    tag "modules_local"
+    tag "telomere_read_anchors"
+    tag "telomere_satellite_reads"
+    tag "contig_telomeres"
+    tag "minimap2/align"
+
+    // The telomeric test reads, mapped to the two V. germanica chromosomes they come from, whose four ends carry
+    // telomere arrays: every read should land at one of them
+    setup {
+        run("TELOMERE_SATELLITE_READS") {
+            script "../../telomere_satellite_reads/main.nf"
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test' ],
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reads/vger_2chr_hifi_run1.fastq.gz', checkIfExists: true),
+                    'TTGCGTCTGGG',
+                    7142344,
+                    4
+                ])
+                input[1] = []
+                """
+            }
+        }
+        run("MINIMAP2_ALIGN") {
+            script "../../../nf-core/minimap2/align/main.nf"
+            process {
+                """
+                input[0] = TELOMERE_SATELLITE_READS.out.fasta
+                input[1] = [
+                    [ id:'reference' ],
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reference/vger_2chr_iyVesGerm1.1.fa.gz', checkIfExists: true)
+                ]
+                input[2] = false
+                input[3] = ''
+                input[4] = false
+                input[5] = false
+                """
+            }
+        }
+        run("CONTIG_TELOMERES") {
+            script "../../contig_telomeres/main.nf"
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test' ],
+                    file(params.pipelines_testdata_base_path + 'vespula_germanica_2chr/reference/vger_2chr_iyVesGerm1.1.fa.gz', checkIfExists: true)
+                ])
+                input[1] = 'TTGCGTCTGGG'
+                """
+            }
+        }
+    }
+
+    test("V. germanica telomeric reads on the reference") {
+
+        when {
+            process {
+                """
+                input[0] = TELOMERE_SATELLITE_READS.out.reads_tsv
+                    .join(MINIMAP2_ALIGN.out.paf)
+                    .join(CONTIG_TELOMERES.out.bed)
+                """
+            }
+        }
+
+        then {
+            def anchors = path(process.out.anchors[0][1]).readLines().drop(1)
+            assertAll(
+                { assert process.success },
+                { assert anchors.size() > 0 },
+                { assert anchors.every { line -> line.split('\t')[6] == 'end_array' } },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = channel.of([
+                    [ id:'test' ],
+                    file('reads_tsv'),
+                    file('paf'),
+                    file('telomeres_bed')
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

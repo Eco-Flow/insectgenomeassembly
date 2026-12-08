@@ -113,7 +113,7 @@ Telomeres, the ends of chromosomes, are long arrays of a short repeat. The pipel
 
 With the wrong repeat the pipeline still makes an assembly, but it finds no telomeres: the curation loses its strongest evidence for where chromosomes end, and the reports show no capped chromosomes.
 
-Give the repeat with `--telomere_motif`, as one copy of the unit on the G-rich strand (for example `TTAGG`). The default, `TTAGG`, is the ancestral insect repeat, kept in most orders, but many insects have another one. Some examples from public chromosome-level assemblies:
+Give the repeat with `--telomere_motif`, as one copy of the unit on the G-rich strand (for example `TTAGG`). Where the unit starts does not matter (`TTAGG`, `TAGGT` and `AGGTT` find the same arrays), but the strand does: the pipeline tells the start of a chromosome from its end by the strand the repeat is on, so with the other strand (`CCTAA` for `TTAGG`) every array at a sequence end is counted as the wrong way round (`wrong_orientation_end_arrays` in the contig QC) and no end is taken as capped. The default, `TTAGG`, is the ancestral insect repeat, kept in most orders, but many insects have another one. Some examples from public chromosome-level assemblies:
 
 | Species                                     | Telomere repeat |
 | ------------------------------------------- | --------------- |
@@ -124,7 +124,7 @@ Give the repeat with `--telomere_motif`, as one copy of the unit on the G-rich s
 
 Most flies (Diptera) have no short telomere repeat at all; for them the telomere steps find nothing, whatever the setting.
 
-If you know the repeat of your species or of a close relative, give it. A published assembly shows it: the first few hundred bases of most of its chromosomes, or the reverse complement of their last few hundred, are copies of it. If you do not know it, or want to check it, give `--telomere_motif auto`.
+If you know the repeat of your species or of a close relative, give it. A published assembly shows it: the last few hundred bases of most of its chromosomes are copies of it (the G-rich strand), and the first few hundred are copies of its reverse complement (the C-rich strand). If you do not know it, or want to check it, give `--telomere_motif auto`.
 
 #### Finding the repeat with `--telomere_motif auto`
 
@@ -164,6 +164,19 @@ Satellite arrays have no uniquely mapping Hi-C reads, so the curation must not r
 ### Fusions on one homologue
 
 The curation asks whether telomere-capped contig ends that Hi-C links are chromosome fusions. For a Hi-C-phased sample it can also look in the other haplotype (hap2, or hap1 when hap2 is scaffolded): a telomere array inside one of its contigs whose two flanks align to two capped ends of the scaffolded contigs is a fusion assembled through on one homologue, with the other homologue unfused. `--haplotype_fusion_check` sets when it runs: `auto` (the default) when Hi-C links a pair of capped ends or a contig of either haplotype carries a telomere array of 2 kb or more inside it, `always`, or `never`. The results are in `curation/<sample>/telomere_pairs/haplotype_telomeres.*`.
+
+### Telomeres in the reads
+
+The telomere steps above look at the assembly. `--telomere_reads` looks at the HiFi reads themselves, the most direct evidence for or against what the assembly shows. Every read with three or more tandem copies of the telomere repeat (the one set by `--telomere_motif`, or found with `--telomere_motif auto`; `--telomere_reads` only sets when this check runs) is put in a class:
+
+- **telomere only**: the usual case, a read from a chromosome end;
+- **head-to-head junction**: an array on one strand followed by an array on the other in the same read (G-rich, then C-rich). This is what a real fusion of two chromosome ends looks like. When the sequence on the two sides is a mirror copy, the read is classed instead as a likely sequencing artefact (a PacBio palindrome);
+- **interstitial candidate**: an array with 2 kb or more of other sequence on both sides, a telomere repeat inside a chromosome;
+- **satellite next to the telomere**: with `--satellite_fasta`, the satellite lies beyond the array, before it (subtelomeric) or on both sides.
+
+The telomeric reads are then mapped to the final assembly, and every telomere array of the final assembly is listed with the reads that land at it. The pipeline also estimates the mean telomere length per chromosome end, from the telomeric bases in the reads, the read coverage (read bases over the k-mer genome size) and the number of chromosome ends (two per chromosome of the final assembly). It counts runs of exact copies only, so take it as a rough figure.
+
+`--telomere_reads` sets when it runs: `auto` (the default) when the final assembly has a telomere array of 2 kb or more inside a sequence, which the reads can confirm or not; `always`, which also gives the telomere lengths of an assembly with no such array; or `never`. Each HiFi read is read once, on one CPU: a few minutes for a typical insect genome. The results are in `final/<sample>/qc/telomere_reads/`; the [output documentation](output.md#final-assembly) explains how to read them.
 
 ### Mitogenome
 
