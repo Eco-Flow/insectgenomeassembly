@@ -3,7 +3,9 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## v1.1.0dev - [unreleased]
+## v1.1.0 - [2026-12-09]
+
+Telomeres from the reads (the repeat found before the assembly, the telomeric reads mapped to the final assembly, a warning when the repeat looks wrong), a pipeline test of `--purge_dups`, and a joined version of the final assembly, for review beside it.
 
 ### `Added`
 
@@ -11,19 +13,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [#23](https://github.com/Eco-Flow/insectgenomeassembly/pull/23) - `--telomere_motif auto`: the telomere repeat found at the ends of the HiFi reads of each sample before the assembly (`find_telomere_motif.py`; output in `reads/telomere_motif/<sample>/`), and used by hifiasm and every telomere step. The default stays `TTAGG`. The test profile now finds the _Vespula germanica_ repeat this way. The usage documentation explains why the repeat matters and how to choose or check it, and the metro map shows the new step.
 
-- [#24](https://github.com/Eco-Flow/insectgenomeassembly/pull/24) - `--telomere_reads auto|always|never`: the HiFi reads with three or more tandem copies of the telomere repeat, classed as head-to-head junctions (what a real fusion looks like), interstitial candidates, satellite next to the telomere or telomere only, with the telomere length per chromosome end (`telomere_satellite_reads.py`, step 1b of the prototype kits); then mapped to the final assembly (minimap2), with each telomere array of the final assembly listed with the reads that land at it (`telomere_read_anchors.py`). `auto` runs it when the final assembly has a telomere array of 2 kb or more inside a sequence. Output in `final/<sample>/qc/telomere_reads/`; the test profile runs it.
+- [#24](https://github.com/Eco-Flow/insectgenomeassembly/pull/24) - `--telomere_reads auto|always|never`: the HiFi reads with three or more tandem copies of the telomere repeat, classed as head-to-head junctions (what a real fusion looks like), interstitial candidates, satellite next to the telomere or telomere only, with the telomere length per chromosome end (`telomere_satellite_reads.py`, step 1b of the prototype kits); then mapped to the final assembly (minimap2), with each telomere array of the final assembly listed with the reads that land at it (`telomere_read_anchors.py`). `auto` runs it when the final assembly has a telomere array of 2 kb or more inside a sequence. Output in `final/<sample>/qc/telomere_reads/`; the test profile runs it. The metro map shows it as an optional step, "telomere reads (auto)".
 
 - [#25](https://github.com/Eco-Flow/insectgenomeassembly/pull/25) - A note at the top of every Python script that it was generated with the help of Claude (Anthropic).
 
-- [#26](https://github.com/Eco-Flow/insectgenomeassembly/pull/26) - A pipeline test of `--purge_dups` (`tests/purge_dups.nf.test`, #17), which scaffolds the purged contigs and runs only with containers; with conda it checks instead that the pipeline stops at the start. The CI tells the tests their profile in `NFT_PROFILE`.
+- [#26](https://github.com/Eco-Flow/insectgenomeassembly/pull/26) - A pipeline test of `--purge_dups` (`tests/purge_dups.nf.test`, #17), which scaffolds the purged contigs and runs only with containers; with conda it checks instead that the pipeline stops at the start. The CI tells the tests their profile in `NFT_PROFILE`. `docs/CONTRIBUTING.md` lists the pipeline tests, with the command to run this one with conda.
 
 - [#27](https://github.com/Eco-Flow/insectgenomeassembly/pull/27) - A warning when the telomere repeat looks wrong, from the HiFi-only primary contigs: when more arrays at contig ends are the wrong way round than ends are capped (the repeat given on the C-rich strand; the warning gives its reverse complement), or when no contig end is capped.
 
-- [#29](https://github.com/Eco-Flow/insectgenomeassembly/pull/29) - A joined version of the final assembly (`final/<sample>/joined/`, #14), for review beside the final assembly, which does not change: each unlocalized piece of 50 kb or more joined to its chromosome where the Hi-C contacts point, telomeres facing out (`joined_assembly.py`), with the evidence for each join (`<sample>.joins.tsv`), a contact map, telomere QC and a warning. `--skip_joined_assembly` turns it off.
+- [#29](https://github.com/Eco-Flow/insectgenomeassembly/pull/29) - A joined version of the final assembly (`final/<sample>/joined/`, #14), for review beside the final assembly, which does not change: each unlocalized piece of 50 kb or more joined to its chromosome where the Hi-C contacts point, telomeres facing out (`joined_assembly.py`), with the evidence for each join (`<sample>.joins.tsv`), a contact map, telomere QC and a warning. `--skip_joined_assembly` turns it off. The metro map has a station for it, and now shows the inputs at the start of their lines, as nf-core metro maps do: the HiFi and Hi-C `fastq` files, the mitogenome FASTA (`--mito_fasta`) and the telomere repeat (`--telomere_motif`).
 
 ### `Fixed`
 
 ### `Dependencies`
+
+No tool is new or at a new version. The new steps run Python 3.12.2, as in 1.0.0.
 
 ### `Deprecated`
 
