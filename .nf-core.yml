@@ -38,7 +38,7 @@ template:
   name: insectgenomeassembly
   description: Chromosome-level genome assembly from PacBio HiFi and Hi-C reads, built for insect genomes
   author: Chris Wyatt
-  version: 1.1.0
+  version: 1.2.0dev
   force: true
   outdir: /Users/cwyatt/Documents/GitHub/insectgenomeassembly
   skip_features:
