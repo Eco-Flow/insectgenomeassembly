@@ -81,6 +81,18 @@ GitHub Actions runs the pipeline on this data to ensure it runs through and exit
 If there are any failures then the automated tests fail.
 These tests are run with the latest available version of Nextflow and the minimum required version specified in the pipeline code.
 
+The pipeline tests are in `tests/`:
+
+- `default.nf.test`: the test profile, end to end;
+- `haploid_stub.nf.test`: a haploid sample, as a stub run (no tools run, only the files are made);
+- `purge_dups.nf.test`: the test profile with `--purge_dups`, scaffolding the purged contigs.
+
+purge_dups runs only with containers (its conda build crashes), so `purge_dups.nf.test` needs to know the profile, which nf-test does not tell it. It reads it from the `NFT_PROFILE` environment variable, which the CI sets (`.github/workflows/nf-test.yml`). With `conda` or `mamba` in it, the test checks instead that the pipeline stops at the start, with a message saying why. Set it when you run this test locally with conda:
+
+```bash
+NFT_PROFILE=conda nf-test test tests/purge_dups.nf.test --profile +conda
+```
+
 ### Patch release
 
 > [!WARNING]

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Telomere arrays in an assembly (contigs or scaffolds).
 
 Arrays are >= 3 tandem copies of the motif (G-rich strand given) or its reverse complement, merged within 1 kb.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Generated with the help of Claude (Anthropic).
 """Convert BED files on contigs to Juicebox Assembly Tools coordinates (one chromosome called "assembly"),
 following the order and orientation in a .assembly file (YaHS out_JBAT.assembly or an edited review file).
 YaHS renames the pieces in out_JBAT.assembly (ctg00000001.1, ...); out_JBAT.liftover.agp, found next to it, maps

@@ -5,12 +5,15 @@
 */
 include { PREPARE_READS          } from '../subworkflows/local/prepare_reads'
 include { KMER_PROFILE           } from '../subworkflows/local/kmer_profile'
+include { TELOMERE_MOTIF         } from '../subworkflows/local/telomere_motif'
 include { CONTIG_ASSEMBLY        } from '../subworkflows/local/contig_assembly'
 include { PURGE_DUPS             } from '../subworkflows/local/purge_dups'
 include { CONTIG_QC              } from '../subworkflows/local/contig_qc'
 include { HIC_SCAFFOLDING        } from '../subworkflows/local/hic_scaffolding'
 include { CURATION               } from '../subworkflows/local/curation'
 include { FINALISE               } from '../subworkflows/local/finalise'
+include { JOINED_ASSEMBLY        } from '../subworkflows/local/joined_assembly'
+include { TELOMERE_READS         } from '../subworkflows/local/telomere_reads'
 include { MULTIQC                } from '../modules/nf-core/multiqc/main'
 include { paramsSummaryMap       } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc   } from '../subworkflows/nf-core/utils_nfcore_pipeline'
@@ -55,12 +58,23 @@ workflow INSECTGENOMEASSEMBLY {
     )
 
     //
+    // SUBWORKFLOW: The telomere repeat: --telomere_motif, or with --telomere_motif auto the one found at the ends of
+    // the HiFi reads
+    //
+    TELOMERE_MOTIF(
+        PREPARE_READS.out.hifi,
+        params.telomere_motif,
+    )
+    def ch_telomere_motif = TELOMERE_MOTIF.out.motif
+
+    //
     // SUBWORKFLOW: Contig assembly with hifiasm, phased with the Hi-C reads
     //
     CONTIG_ASSEMBLY(
         PREPARE_READS.out.hifi,
         PREPARE_READS.out.hic,
         params.ploidy,
+        ch_telomere_motif,
     )
 
     //
@@ -73,7 +87,7 @@ workflow INSECTGENOMEASSEMBLY {
             CONTIG_ASSEMBLY.out.contigs,
             PREPARE_READS.out.hifi,
             KMER_PROFILE.out.genome_size,
-            params.telomere_motif,
+            ch_telomere_motif,
             params.purge_dups_cutoffs,
         )
         ch_contig_sets = ch_contig_sets.mix(PURGE_DUPS.out.contigs)
@@ -87,7 +101,7 @@ workflow INSECTGENOMEASSEMBLY {
         PREPARE_READS.out.hifi,
         KMER_PROFILE.out.meryl_db,
         KMER_PROFILE.out.genome_size,
-        params.telomere_motif,
+        ch_telomere_motif,
         params.satellite_fasta,
         params.busco_lineage,
         params.busco_lineages_path,
@@ -121,7 +135,7 @@ workflow INSECTGENOMEASSEMBLY {
         HIC_SCAFFOLDING.out.jbat_liftover,
         CONTIG_ASSEMBLY.out.contigs,
         CONTIG_QC.out.telomeres_bed,
-        params.telomere_motif,
+        ch_telomere_motif,
         params.satellite_ranges,
         params.haplotype_fusion_check,
     )
@@ -146,13 +160,47 @@ workflow INSECTGENOMEASSEMBLY {
         params.satellite_fasta,
         params.min_chrom_length,
         params.kmer_size,
-        params.telomere_motif,
+        ch_telomere_motif,
         params.busco_lineage,
         params.busco_lineages_path,
         params.skip_busco,
         params.skip_merqury,
     )
     ch_multiqc_files = ch_multiqc_files.mix(FINALISE.out.multiqc_files)
+
+    //
+    // SUBWORKFLOW: a second version of the final assembly, with each unlocalized piece joined to its chromosome where
+    // the Hi-C contacts point, for review
+    //
+    if (!params.skip_joined_assembly) {
+        JOINED_ASSEMBLY(
+            FINALISE.out.uncompressed,
+            FINALISE.out.agp,
+            FINALISE.out.names,
+            FINALISE.out.telomeres,
+            FINALISE.out.map_links,
+            HIC_SCAFFOLDING.out.contigs_fai,
+            HIC_SCAFFOLDING.out.yahs_bin,
+            ch_telomere_motif,
+        )
+    }
+
+    //
+    // SUBWORKFLOW: optionally, the HiFi reads that carry the telomere repeat, mapped to the final assembly: fusions and
+    // interstitial telomeres seen in single reads, and the telomere length per chromosome end
+    //
+    if (params.telomere_reads != 'never') {
+        TELOMERE_READS(
+            PREPARE_READS.out.hifi,
+            FINALISE.out.uncompressed,
+            FINALISE.out.names,
+            FINALISE.out.telomeres,
+            KMER_PROFILE.out.genome_size,
+            ch_telomere_motif,
+            params.satellite_fasta,
+            params.telomere_reads,
+        )
+    }
 
     //
     // Collate and save software versions

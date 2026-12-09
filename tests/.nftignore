@@ -28,6 +28,7 @@ curation/*/layout/*.log
 curation/*/telomere_pairs/*.png
 curation/*/maps/*.hic
 final/*/*.hic
+final/*/joined/*.hic
 final/*/qc/*.{png,pdf}
 final/*/qc/busco/*.json
 final/*/qc/busco/short_summary.*.txt

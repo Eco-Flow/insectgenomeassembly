@@ -36,6 +36,9 @@
                 "CONTIG_TELOMERES_FINAL": {
                     "python": "3.12.2"
                 },
+                "CONTIG_TELOMERES_JOINED": {
+                    "python": "3.12.2"
+                },
                 "CURATED_TRACKS": {
                     "python": "3.12.2"
                 },
@@ -51,7 +54,13 @@
                 "FINAL_MAP_AGP": {
                     "python": "3.12.2"
                 },
+                "FINAL_MAP_AGP_JOINED": {
+                    "python": "3.12.2"
+                },
                 "FINAL_NAMES": {
+                    "python": "3.12.2"
+                },
+                "FIND_TELOMERE_MOTIF": {
                     "python": "3.12.2"
                 },
                 "GENOMESCOPE2": {
@@ -87,6 +96,9 @@
                 "HIFIASM_PRIMARY": {
                     "hifiasm": "0.25.0-r726"
                 },
+                "JOIN_UNLOCALIZED": {
+                    "python": "3.12.2"
+                },
                 "JUICERTOOLS_PRE_CURATED": {
                     "juicer_tools": "2.20.00"
                 },
@@ -94,6 +106,9 @@
                     "juicer_tools": "2.20.00"
                 },
                 "JUICERTOOLS_PRE_JBAT": {
+                    "juicer_tools": "2.20.00"
+                },
+                "JUICERTOOLS_PRE_JOINED": {
                     "juicer_tools": "2.20.00"
                 },
                 "JUICERTOOLS_PRE_SCAFFOLDS": {
@@ -118,6 +133,9 @@
                     "minimap2": "2.30-r1287"
                 },
                 "MINIMAP2_ALIGN_RESCUE": {
+                    "minimap2": "2.30-r1287"
+                },
+                "MINIMAP2_ALIGN_TELOMERE_READS": {
                     "minimap2": "2.30-r1287"
                 },
                 "MINIMAP2_ALIGN_UNPLACED": {
@@ -174,6 +192,12 @@
                 "TELOMERE_PAIRS": {
                     "python": "3.12.2"
                 },
+                "TELOMERE_READ_ANCHORS": {
+                    "python": "3.12.2"
+                },
+                "TELOMERE_SATELLITE_READS": {
+                    "python": "3.12.2"
+                },
                 "TRF": {
                     "trf": "4.09.1"
                 },
@@ -181,7 +205,7 @@
                     "python": "3.12.2"
                 },
                 "Workflow": {
-                    "Eco-Flow/insectgenomeassembly": "v1.0.0"
+                    "Eco-Flow/insectgenomeassembly": "v1.1.0"
                 },
                 "YAHS": {
                     "yahs": "1.2.2"
@@ -199,6 +223,9 @@
                     "yahs": "1.2.2"
                 },
                 "YAHS_JUICERPRE_JBAT": {
+                    "yahs": "1.2.2"
+                },
+                "YAHS_JUICERPRE_JOINED": {
                     "yahs": "1.2.2"
                 },
                 "YAHS_JUICERPRE_SCAFFOLDS": {
@@ -371,6 +398,14 @@
                 "curation/vger_2chr/tracks/vger_2chr.contigs.trf_periods.tsv",
                 "final",
                 "final/vger_2chr",
+                "final/vger_2chr/joined",
+                "final/vger_2chr/joined/qc",
+                "final/vger_2chr/joined/qc/vger_2chr.joined.telomeres.bed",
+                "final/vger_2chr/joined/qc/vger_2chr.joined.telomeres.txt",
+                "final/vger_2chr/joined/vger_2chr.joined.agp",
+                "final/vger_2chr/joined/vger_2chr.joined.fa.gz",
+                "final/vger_2chr/joined/vger_2chr.joined.hic",
+                "final/vger_2chr/joined/vger_2chr.joins.tsv",
                 "final/vger_2chr/naming",
                 "final/vger_2chr/naming/mito_scaffolds.txt",
                 "final/vger_2chr/naming/vger_2chr.named.names.tsv",
@@ -395,6 +430,13 @@
                 "final/vger_2chr/qc/merqury/vger_2chr.vger_2chr_pacbio_hifi.merged.hist.ploidy",
                 "final/vger_2chr/qc/merqury/vger_2chr_only.bed",
                 "final/vger_2chr/qc/merqury/vger_2chr_only.wig",
+                "final/vger_2chr/qc/telomere_reads",
+                "final/vger_2chr/qc/telomere_reads/vger_2chr.telomere_reads.anchors.tsv",
+                "final/vger_2chr/qc/telomere_reads/vger_2chr.telomere_reads.arrays.tsv",
+                "final/vger_2chr/qc/telomere_reads/vger_2chr.telomere_reads.classes.tsv",
+                "final/vger_2chr/qc/telomere_reads/vger_2chr.telomere_reads.reads.tsv",
+                "final/vger_2chr/qc/telomere_reads/vger_2chr.telomere_reads.summary.txt",
+                "final/vger_2chr/qc/telomere_reads/vger_2chr.telomere_reads.telo_reads.fa.gz",
                 "final/vger_2chr/qc/vger_2chr.final.chromosomes.tsv",
                 "final/vger_2chr/qc/vger_2chr.final.ideogram.pdf",
                 "final/vger_2chr/qc/vger_2chr.final.ideogram.png",
@@ -479,6 +521,11 @@
                 "reads/nanoplot/vger_2chr/vger_2chr_WeightedHistogramReadlength.html",
                 "reads/nanoplot/vger_2chr/vger_2chr_WeightedLogTransformed_HistogramReadlength.html",
                 "reads/nanoplot/vger_2chr/vger_2chr_Yield_By_Length.html",
+                "reads/telomere_motif",
+                "reads/telomere_motif/vger_2chr",
+                "reads/telomere_motif/vger_2chr/vger_2chr.telomere_motif.candidates.tsv",
+                "reads/telomere_motif/vger_2chr/vger_2chr.telomere_motif.log",
+                "reads/telomere_motif/vger_2chr/vger_2chr.telomere_motif.txt",
                 "scaffolds",
                 "scaffolds/vger_2chr",
                 "scaffolds/vger_2chr/hic",
@@ -598,6 +645,11 @@
                 "vger_2chr.contigs.telomeres.bed:md5,0cd349ac01b01a307d91c1bcc83f0e5c",
                 "vger_2chr.contigs.telomeres.txt:md5,2d57b85a6ac02a77116f7350065919b3",
                 "vger_2chr.contigs.trf_periods.tsv:md5,6fc6bce1821301d5b4e00c056eae7251",
+                "vger_2chr.joined.telomeres.bed:md5,2118f17c3282f1ef27ef9b9cdf63013d",
+                "vger_2chr.joined.telomeres.txt:md5,4c44f6fb6b7ac8d1f2873df208dfd5f8",
+                "vger_2chr.joined.agp:md5,0c6fdb5e5f1e4082c784594c1ce4f9d2",
+                "vger_2chr.joined.fa.gz:md5,370b7500bbd7caa9b68c7af8009dac07",
+                "vger_2chr.joins.tsv:md5,0c486f7ce649f34ec50aed1105282072",
                 "mito_scaffolds.txt:md5,20a7faccee37b60993af8f7774363a69",
                 "vger_2chr.named.names.tsv:md5,be1f7d85481a37e341b59bd132937c16",
                 "vger_2chr.final.merqury.completeness.stats:md5,f00f60d5c27341e00ac35f86d03481f6",
@@ -609,6 +661,12 @@
                 "vger_2chr.vger_2chr_pacbio_hifi.merged.hist.ploidy:md5,88f9be892afed41af3e6c4acc12737c0",
                 "vger_2chr_only.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "vger_2chr_only.wig:md5,e31829801dbeffbcd212e64e889ae495",
+                "vger_2chr.telomere_reads.anchors.tsv:md5,c4dcb50f3ec1acec7cc66a61ee7786f0",
+                "vger_2chr.telomere_reads.arrays.tsv:md5,a0890231ae7e01f553ccae674cc60c2a",
+                "vger_2chr.telomere_reads.classes.tsv:md5,52f690f83dab99409299edd5ce8d7fb8",
+                "vger_2chr.telomere_reads.reads.tsv:md5,0f6e27a33b6f8dfdb125ad78f5b4353f",
+                "vger_2chr.telomere_reads.summary.txt:md5,3be743c4789659769805202358fe479e",
+                "vger_2chr.telomere_reads.telo_reads.fa.gz:md5,688ca7380a58c66a725c0c2fe5c68929",
                 "vger_2chr.final.chromosomes.tsv:md5,e2142f5d9ba95f2fde442f30f7b5d84a",
                 "vger_2chr.final.seqkit.tsv:md5,ad73677fd24c39cc6edcc04295112e25",
                 "vger_2chr.final.summary.tsv:md5,108c3f953ac8b4d51d4d21c1541504cf",
@@ -654,6 +712,9 @@
                 "pair_by_orient_cis_ranges__100bp.txt:md5,bdaa6d755655d555cfb64b5dbe7809bf",
                 "pair_by_orient_cis_ranges__20Kb.txt:md5,17944afea8ba694d4a5222a89e1d0312",
                 "pair_types.txt:md5,e70a21dbd8a8e10a74134105f7343891",
+                "vger_2chr.telomere_motif.candidates.tsv:md5,0d32ae189264ca984835c499cde025bc",
+                "vger_2chr.telomere_motif.log:md5,7259d27366dcb49e1a846a3bcff0dbe1",
+                "vger_2chr.telomere_motif.txt:md5,3cd1a1eb5a5fca0f01b8b50f01050951",
                 "vger_2chr.out_JBAT.assembly:md5,4e7044e73e428ebaa08d62c9648e420f",
                 "vger_2chr.out_JBAT.chrom.sizes:md5,d9a725dd84628745b6f84dea59cfcb5f",
                 "vger_2chr.out_JBAT.liftover.agp:md5,2c09f8163f08044668d2f1753cb441e4",
@@ -663,7 +724,7 @@
                 "vger_2chr.yahs_contig_ec_scaffolds_final.agp:md5,3cba2c619ab3033c7c88ac4c6ee27760"
             ]
         ],
-        "timestamp": "2026-12-07T19:17:34.633837",
+        "timestamp": "2026-12-08T22:06:47.637394",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

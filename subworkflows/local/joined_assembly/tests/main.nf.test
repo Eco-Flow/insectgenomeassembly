@@ -1,0 +1,67 @@
+nextflow_function {
+
+    name "Test function joinsWarning"
+    script "../main.nf"
+    function "joinsWarning"
+    tag "subworkflows"
+    tag "joined_assembly"
+
+    test("a piece joined: warns, naming it") {
+
+        when {
+            function {
+                """
+                input[0] = 'vger_2chr'
+                input[1] = '# comment\\nchromosome\\tpiece\\tpiece_length\\tpiece_telomeres\\tjoined\\tat_chromosome\\tpiece_orientation\\tcontacts\\tcontacts_next_best\\tnext_best_place\\tnote\\nchr02\\tchr02_unloc_1\\t74788\\t1\\tyes\\tend\\t+\\t93\\tNA\\tNA\\tits telomere sets the orientation\\n'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result.contains('adds 1 unlocalized piece(s)') },
+                { assert function.result.contains('chr02_unloc_1 to chr02') },
+                { assert function.result.contains('final/vger_2chr/joined/vger_2chr.joins.tsv') }
+            )
+        }
+    }
+
+    test("no piece joined: no warning") {
+
+        when {
+            function {
+                """
+                input[0] = 'vger_2chr'
+                input[1] = '# comment\\nchromosome\\tpiece\\tpiece_length\\tpiece_telomeres\\tjoined\\tat_chromosome\\tpiece_orientation\\tcontacts\\tcontacts_next_best\\tnext_best_place\\tnote\\nchr02\\tchr02_unloc_1\\t30000\\t0\\tno\\tNA\\tNA\\tNA\\tNA\\tNA\\tshorter than 50 kb\\n'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == null }
+            )
+        }
+    }
+
+    test("empty table (stub run): no warning") {
+
+        when {
+            function {
+                """
+                input[0] = 'vger_2chr'
+                input[1] = ''
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == null }
+            )
+        }
+    }
+}
