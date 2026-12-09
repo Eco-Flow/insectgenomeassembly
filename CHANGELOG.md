@@ -3,7 +3,9 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## v1.1.0dev - [unreleased]
+## v1.1.0 - [2026-12-09]
+
+Telomeres from the reads (the repeat found before the assembly, the telomeric reads mapped to the final assembly, a warning when the repeat looks wrong), a pipeline test of `--purge_dups`, and a joined version of the final assembly, for review beside it.
 
 ### `Added`
 
@@ -24,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### `Fixed`
 
 ### `Dependencies`
+
+No tool is new or at a new version. The new steps run Python 3.12.2, as in 1.0.0.
 
 ### `Deprecated`
 

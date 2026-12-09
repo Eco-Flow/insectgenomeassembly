@@ -169,7 +169,7 @@
                     "python": "3.12.2"
                 },
                 "Workflow": {
-                    "Eco-Flow/insectgenomeassembly": "v1.1.0dev"
+                    "Eco-Flow/insectgenomeassembly": "v1.1.0"
                 },
                 "YAHS": {
                     "yahs": "1.2.2"
